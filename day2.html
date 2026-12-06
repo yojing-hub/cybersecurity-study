@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國營職員每日練習｜第 2 天</title>
+<style>
+:root {
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+  color: #142236;
+  background: #eff4f7;
+  line-height: 1.6;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(.75rem, 2.5vw, 1.25rem);
+}
+h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.2; margin: 0; }
+p { margin: .5em 0; }
+a, summary { color: #134e75; }
+summary { cursor: pointer; }
+.muted { color: #485b6b; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: .5rem;
+  margin-block: 1rem .75rem;
+}
+button {
+  min-block-size: 44px;
+  padding: .4rem .55rem;
+  border: 1px solid #b3c2cc;
+  border-radius: .55rem;
+  background: white;
+  color: #173347;
+  font: inherit;
+  cursor: pointer;
+}
+nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.subject-count, #progress, .question-number { font-variant-numeric: tabular-nums; }
+.subject-count { font-size: .85em; }
+nav button[aria-pressed="true"], .primary {
+  color: white;
+  background: #16514d;
+  border-color: #16514d;
+}
+:where(button, a, summary, textarea):focus-visible, .option:has(input:focus-visible) {
+  outline: 3px solid #437caa;
+  outline-offset: 2px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding-block: .25rem .75rem;
+  border-bottom: 1px solid #c8d4db;
+}
+#progress { margin: 0; }
+#storage-status, #export, .transfer[open] { flex: 1 0 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.transfer .actions { margin-top: .4rem; }
+#export { min-inline-size: 0; }
+textarea {
+  inline-size: 100%;
+  min-block-size: 8em;
+  padding: .5rem;
+  border: 1px solid #8195a4;
+  border-radius: .5rem;
+  font: inherit;
+  resize: vertical;
+}
+#questions { display: grid; gap: 1rem; padding-block: 1rem; }
+.question, .passage {
+  min-inline-size: 0;
+  padding: clamp(.75rem, 2vw, 1.125rem);
+  border: 1px solid #ccd7df;
+  border-radius: .75rem;
+  background: white;
+}
+.question-title {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: .65rem;
+  margin: 0 0 .75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.question-number { color: #16514d; }
+.options { display: grid; gap: .375rem; }
+.option {
+  display: grid;
+  grid-template-columns: 1rem 1.3em minmax(0, 1fr);
+  align-items: start;
+  gap: .45rem;
+  min-block-size: 44px;
+  padding: .55rem .65rem;
+  border: 1px solid #d5dfe5;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.option:has(input:checked) {
+  background: #e4f2ed;
+  border-color: #20746a;
+  color: #153d39;
+}
+.option input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: .28em 0 0;
+  accent-color: #16514d;
+}
+.passage {
+  margin: 0;
+  border-inline-start: .25rem solid #20746a;
+  background: #e1efeb;
+  overflow-wrap: anywhere;
+}
+footer { border-top: 1px solid #c8d4db; padding-top: .75rem; font-size: .92rem; }
+@media (max-width: 35rem) {
+  .toolbar > .actions { flex-basis: 100%; }
+}
+</style>
+</head>
+<body><main>
+<header><p><a href="./">返回首頁</a></p><h1>第 2 天練習</h1></header>
+<nav id="subjects" aria-label="選擇科目"></nav>
+<section class="toolbar" aria-label="作答進度與交卷">
+<p class="muted" id="progress" aria-live="polite"></p><p class="muted" id="storage-status" role="status" hidden></p>
+<div class="actions"><button type="button" class="primary" id="copy-subject">複製本科答案</button><button type="button" id="copy-all">複製全部答案</button></div>
+<details class="transfer"><summary>換裝置續寫</summary>
+<div class="actions"><button type="button" id="save-progress">下載作答紀錄</button><button type="button" id="load-progress">匯入作答紀錄</button><input id="progress-file" type="file" accept=".json,application/json" hidden></div>
+</details>
+<div id="export" hidden><p id="copy-status" role="status"></p><textarea id="answer-text" aria-label="可複製的整份答案" readonly></textarea></div>
+</section>
+<section id="questions" aria-label="選擇題"></section>
+<footer><details><summary>參考資料</summary><p>法規查核日期 2026/12/06</p><p><a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030297">資通安全管理法</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030303">施行細則</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030304">責任等級分級辦法</a>與<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030305">事件通報應變及演練辦法</a>。</p></details></footer>
+</main>
+<script>
+const subjects = [{"title":"資通安全概論","questions":[["已寄出的匯款指示被偷偷改了收款帳號。直接受損的是哪項安全目標？","可用性","機密性","完整性","身分驗證"],["火災使機房的設備都無法提供服務，資料仍完整保存在異地。使用者首先失去哪項保障？","不可否認性","機密性","完整性","可用性"],["員工登入後能看薪資名單，卻不能修改。這個差別是由哪個機制決定？","存取授權","資料備援","身分識別","傳輸加密"],["使用指紋解鎖屬於哪種驗證因素？","生物特徵","持有物品","已知資訊","所在網段"],["企業須證明稽核檔未被可接觸檔案的第三方換掉。哪項驗證方式最合適？","比較原檔與複本的副檔名","從同一可改寫資料夾讀取檔案及雜湊值","確認兩份檔案大小一致","使用外部信任來源驗證數位簽章"],["傳送者用自己的私密金鑰簽署文件，收件者通常以哪把金鑰驗證？","傳送者的私密金鑰","傳送者的公開金鑰","收件者的公開金鑰","收件者的私密金鑰"],["使用 TLS 成功連線後，若端點自行將明文匯出到共享資料夾，TLS 對該匯出檔的效力為何？","匯出檔會沿用 TLS 的加密","匯出檔須另行保護","TLS 會自動撤銷共享權限","匯出檔會自動取得數位簽章"],["發現兩個不同輸入產生相同雜湊值，稱為什麼？","金鑰輪替","憑證撤銷","雜湊碰撞","祕密共享"],["一把對稱式金鑰疑似外洩。哪一項應對最直接？","改變加密檔的副檔名","從備份取回同一把金鑰繼續使用","延長原金鑰的有效期限","停止以受影響金鑰保護新資料，輪替並評估已加密資料"],["資料傳輸雙方共享祕密，希望檢查訊息完整性及來源。哪種機制符合這兩個目標？","一般無金鑰雜湊","Base64","HMAC","CRC"],["兩個系統均有同一漏洞，其中一個直接對外且處理重要業務。修補優先順序不同的主要理由是什麼？","漏洞名稱會隨主機變化","有漏洞就必須視為已遭入侵","暴露程度與業務影響不同","風險取決於維護廠商人數"],["遇到平台本身無法立即啟用 MFA，先用受管理的存取閘道強制 MFA。閘道措施屬於哪類用途？","資料分類","補償性控制","風險盤點","業務衝擊分析"],["一套監控系統只告警，不自動阻擋。就主要作用而言屬於何種控制？","預防性","偵測性","矯正性","復原性"],["執行備份還原，使部分遭刪除資料恢復。就主要作用而言屬於何種控制？","復原性","預防性","嚇阻性","偵測性"],["資料發布前只移除姓名，仍保留完整生日、郵遞區號及職業。主要需注意什麼？","資料合併後可能重新識別個人","雜湊演算法可能碰撞","欄位長度必須相同","無法再進行統計"],["測試環境與正式環境共用管理憑證。有什麼主要風險？","正式環境會失去所有備份","測試環境無法檢查資料完整性","共用憑證會造成時鐘不同步","測試環境的憑證外洩會波及正式環境"],["若希望兩人共同核准才能匯出大量客戶資料，這是哪個原則的應用？","資料最小化","雙人控制","網路備援","自動修補"],["為降低長期憑證外洩後，過去錄下的加密連線可被解密的風險，應著重哪種特性？","資料壓縮","流量整形","憑證釘選","前向保密"],["已加密的筆電在使用者登入並解鎖後遭人操作。磁碟加密之外，哪項控制最能處理短暫離席的情境？","設定短時間閒置後自動鎖定","增加磁碟容量","延長密碼長度並維持解鎖","將電池切到省電模式"],["組織有兩台伺服器提供備援，但都依賴同一台未備援的交換器。主要仍存在什麼問題？","雜湊碰撞","祕密分享","單點故障","設備身分衝突"]]},{"title":"資通安全法令與規範","questions":[["市政府所屬公務機關在 09:10 知悉資通安全事件。依規定，原則上最遲應於何時通報？","11:10","17:10","次日 09:10","10:10"],["公務機關知悉資安事件時，指定通報平臺暫時無法使用。應如何處理？","平臺修好後再起算通報時限","直接略過初報，只提交調查報告","先在機關網站公告並視為完成通報","在原時限內改用適當方式、記錄原因，平臺恢復後補報"],["公務機關依《資通安全管理法》第 17 條通報事件，通報對象為何？","僅負責平臺維護的廠商","依第 14 條收受其維護計畫實施情形的機關及主管機關","僅事發地點的警察機關","僅機關資通安全長"],["特定非公務機關依法知悉資安事件時，應向誰通報？","中央目的事業主管機關","行政院人事行政總處","營業所在地的地方議會","公司登記的受理窗口"],["公務機關受通報機關接獲第一級事件通報，原則上多久內須完成事件等級審核？","1 小時","2 小時","72 小時","8 小時"],["公務機關受通報機關接獲已通報為重大資安事件的案件，多久內須完成等級審核？","1 小時","8 小時","2 小時","36 小時"],["公務機關在週一 08:00 知悉第二級事件。最遲應於何時完成損害控制或復原作業？","週一 16:00","週四 08:00","週二 20:00","週三 08:00"],["特定非公務機關知悉重大資安事件後，多久內須完成損害控制或復原作業？","1 小時","36 小時","8 小時","72 小時"],["公務機關完成損害控制或復原後，未獲准延長時，事件調查、處理及改善報告的送交期限為何？","從下一次稽核起一個月內","從完成作業起一年內","從知悉事件起八小時內","從完成作業起一個月內"],["公務機關知悉重大資安事件後，依法規由誰召開會議研商？","該機關的資通安全長","該機關的主計主管","維運廠商專案經理","該機關的採購承辦人"],["依通報應變及演練辦法，資安事件共分為幾級？","四級","三級","五級","六級"],["公務機關已完成初報，之後確認事件等級變更。依規定應如何處理？","等年度稽核時更新","於法定期間內保持原初報","依規定續行通報","等結案後再更改等級"],["公務機關的資通安全長由誰指派副首長或適當人員兼任？","上級機關的資通安全長","中央目的事業主管機關","資通系統的受託者","機關首長"],["一般有上級或監督機關的公務機關，多久須提出資通安全維護計畫實施情形？","每月","每年","每三年","每次更換資通安全長時"],["依現行規定，受稽核的公務機關就維護計畫實施情形有缺失，應先向誰提出改善報告？","稽核機關","設備供應商","會計師公會","事件發生地的地方警察機關"],["某系統已依附表九判定防護需求等級為高，即使沒有被列為支持核心業務持續運作所必要，依法規如何判定？","只能算一般行政系統","仍屬核心資通系統","須另達設備數量門檻才能判定","由採購金額單獨決定"],["依施行細則，資通安全維護計畫的系統盤點應標示哪些資訊？","核心資通系統及其相關資產","資產使用者全部的上網紀錄","設備歷年投標廠商名單","所有往來銀行的帳戶資料"],["依通報應變及演練辦法，對列於第 10 條的公務機關演練作業，哪項頻率組合正確？","兩種均每月一次","兩種均每三年一次","每半年一次社交工程演練、每年一次事件通報及應變演練","每年一次社交工程演練、每半年一次事件通報及應變演練"],["依通報應變及演練辦法，下列何者屬於事件初報內容？","下一年度採購預算","最終出具的根因鑑識報告","對外部支援需求的評估","全體同仁的年度考核結果"],["已成為事件調查、處理及改善報告中的防止再發措施，依法應搭配哪一項？","採購廠商的公司沿革","值班人員過去的訓練點數","預定完成時間與成效追蹤機制","下年度單位全部資產估值"]]},{"title":"資通安全管理","questions":[["交易中斷後須在 2 小時內恢復，且最多容許遺失 15 分鐘的交易資料。這兩個值依序為何？","RPO 2 小時，RTO 15 分鐘","RTO 2 小時，RPO 15 分鐘","RTO 及 RPO 都是 2 小時","RTO 及 RPO 都是 15 分鐘"],["最近一次可用的備份完成於 09:00，10:20 發生故障。組織 RPO 為 1 小時，且沒有其他可用復原點。單靠這份備份可達標嗎？","可以，故障發生在上班時間","可以，只要還原操作少於 60 分鐘","無法，因為 RPO 應從服務上線時起算","無法，可能遺失 80 分鐘資料"],["提供網路服務的機構進行 BIA，最適合先訪談誰以了解服務停擺對民眾的影響？","硬體設備送貨人員","業務流程負責人","報表版面設計者","大樓停車承包商"],["新服務因人力有限只能修補一組資產。哪一組優先？","已下線但仍列在採購清單的設備","對外提供重要服務且已有實際遭利用情報的系統","隔離的教學設備且已排定汰換","普通內部系統中買得最早的設備"],["資產管理表只有設備名稱及購入年份。若要確保日後有人作風險決策，最應補哪一欄？","採購承辦人的分機","原廠產品的廣告標語","裝箱時的紙箱序號","資產負責人"],["承辦人認為殘餘風險超過部門容忍值但業務必須上線，應如何做？","提報有權核准者決策，並留下例外條件及複核期限","自行將風險等級改低","用口頭交接取代准駁紀錄","將風險移出清單"],["某組織購買資安保險承擔事件發生後的部分財務損失。主要屬於哪類風險處理？","分攤或移轉","規避","接受","降低發生機率"],["稽核員抽查五筆離職單，發現一筆帳號延後停用。最能說明現況的是哪項？","五筆皆已停用即可判定流程有效","全公司必定正好有 20% 帳號未準時停用","抽樣中有一筆未遵循時限，應查明範圍與原因","晚停用無須查證，因離職單已簽核"],["複核改善時，哪種提供的證據最能驗證「離職後四小時內撤回權限」？","只提供新流程定稿","上年度的預算明細","抽查離職生效時間與實際撤權時間戳","全公司員工名冊"],["同一種事件半年內出現三次，改善單都只寫「加強宣導」。哪項補強最合適？","把三張改善單合併歸檔","找出可重複出錯的流程環節並設法驗證改善","縮短文字內容以加快核准","請發現事件的人承擔所有改善責任"],["哪個指標最能反映告警是否獲得及時處理？","購買的監控授權總數","監控顯示器的尺寸","指定等級告警在時限內完成初判的比例","系統每天寄出的全部電子郵件數"],["資安部門發現工單一向沒有記錄誰核准緊急變更。最適合的改善方式為何？","禁止留下緊急變更資訊","沿用口頭指派以維持速度","每次建立新變更流程，完成後刪除","明訂緊急核准人及事後複核要求，保留操作紀錄"],["供應商已提供第三方驗證證書，組織承辦人應優先確認什麼？","證書的紙張厚度","證書上字體是否符合公司品牌","證書的範圍及有效性是否涵蓋實際採購服務","證書印了幾份"],["供應商將停止提供雲端服務，哪項安排最有助於減少停用風險？","結束前才請人讀合約","預先測試資料匯出、轉移及切換後驗證","僅保留雲端帳單","要求廠商刪掉所有資料後再考慮復原"],["政策寫明備份成功率須達 99%，近三月紀錄僅有 93%。管理審查最需要什麼資訊？","備份設備的外觀照片","每位工程師的通勤時間","總務部門的年度採購單","趨勢、未達標原因、業務影響與待決策事項"],["依 NIST CSF 2.0，建立風險管理策略、定義權責與監督成效，最直接對應哪項功能？","Govern（治理）","Detect（偵測）","Respond（應變）","Recover（復原）"],["依 NIST CSF 2.0，盤點硬體、軟體及服務，主要對應哪項功能？","Respond（應變）","Recover（復原）","Identify（識別）","Detect（偵測）"],["要辦理不影響營運的桌上演練以檢查部門分工，哪個作法最適合？","依情境提出逐步事件變化，讓各角色口述決策與通報行動","未事先安排就切斷正式服務","只播放訓練影片並簽到","只讀一次設備手冊"],["要判斷復原計畫是否能在 90 分鐘內恢復服務，哪項證據最適合？","只看到計畫文件填了 90 分鐘","備份檔能下載","伺服器已通過交貨驗收","計時實際復原並通過關鍵業務驗證"],["跨部門處理事件時，哪項準備最能避免同一決策被重複作出或無人負責？","事前定義決策權、代理人、聯絡方式及升級條件","要求所有人都同步等主管回覆","先取消原有分工","讓每位成員各自公告處理結果"]]},{"title":"資通安全防護技術","questions":[["資安人員希望用一個介面比對登入、代理伺服器與端點的事件。哪類工具最合適？","UPS","SIEM","DHCP","NAS"],["跨設備的事件時間差了十幾分鐘，妨礙重建時間線。最應優先改善什麼？","所有設備一律改用相同主機名稱","把設備日誌全部轉成圖片","統一可信時間同步來源，確認記錄的時區","延長用戶端的登入逾時"],["釣魚頁面可能騙走使用者輸入的密碼與簡訊驗證碼。哪項驗證較能抵抗此類情境？","在同一頁多輸入一次密碼","將簡訊驗證碼加長兩碼","換一個較少用的安全問題","正確部署 FIDO2 安全金鑰或通行金鑰"],["一個離職員工的雲端工作階段仍有效。單純停用帳號外，最直接還能做什麼？","更換公司網頁的圖片","增加密碼儲存的鹽值長度","撤銷現有工作階段及可撤銷的權杖","修改組織的公開網域註冊日期"],["備份與正式環境由同一管理帳號控管。若該帳號遭濫用，哪個改善最能保護備份？","分離備份管理權限並保留不可變或離線副本","把備份存到正式主機的另一資料夾","增加同一帳號可管理的備份磁碟","讓備份完成後立刻刪除前一版"],["企業要限制訪客 Wi-Fi 接觸內部人事系統。最合適的方式是什麼？","將兩者設定為同一網段","分開網段並以防火牆規則限制互通","把人事系統的網頁換個配色","關閉訪客端的瀏覽器歷程"],["需要防止非授權筆電插上辦公室網路後加入內網，哪項機制較直接？","檔案快照","郵件附件掃描","伺服器負載平衡","802.1X 網路存取控制"],["應用系統只能從固定服務接收請求。防火牆規則如何設較合適？","對所有來源開放全部服務並保留日誌","只禁止單一外部位址","所有內部來源都可連任何服務","明列必要來源與服務，其他預設拒絕"],["哪一種工具最直接提供端點的程序活動資訊，並可視產品能力執行主機隔離？","WAF","EDR","DNS 快取","負載平衡器"],["外部監控顯示 TLS 憑證即將過期。哪種作法最能避免同類問題再次造成停機？","自動續期並監測實際對外送出的憑證","停用用戶端的憑證驗證","把網站從 HTTPS 改成 HTTP","只分派人員在到期後處理"],["前端已隱藏管理功能，但後端對管理請求仍應做哪項檢查？","檢查選單字體是否正確","確認前端顯示同一張圖示","每次由伺服器驗證當前使用者是否具備必要權限","信任瀏覽器送來的角色文字"],["哪項設計可降低資料庫把使用者輸入誤當作查詢指令的風險？","使用參數化查詢","縮短前端標籤文字","用 Base64 編碼整段查詢","只檢查瀏覽器版本"],["安全日誌可能被受監控主機的管理員刪除。如何提高日誌的可追溯性？","另存同一主機的桌面","每次登入時刪除舊日誌","傳送到權限分離且有防竄改措施的集中平台","用不同副檔名存於同一目錄"],["同仁把雲端儲存物件設為公開，但業務僅要求同部門可讀。最直接的修正為何？","只將物件名稱改成難猜的字串","只關閉物件瀏覽頁的索引","更改登入公告","取消公開存取，改用明確群組權限並驗證"],["哪一項可阻止下載的更新套件在簽章無效時被安裝？","只核對下載時間","要求驗證發布者簽章且驗證失敗即拒絕安裝","只比對套件大小","只顯示下載來源的網站標題"],["調查事件時，移交保存的證據。哪項可清楚證明誰從何時開始保管證據？","證據保管鏈紀錄","工作交接的通訊錄","主機設備折舊紀錄","系統使用者訓練教材"],["企業想限制員工透過電子郵件外寄含大量個資的附件，哪項技術較直接？","DLP 規則與適當的告警或阻擋","備援電力模組","服務流量分配","內網時間同步"],["對外網站透過 CDN 承受高流量，哪項措施更能因應來源分散的大量異常流量？","在單一使用者裝置安裝磁碟加密","上游分散式阻斷服務防護及清洗","縮短資料庫備份保留期限","關閉站內搜尋"],["相同網域的網站與郵件服務欲減少偽冒寄件。哪組機制主要處理寄件網域驗證及政策？","NTP、DHCP、ARP","RTO、RPO、BIA","VLAN、NAT、UPS","SPF、DKIM、DMARC"],["為減少服務帳號長期憑證外洩的影響，哪項作法較妥適？","共用單一永久管理金鑰","將憑證寫在所有維運文件中","採用具最小權限的短效憑證並限制適用範圍","取消憑證有效期限"]]},{"title":"英文","questions":[["Before granting access, please _____ the identity of the requester.","estimate","borrow","forward","verify"],["The meeting was _____ because the project manager was ill.","installed","recorded","postponed","delivered"],["The new policy applies _____ all employees, including interns.","to","at","on","with"],["The backup was completed _____ the office reopened at 8:00 a.m.","among","despite","during","before"],["Employees must report any _____ activity, such as a login they did not recognize.","suspicious","efficient","flexible","ordinary"],["If you receive an unexpected attachment, contact the sender to _____ whether it is legitimate.","replace","remove","confirm","cancel"],["The outage lasted for an hour, _____ the team kept customers informed throughout that period.","unless","because of","so that","but"],["The administrator is responsible _____ reviewing access rights every quarter.","of","in","for","at"],["The report was brief, but it _____ enough detail for the team to act.","provided","avoided","refused","hesitated"],["The tool will remain unavailable _____ all required checks are complete.","among","until","instead of","during"],["Only staff with written _____ may enter the server room.","equipment","permission","accuracy","delivery"],["Had we tested the backup earlier, we _____ the missing files before the outage.","will find","would have found","are finding","have found"],["Neither of the backup copies _____ available during yesterday’s recovery test.","are","have been","was","will be"],["The handbook explains how to respond _____ a data breach.","for","against","to","of"],["The phrase “keep a record of each change” is closest in meaning to _____.","reverse every change","approve every change","delay every change","document every change"],["閱讀短文 A，再答第 16–18 題。Why does the team review access each month?","To find access that people no longer need","To renew approvals automatically","To train staff to write software","To identify failures in backup hardware"],["短文 A｜What does the team do after finding an unnecessary account?","Remove its access and document it","Wait for the next annual audit","Assign the account to someone else","Send the account password to the manager"],["短文 A｜What does “temporary” most nearly mean in the passage?","Shared by the whole department","Lasting for a limited time","Hidden from other users","Requiring special equipment"],["閱讀短文 B，再答第 19–20 題。Why was the first estimate too short?","The team forgot to start the timer","The download took longer than planned","Users reported the problem too late","It overlooked the time required to check the records"],["短文 B｜What did the team change after the exercise?","The age of the backup copies","The schedule and assignment of verification work","The type of records kept by the team","The location of the manual"]]}];
+const passages = {"16":"A. A maintenance team gives contractors temporary access when a supervisor approves an assignment. Each month, the team checks the account list against current assignments. If work has ended and an account still has access, the team removes the access and records what it did. The records are later used during internal reviews.","19":"B. A team estimated that restoring its service would take 45 minutes. In an exercise, downloading the backup took 20 minutes, as planned. Checking that the restored records were complete took another 40 minutes. The team revised its recovery schedule and assigned a second person to help verify the records."};
+const letters = ["A", "B", "C", "D"];
+const storageKey = "su-exam-day2-2026-12-07-answers";
+const element = id => document.getElementById(id);
+const tabs = [];
+const storageStatus = element("storage-status");
+let active = 0;
+let answers = {};
+try {
+  const savedAnswers = JSON.parse(localStorage.getItem(storageKey));
+  if (savedAnswers && typeof savedAnswers === "object" && !Array.isArray(savedAnswers)) answers = savedAnswers;
+  localStorage.setItem(storageKey, JSON.stringify(answers));
+} catch {
+  storageStatus.hidden = false;
+  storageStatus.textContent = "進度無法自動儲存，請下載作答紀錄。";
+}
+
+function answerKey(subject, question) {
+  return subject + "-" + question;
+}
+
+function answerAt(subject, question) {
+  const value = answers[answerKey(subject, question)];
+  return letters.includes(value) ? value : "";
+}
+
+function questionNumber(question) {
+  return String(question + 1).padStart(2, "0");
+}
+
+function countAnswered(subject) {
+  return subjects[subject].questions.filter((_, i) => answerAt(subject, i)).length;
+}
+
+function updateProgress() {
+  tabs.forEach((tab, i) => {
+    tab.querySelector(".subject-count").textContent = countAnswered(i) + "/20";
+  });
+  const total = subjects.reduce((sum, _, i) => sum + countAnswered(i), 0);
+  element("progress").textContent = "已答 " + total + "/100";
+}
+
+function renderSubject(index) {
+  active = index;
+  element("export").hidden = true;
+  const questions = element("questions");
+  questions.replaceChildren();
+  tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
+  subjects[index].questions.forEach(([prompt, ...options], i) => {
+    if (subjects[index].title === "英文" && passages[i + 1]) {
+      const passage = document.createElement("p");
+      passage.className = "passage";
+      passage.lang = "en";
+      passage.textContent = passages[i + 1];
+      questions.append(passage);
+    }
+    const group = document.createElement("div");
+    const title = document.createElement("h2");
+    const number = document.createElement("span");
+    const stem = document.createElement("span");
+    const choices = document.createElement("div");
+    group.className = "question";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", "question-" + i);
+    title.id = "question-" + i;
+    title.className = "question-title";
+    number.className = "question-number";
+    number.textContent = questionNumber(i) + " ";
+    stem.textContent = prompt;
+    title.append(number, stem);
+    choices.className = "options";
+    group.append(title, choices);
+    if (subjects[index].title === "英文") {
+      group.lang = "en";
+      if (i >= 15) stem.lang = "zh-Hant-TW";
+    }
+    options.forEach((option, j) => {
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+      const letter = document.createElement("b");
+      const optionText = document.createElement("span");
+      label.className = "option";
+      radio.type = "radio";
+      radio.name = "answer-" + i;
+      radio.value = letters[j];
+      radio.checked = answerAt(index, i) === radio.value;
+      radio.addEventListener("change", () => {
+        answers[answerKey(index, i)] = radio.value;
+        try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch {
+          storageStatus.hidden = false;
+          storageStatus.textContent = "進度無法自動儲存，請下載作答紀錄。";
+        }
+        element("export").hidden = true;
+        updateProgress();
+      });
+      letter.textContent = letters[j] + ". ";
+      optionText.textContent = option;
+      label.append(radio, letter, optionText);
+      choices.append(label);
+    });
+    questions.append(group);
+  });
+  updateProgress();
+}
+
+function makeAnswerCard(indices) {
+  const lines = indices.map(index => {
+    const entries = subjects[index].questions.map((_, i) => questionNumber(i) + (answerAt(index, i) || "–"));
+    return subjects[index].title + " " + entries.join(" ");
+  });
+  return "國營職員每日練習｜第 2 天｜2026/12/07｜– 表示未答\n" + lines.join("\n");
+}
+
+async function copyAnswers(indices) {
+  const output = element("answer-text");
+  const message = element("copy-status");
+  element("export").hidden = false;
+  output.value = makeAnswerCard(indices);
+  try {
+    await navigator.clipboard.writeText(output.value);
+    message.textContent = "已複製，可貼到聊天室批改。";
+  } catch {
+    output.focus();
+    output.select();
+    output.setSelectionRange(0, output.value.length);
+    message.textContent = "請選取下方答案並複製。";
+  }
+}
+
+subjects.forEach(({ title }, index) => {
+  const button = document.createElement("button");
+  const count = document.createElement("span");
+  button.type = "button";
+  count.className = "subject-count";
+  button.append(document.createTextNode(title + " "), count);
+  button.addEventListener("click", () => renderSubject(index));
+  tabs.push(button);
+  element("subjects").append(button);
+});
+element("copy-subject").addEventListener("click", () => copyAnswers([active]));
+element("copy-all").addEventListener("click", () => copyAnswers(subjects.map((_, index) => index)));
+const progressFile = element("progress-file");
+element("save-progress").addEventListener("click", () => {
+  const snapshot = { version: 1, practiceDate: "2026-12-07", answers: {} };
+  subjects.forEach(({ questions }, index) => {
+    questions.forEach((_, i) => {
+      const value = answerAt(index, i);
+      if (value) snapshot.answers[answerKey(index, i)] = value;
+    });
+  });
+  const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "2026-12-07-作答紀錄.json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+element("load-progress").addEventListener("click", () => progressFile.click());
+progressFile.addEventListener("change", async () => {
+  const file = progressFile.files[0];
+  progressFile.value = "";
+  if (!file) return;
+  let incoming;
+  try {
+    if (file.size > 10000) throw new Error();
+    const data = JSON.parse(await file.text());
+    if (data.version !== 1 || data.practiceDate !== "2026-12-07" ||
+        !data.answers || typeof data.answers !== "object" || Array.isArray(data.answers)) throw new Error();
+    incoming = Object.entries(data.answers);
+    if (incoming.some(([key, value]) => !/^[0-4]-(?:[0-9]|1[0-9])$/.test(key) || !letters.includes(value))) throw new Error();
+  } catch {
+    alert("無法匯入。請選擇第 2 天測驗匯出的作答紀錄。");
+    return;
+  }
+  const conflicts = incoming.filter(([key, value]) => answers[key] && answers[key] !== value).length;
+  if (conflicts && !confirm("這份紀錄有 " + conflicts + " 題與目前作答不同。要改用匯入的答案嗎？")) return;
+  answers = { ...answers, ...Object.fromEntries(incoming) };
+  try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch {
+    storageStatus.hidden = false;
+    storageStatus.textContent = "進度無法自動儲存，請下載作答紀錄。";
+  }
+  renderSubject(active);
+  element("export").hidden = false;
+  element("copy-status").textContent = "已匯入 " + incoming.length + " 題。";
+  element("answer-text").value = makeAnswerCard([active]);
+});
+renderSubject(0);
+</script>
+</body></html>
