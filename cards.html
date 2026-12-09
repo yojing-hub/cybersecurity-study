@@ -29,12 +29,14 @@ details{border-top:1px solid var(--line);padding:.65rem 0}summary{cursor:pointer
 .copy-feedback{margin-bottom:.6rem;color:var(--green)}.copy-feedback textarea{width:100%;font:inherit;min-height:5rem}
 @media(max-width:460px){.mode-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.choice{gap:.38rem}.mode-picker{gap:.28rem}.mode-picker button{font-size:.91rem}.panel{border-radius:.95rem}}
+.study-links{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-bottom:.75rem}.study-links a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <script defer src="./cards-data.js?v=115a"></script>
 <script defer src="./cards.js?v=115a"></script>
 </head>
 <body><main>
 <header><h1>刷卡練習</h1><a class="back" href="./">返回備考首頁</a></header>
+<nav class="study-links" aria-label="考古題延伸練習"><a href="./moea115-b.html">115 年科目 B 申論</a><a href="./review.html">觀念複習</a></nav>
 <p id="storage-warning" class="muted" role="status" hidden>這個瀏覽器目前無法保存刷卡進度，關閉頁面後可能遺失紀錄。</p>
 <noscript><p>請啟用 JavaScript 以使用刷卡練習。</p></noscript>
 <div id="app"></div>
