@@ -14,11 +14,11 @@ a{color:#155843;text-underline-offset:.16em}.back{display:inline-flex;align-item
 :focus-visible{outline:3px solid #205eba;outline-offset:3px}h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}[hidden]{display:none!important}
 button,select{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border-radius:.7rem;border:1px solid var(--line);background:#fff;padding:.6rem .85rem;font-weight:650;line-height:1.32}button:hover:not(:disabled){background:#eaf3ed}button:disabled{cursor:default}button.primary{background:var(--green);border-color:var(--green);color:#fff}button.primary:hover:not(:disabled){background:#114c3a}
 .panel{background:white;border:1px solid var(--line);border-radius:1.25rem;padding:clamp(.95rem,4vw,1.65rem);box-shadow:0 5px 0 #dbe8df}
-.mode-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:0 0 1rem}
+.mode-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:0 0 1rem}
 .mode-picker button{padding-inline:.25rem;color:var(--ink)}.mode-picker [aria-pressed="true"]{color:#fff;background:var(--ink);border-color:var(--ink)}.mode-picker [aria-pressed="true"]:hover{background:#205442}
 .setup{display:grid;gap:.85rem}.select-row{display:grid;gap:.28rem}.select-row label{font-weight:650}select{border:1px solid #a7c1b2;border-radius:.58rem;background:#fff;min-height:46px;padding:.4rem .65rem;width:100%}
 .actions{display:flex;gap:.55rem;flex-wrap:wrap}.actions>*{flex:1 1 9rem}
-.progress-head{display:flex;justify-content:space-between;align-items:center;gap:.65rem;margin-bottom:.42rem}.progress-head button{color:var(--green);border:0;padding:.35rem .1rem;background:transparent;text-decoration:underline;text-underline-offset:.16em;min-height:44px}.progress-name{font-weight:700}.progress-count{font-variant-numeric:tabular-nums}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:.65rem;margin-bottom:.42rem;flex-wrap:wrap}.progress-head button{color:var(--green);border:0;padding:.35rem .1rem;background:transparent;text-decoration:underline;text-underline-offset:.16em;min-height:44px}.progress-name{font-weight:700}.progress-count{font-variant-numeric:tabular-nums}
 progress{width:100%;height:.62rem;display:block;border:0;border-radius:1rem;overflow:hidden;background:#dce9e1;color:var(--green);margin:0 0 .95rem}
 progress::-webkit-progress-bar{background:#dce9e1}progress::-webkit-progress-value{background:var(--green)}progress::-moz-progress-bar{background:var(--green)}
 .card{display:grid;gap:.8rem;overflow-wrap:anywhere}.choices{display:grid;gap:.42rem}.choice{display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:center;gap:.55rem;text-align:left;font-weight:500;padding:.48rem .65rem;min-height:46px}.letter{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:.35rem;background:#ecf3ed;font-weight:750;font-size:.87rem}.choice.right{border-color:#3e815f;background:#e8f6eb}.choice.wrong{border-color:#b3554d;background:#fcefed}.choice[aria-disabled="true"]{cursor:default}
@@ -26,10 +26,12 @@ progress::-webkit-progress-bar{background:#dce9e1}progress::-webkit-progress-val
 .flash{padding:clamp(.8rem,5vw,2.1rem) 0;min-height:clamp(4rem,18vw,8.5rem);display:grid;align-content:center}.flash h2{font-size:clamp(1.5rem,6.2vw,2.3rem)}
 details{border-top:1px solid var(--line);padding:.65rem 0}summary{cursor:pointer;font-weight:670}.review-body{display:grid;gap:.28rem;padding:.55rem 0 .15rem}.summary-list{margin-top:.3rem}
 #storage-warning{margin:0 0 .8rem;color:#813a1f}
+.copy-feedback{margin-bottom:.6rem;color:var(--green)}.copy-feedback textarea{width:100%;font:inherit;min-height:5rem}
+@media(max-width:460px){.mode-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.choice{gap:.38rem}.mode-picker{gap:.28rem}.mode-picker button{font-size:.91rem}.panel{border-radius:.95rem}}
 </style>
-<script defer src="./cards-data.js"></script>
-<script defer src="./cards.js"></script>
+<script defer src="./cards-data.js?v=115a"></script>
+<script defer src="./cards.js?v=115a"></script>
 </head>
 <body><main>
 <header><h1>刷卡練習</h1><a class="back" href="./">返回備考首頁</a></header>
