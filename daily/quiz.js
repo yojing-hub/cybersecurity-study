@@ -1,5 +1,5 @@
 'use strict';
-const { date, storageKey, schema, groups, sourceNote } = JSON.parse(document.getElementById('questionData').textContent);
+const { date, previousDate, storageKey, schema, groups, sourceNote } = JSON.parse(document.getElementById('questionData').textContent);
 const letters = 'ABCD';
 const get = id => document.getElementById(id);
 const manual = get('manual');
@@ -172,14 +172,14 @@ function renderSources(group, sources) {
 
 function formatAnswers(courses) {
   if (schema === 'legacy') {
-    const day = date.endsWith('-05') ? 1 : 2;
+    const dayLabel = date.endsWith('-05') ? '第 1 天｜' : '';
     const lines = courses.map(index => {
       const group = groups[index];
       const pairs = group.rows.map((_, number) =>
         String(number + 1).padStart(2, '0') + (answers[keyFor(index, number)] ?? '–'));
       return group.name + ' ' + pairs.join(' ');
     });
-    return ['國營職員每日練習｜第 ' + day + ' 天｜' + date.replaceAll('-', '/') + '｜– 表示未答', ...lines].join('\n');
+    return ['國營職員每日練習｜' + dayLabel + date.replaceAll('-', '/') + '｜– 表示未答', ...lines].join('\n');
   }
   const heading = '國營職員資通安全每日練習' + (schema === 'named' ? '' : '｜' + date);
   return heading + '\n\n' + courses.map(index => {
@@ -306,7 +306,8 @@ if (saveProgress) {
     try {
       if (file.size > 10000) throw new Error();
       const snapshot = JSON.parse(await file.text());
-      if (snapshot.version !== 1 || snapshot.practiceDate !== date ||
+      const validDate = snapshot.practiceDate === date || (previousDate && snapshot.practiceDate === previousDate);
+      if (snapshot.version !== 1 || !validDate ||
           !snapshot.answers || typeof snapshot.answers !== 'object' || Array.isArray(snapshot.answers)) throw new Error();
       incoming = Object.entries(snapshot.answers);
       if (incoming.some(([key, value]) => !/^[0-4]-(?:[0-9]|1[0-9])$/.test(key) || !validAnswer(value))) throw new Error();
