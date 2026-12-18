@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>國營職員資通安全每日練習｜2026-12-17</title>
+<style>
+:root{color-scheme:light;--paper:#f4f7f8;--card:#fff;--text:#162832;--muted:#4a616a;--line:#ccdbe0;--accent:#09675c;--soft:#e5f3ef;--navy:#142e3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.65 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:var(--navy);color:white;padding:2.4rem 1rem 1.8rem;border-bottom:.3rem solid #64c7b1}
+.wrap{width:min(100%,55rem);margin:auto}
+header p{margin:.35rem 0;color:#edf5f7}
+h1,h2{line-height:1.25;margin:.55rem 0 .65rem}
+h1{font-size:clamp(1.55rem,5.4vw,2.55rem);letter-spacing:.025em}
+h2{font-size:clamp(1.35rem,4vw,1.7rem)}
+main{padding:1rem 1rem 3rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,3vw,1.35rem);margin:0 0 1rem}
+nav,.actions,.jump{display:flex;gap:.45rem;flex-wrap:wrap}
+button, .jump a{font:inherit;font-weight:650;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--text);cursor:pointer;padding:.46rem .7rem;min-height:2.65rem}
+button:hover,.jump a:hover{background:var(--soft)}
+button[aria-pressed=true],button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+:focus-visible{outline:3px solid #b15322;outline-offset:3px}
+a{color:#065d65;text-underline-offset:.2em}
+small,.muted{color:var(--muted)}
+#status,#progress{min-height:1.5em;margin:.45rem 0 0}
+#manual textarea{display:block;width:100%;min-height:12rem;margin-top:.5rem;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;color:var(--text);font:1rem/1.45 ui-monospace,monospace}
+#manual label{font-weight:650}
+.jump a{text-decoration:none;text-align:center;padding:.36rem .52rem;min-width:2.65rem}
+.jump a[data-answered=true]{background:var(--soft);border-color:#6ba899;text-decoration:underline}
+article{scroll-margin-top:1rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;max-width:100%;font-weight:680}
+.num{color:var(--accent);margin-right:.55em;white-space:nowrap}
+.passage{background:#eef4f6;border-left:3px solid #4f8590;padding:.73rem .88rem;margin:.7rem 0}
+.options{display:grid;gap:.42rem;margin:.7rem 0 .55rem}
+.options label{display:flex;align-items:flex-start;gap:.6rem;padding:.55rem .62rem;border:1px solid var(--line);border-radius:.6rem;cursor:pointer;min-height:2.7rem}
+.options label:hover,.options label:has(input:checked){background:var(--soft);border-color:#69a89b}
+input[type=radio]{flex:0 0 auto;width:1.05rem;height:1.05rem;margin:.32rem 0 0;accent-color:var(--accent)}
+.clear{padding:.18rem .55rem;min-height:2.1rem;font-size:.87rem;font-weight:500;color:var(--muted)}
+summary{cursor:pointer;font-weight:650}
+.sources li{margin:.33rem 0}
+footer{margin-top:1.1rem}
+[hidden]{display:none!important}
+@media(max-width:440px){header{padding-top:1.6rem}nav button{flex:1 0 43%}}
+header a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p><a href="../#daily">返回每日練習</a></p>
+<p><time datetime="2026-12-17">2026 年 12 月 17 日</time>　·　原創練習題</p>
+<h1>國營職員資通安全每日練習</h1>
+<p>作答後按「複製本科答案」或「複製全部答案」，把整份答案貼回聊天室，我會找出並逐題解析錯題。</p>
+</div></header>
+<main class="wrap">
+<noscript><p class="panel">請允許本頁執行 JavaScript，以顯示題目及保留作答。</p></noscript>
+<section class="panel" aria-label="科目與作答進度">
+<nav id="courses" aria-label="選擇科目"></nav>
+<p id="progress" role="status"></p>
+<p class="muted" id="saveMessage">依題本日期在瀏覽器保留作答。請使用同一瀏覽器繼續作答。</p>
+<div class="actions">
+<button type="button" class="primary" id="copyCourse">複製本科答案</button>
+<button type="button" id="copyAll">複製全部答案</button>
+</div>
+<p id="status" role="status"></p>
+<div id="manual" hidden>
+<label for="exportText">作答內容</label>
+<textarea id="exportText" readonly spellcheck="false"></textarea>
+<button type="button" id="selectExport">選取全部文字</button>
+</div>
+</section>
+<section aria-labelledby="courseTitle">
+<h2 id="courseTitle"></h2>
+<nav id="jump" class="jump panel" aria-label="本科題號"></nav>
+<div id="questions"></div>
+<section class="panel" id="essay" aria-label="本科申論題" hidden></section>
+<details class="panel sources">
+<summary>本科來源索引</summary>
+<p>全卷皆為原創練習題。下列資料用於核對考科、法規或考點。申論題可在聊天室作答。</p>
+<ul id="sources"></ul>
+</details>
+</section>
+<footer><a href="#courses">回到科目切換</a></footer>
+</main>
+<script type="application/json" id="questionData">[{"name":"資通安全概論","rows":[{"stem":"兩個查詢頁分別提供「當日總件數」和「逐筆顧客聯絡資料」。若訪客誤讀了後者，直接受損的是哪項屬性？","choices":["完整性","可用性","系統相容性","機密性"]},{"stem":"服務整晚無法查詢，隔天驗證資料紀錄均未增刪且仍正確。就該次停擺而言，主要受影響的是什麼？","choices":["來源真實性","資料保密性","服務可用性","內容完整性"]},{"stem":"客服點下「刪除」後，系統顯示該筆資料目前已被其他功能引用，並拒絕刪除。這項限制最直接在保護什麼？","choices":["資料與業務關聯的一致性","操作者的匿名性","遠端裝置的實體安全","資料傳輸的機密性"]},{"stem":"組織要求同一人只能在被交派的班次進入維運區。下列哪類措施直接落實此要求？","choices":["只在系統登入後依使用者角色限制選單","在機房門口只有事後調閱用的攝影機","各班使用同一張不記名通行證","按值班排程設置實體門禁權限及有效期間"]},{"stem":"資訊組要確認更新檔傳輸後的位元內容相同，且手邊已有獨立可信的原始摘要。何種做法可檢驗？","choices":["只檢查檔案是否由同一個網站連結下載","以同一雜湊演算法重新計算檔案摘要並與可信摘要比較","將更新檔重新壓縮並比較壓縮率","確認新版和原檔的時間戳相同"]},{"stem":"工作站須加密本機的大量紀錄，解密只由同一管理網域的核准服務執行。哪一種機制通常適合直接加密大量內容？","choices":["以數位簽章直接隱藏資料內容","採用合適的對稱式驗證加密","使用公開憑證的序號作為可逆編碼表","以雜湊摘要保存並日後還原全部內容"]},{"stem":"發布單位確認簽署私鑰疑似外洩。新公告已改用新金鑰。為何還要更新驗證端的信任狀態？","choices":["否則驗證端可能繼續接受以失陷舊私鑰產生的簽章","驗證端只要仍可讀取公告，就無須考量金鑰狀態","舊公鑰必須變成秘密，以防第三方驗證真偽","換新私鑰會讓所有舊憑證自動從每個驗證端消失"]},{"stem":"公司在反向代理終止來自外部的 HTTPS。代理到後端改用普通 HTTP。哪一項最精確描述加密範圍？","choices":["代理把後端 HTTP 的加密私鑰交給瀏覽器","只要瀏覽器顯示 HTTPS，後端每段傳輸也會自動加密","總共有兩個網段，因此只有第一個封包會加密","外部用戶至代理受到該 TLS 連線保護，代理至後端是另一段"]},{"stem":"辦公室打算把來賓 Wi-Fi 和員工裝置分開。除分用不同網路名稱外，哪項最能確認隔離生效？","choices":["請員工各用一種手機品牌連上服務","確認兩個網路名稱長度不同","保留網路設備購買發票供下次稽核","從來賓區依測試計畫確認無法連到應隔離的內部服務"]},{"stem":"同一服務給系統管理員和一般使用者不同權限，且同一角色的權限由角色規則一致配置。哪項最能說明撤銷一名員工管理權的方式？","choices":["將管理角色的說明改為一般使用者","移除該員工的管理角色指派並確認既有授權失效","保留指派並另發通知請其停止使用","刪除全體員工的應用程式帳號"]},{"stem":"門禁登入以員工卡配上個人 PIN；登入紀錄又寫入監控平台。何者屬於第二項因素以外的另一種安全用途？","choices":["員工卡讀取時間可代替 PIN 驗證","PIN 變成第三項因素，因平台會寫入紀錄","保存登入紀錄以支援事件調查與追溯","平台能寫入紀錄就代表不用核對卡片"]},{"stem":"某服務在建立資料品質稽核表時，主管希望能辨認每個人修改前後的變化。最合適記錄哪些資料？","choices":["每次資料庫顯示的畫面背景","全公司硬碟的裝機日期","全體操作員的日常登入密碼","受影響物件、操作者、修改時間與必要的變更內容"]},{"stem":"薪資檔案加密保存，同一台遭故障的設備也存著唯一一份解密金鑰。評估備援時最關鍵的是什麼？","choices":["資料備份及授權復原金鑰都要可取得，並一併驗證還原流程","只備份金鑰，薪資資料可由金鑰推回","只檢查備份檔大小符合即可認定可用","保留密文就能以同一演算法自動重生原金鑰"]},{"stem":"公共入口的搜尋流量擠壓事故通報功能的資源。哪一項最直接降低對事故通報的可用性影響？","choices":["提高整站的 TLS 憑證金鑰長度","把所有功能先改成使用相同資料欄位名稱","分離資源或保留容量給通報流程，並限制次要查詢的資源配額","將通報處理紀錄的保留時間縮短"]},{"stem":"同一台掃描設備的韌體可以在線更新。為降低裝置接受來源不明更新的風險，最直接的要求是什麼？","choices":["安裝前驗證更新簽章及受信任的發布金鑰","檔案夠小就允許更新","每次取用最新修改日期的檔案，不驗證來源","以更新檔的副檔名作為唯一的來源檢查"]},{"stem":"某客服系統顯示電話末三碼供外包人員核對，主管仍需在合規情況下調閱完整電話。這項安排屬於什麼資料保護設計？","choices":["依業務權限遮蔽部分資料，保留受管控的完整值","在所有畫面使用相同的完整資料","僅為網路封包加密並開放全部欄位","把所有顧客電話永久匿名化且無法追溯"]},{"stem":"電子帳單入口在身分服務暫停時，業務考慮把現有使用者權限永久放行。資安同仁要先確認哪些要素才能評估替代方式？","choices":["至少可同時開啟多少瀏覽器分頁","敏感資源範圍、現有身分證據的可信度、替代驗證及放行期限","新使用者說明書是否已翻成兩種語言","首頁圖片能否在行動網路載入"]},{"stem":"備份系統每週產生一份完整備份，其餘每天產生一份只包含自上次任何備份後變更的增量備份。要復原到星期三增量備份完成時，需準備什麼？","choices":["星期三之前的任一增量備份與空白資料庫","最近完整備份及星期三的增量備份，必可跳過中間所有增量","最近完整備份及之後到星期三的每份增量備份","只需星期三的增量備份"]},{"stem":"資訊組允許緊急存取由指定主管核准，期滿即回收，且安排另一人事後抽查。下列何者最能概括設計？","choices":["讓緊急權限成為例行固定角色","將臨時提升權限、到期撤權與獨立複核結合","以一人多帳號增加管理效率","只靠稽核日誌取代全部授權條件"]},{"stem":"資料管控政策將地址與案件類型分開存放。分析人員只需統計各類型件數。哪種安排最能落實其用途並降低曝露？","choices":["允許完整檔案下載，但在頁首標示供統計使用","將案件類型和地址一起批次加密，再讓所有分析人員共用解密權限","提供經彙總的件數和必要的分類，限制分析人員取得地址或逐筆識別資料","留存所有欄位，僅將地址改成較短的欄名"]}],"sources":[["命題範圍","115 年新進職員甄試簡章，附錄二第7頁「資通安全」","https://www.moea.gov.tw/Mns/dop/news/wHandNews_File.ashx?file_id=125862#page=35"],["1–3","NIST FIPS 199 §2，機密性、完整性與可用性","https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf"],["4、9–12、14、16–17、19–20、申論 A1","NIST SP 800-53 Rev. 5 第3章（AC、AU、IA、PE、PT、SC 控制族）","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"],["5–7、13、15","NIST SP 800-57 Part 1 Rev. 5 §3–4、§8，密碼功能、金鑰類型與生命週期","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf"],["8","IETF RFC 8446 §1，TLS 建立的安全通道","https://www.rfc-editor.org/rfc/rfc8446.html"],["11、17、申論 A1","NIST SP 800-63B-4 §2、§3、§5，鑑別保證、鑑別器及工作階段","https://pages.nist.gov/800-63-4/sp800-63b.html"],["13、18","NIST SP 800-34 Rev. 1 §3.4、§5.1，備份、復原策略及增量備份","https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"]],"essay":{"id":"A1","title":"來賓網路與維修區的存取","scenario":"某服務中心把來賓 Wi-Fi、員工辦公網路與設備維修區接到同一套基礎設施。來賓只需上網，員工需查工單，外包技師只在核准時段維護指定設備。","parts":[[6,"就三類使用者說明各自應取得哪些資源，以及為何應限制其他存取。"],[8,"提出區域隔離、身分鑑別及授權的安排，交代各自處理的風險。"],[6,"列出兩項可驗證的允許或拒絕案例，並說明應保存哪些紀錄供追查。"]]}},{"name":"資通安全法令與規範","rows":[{"stem":"《資通安全責任等級分級辦法》第1條說明其授權依據。這項辦法的母法是哪一部？","choices":["資通安全管理法","電子簽章法","個人資料保護法","通訊保障及監察法"]},{"stem":"某直轄市議會辦理自身資通安全責任等級定期作業。依分級辦法第3條，應採何種做法？","choices":["每五年由議會核定自身等級並免通知主管機關","每年核定自身等級並送主管機關備查","每三年提交等級由直轄市政府核定","每三年提交自身等級並報主管機關核定"]},{"stem":"有權提交或核定責任等級的機關，認為某受管機關內部的一個單位有另列等級的必要。依分級辦法第3條，應怎麼認定？","choices":["必須比該機關低一級，無須核對業務","得考量該單位業務性質，依第4條至第10條規定另行認定","依法只能使全機關所有內部單位列同一級","只要單位要求就依其自選等級列管"]},{"stem":"一家公立醫學中心擬依《資通安全責任等級分級辦法》判定責任等級。在無第10條所定調整的情況下，適用哪一等級？","choices":["B 級","D 級","A 級","C 級"]},{"stem":"一家關鍵基礎設施提供者，經中央目的事業主管機關按用戶數、區域、可替代性等因素認定，資通系統失效會產生「嚴重」影響。若無更高等級事由或例外調整，對應何級？","choices":["B 級","C 級","A 級","D 級"]},{"stem":"機關依法被核定為 C 級特定非公務機關，準備查閱機關層級的應辦事項。對應分級辦法哪一張附表？","choices":["附表五","附表七","附表六","附表九"]},{"stem":"某特定非公務機關想準用另一中央目的事業主管機關依《資通安全責任等級分級辦法》第11條第二項所定防護基準。依法須經誰同意？","choices":["所採系統的原廠部署工程師","所有採用該基準的公務機關","該特定非公務機關自己的中央目的事業主管機關","該特定非公務機關之任一受託廠商"]},{"stem":"有權提交或核定等級的公務機關，依分級辦法第10條考慮是否調整等級。哪一項是該條明列的評估事項？","choices":["機關功能受影響、失效或中斷","媒體平台帳號的追蹤數","往年採購案補件的平均天數","資訊設備的外殼顏色是否一致"]},{"stem":"公務機關收到一份尚未由其分享、但已依法公開的資安情資。該機關不是主管機關或中央目的事業主管機關。依《資通安全情資分享辦法》，何者正確？","choices":["須與全部特定非公務機關逐一分享","一律須於一小時內重新對外分享","就這筆已公開的情資無須再行分享","一律須先向原發布者核對，且由該機關重新公告才有效"]},{"stem":"機關準備分享情資，其中部分資訊屬營業秘密，提供可能侵害權利，題目也排除其他法規另有規定。單就《資通安全情資分享辦法》第4條第一項第一款，哪項是明列的例外事由？","choices":["資料原始檔的製作日期超過一年","提供者打算在下次會議再確認","接收者是同業公司","經當事人同意"]},{"stem":"中央目的事業主管機關發出指定情資，希望了解所管特定非公務機關採取哪些預防或應變措施。依《資通安全情資分享辦法》第6條，何者正確？","choices":["得通知接收該情資的機關回報所採措施","只能要求回報收件人，不能要求回報措施","須等發生重大事件後才能要求回報","只有情資提供者是境外組織時才能要求回報"]},{"stem":"分析人員把外部情資與內部情資進行關聯分析。依《資通安全情資分享辦法》第7條，哪組欄位是明列可用於關聯的項目？","choices":["機關員額、預算折舊及網站主色","接收日期、可用期間及威脅指標特性","維運人員的年資、座位編號及到職日","承辦人工號長度、聯繫時間及契約頁數"]},{"stem":"某機關在情資中發現一項資通產品可能危害國家資通安全，擬按《資通安全情資分享辦法》第11條處理。下列何者為該條指向的程序？","choices":["依電子簽章法辦理憑證續期","向原廠直接申請延長保固","按例行教育訓練程序結案","依危害國家資通安全產品審查辦法辦理"]},{"stem":"一家未適用《資通安全管理法》的法人，獲准依情資分享辦法第10條參與分享。准許機關就遵守該辦法第四條至第九條的事項，應採何種安排？","choices":["只要彼此口頭同意即可","以書面與該法人約定","以法人的資本額證明替代約定","讓該法人自行發表遵守意願即可"]},{"stem":"某機關依情資分享辦法辦理情資分享及獎勵，主管機關要委由所屬機關辦理。依該辦法第12條，可委任何者？","choices":["法務部行政執行署","內政部警政署","經濟部產業發展署","數位發展部資通安全署"]},{"stem":"調查機構接觸到一筆個資，該資料是當事人主動對不特定人揭露。依《個人資料保護法施行細則》第13條，這符合哪個概念？","choices":["僅限私下提供特定一人之資料","因資料被第三人公開而當然視為當事人同意","主管機關保有的機密資料","當事人自行公開之個人資料"]},{"stem":"公務機關將業務所需個人資料委託外部廠商處理，擬安排履約監督。依《個人資料保護法施行細則》第8條，有關確認受託者執行情況的做法，何者正確？","choices":["委託機關應定期確認並記錄結果","僅在契約終止後才有權查看執行情形","委託機關無須追蹤，由廠商自行決定是否受監督","簽約當天查核一次即可免留紀錄"]},{"stem":"《個人資料保護法施行細則》第27條說明「類似契約之關係」。下列哪一項屬於所列情形？","choices":["與某人從未接觸，但日後希望向他寄送行銷訊息","契約成立前為準備締約或交易而與當事人進行磋商","只因行業相同便取得對方既有客戶的聯絡資料","資料仲介未經接觸當事人而單方面建立身分清單"]},{"stem":"依《個人資料保護法》，某人向機關請求更正自己的聯絡資料。就施行細則第19條而言，他應如何敘明請求？","choices":["先證明機關人員具有故意","為適當的釋明","一律提出特定法院的確定判決","只需聲稱不喜歡原資料，不必敘明更正事由"]},{"stem":"一家公務機關在本月建立個人資料檔案，須辦理《個人資料保護法》第17條的資訊公開。依施行細則第23條，何者正確？","choices":["只能依當事人提出公開請求後起算期限","取得公開資格後即可任意變更公開方式","原則應於建立檔案後一個月內公開，變更時亦同","應在資料檔案建立滿一年後才得公開"]}],"sources":[["命題範圍","115 年新進職員甄試簡章，附錄二第7頁「資通安全」","https://www.moea.gov.tw/Mns/dop/news/wHandNews_File.ashx?file_id=125862#page=35"],["1–5、7–8","《資通安全責任等級分級辦法》第1題第1條、第2–3題第3條、第4–5題分別第4、5條、第7–8題分別第11、10條","https://law.moda.gov.tw/LawContent.aspx?id=FL089966"],["6","《資通安全責任等級分級辦法》第11條第一項及附表六","https://law.moda.gov.tw/LawContent.aspx?id=FL089966"],["9–15","《資通安全情資分享辦法》依序第3、4、6、7、11、10、12條","https://law.moda.gov.tw/LawContent.aspx?id=FL089963"],["16–20","《個人資料保護法施行細則》依序第13、8、27、19、23條","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022"],["申論 A2","《資通安全情資分享辦法》第4–7、9條","https://law.moda.gov.tw/LawContent.aspx?id=FL089963"]],"essay":{"id":"A2","title":"接收與分享資安情資","scenario":"某公營事業屬特定非公務機關，接獲中央目的事業主管機關指定的一份情資，發現來源可靠性及時效仍需查證。經關聯分析後另發現新型威脅。擬分享的報告包含依法不得分享且可分離的內容，指定分享管道當天亦無法使用。","parts":[[6,"說明機關對接收情資應採取的研判與因應，及主管機關或中央目的事業主管機關對指定情資可作的要求。"],[7,"說明新型威脅情資的分享義務，並交代分享前如何處理不得分享的內容與安全維護。"],[7,"寫出指定方式無法使用時須向誰取得同意，並舉出兩種法定替代方式。"]]}},{"name":"資通安全管理","rows":[{"stem":"同一批外勤設備的帳號由人資建檔、資訊部配置、業務主管核准。為避免沒人處理例外申請，應先補哪項制度？","choices":["將所有步驟交由申請人確認","把所有人列為共同核准者，省略最後責任","逐步指定決策與執行責任、代理與升級路徑","只指派會議召集人，讓每次承辦人自行決定"]},{"stem":"清冊中的系統「查詢入口」已退役，但帳單仍有費用且監控顯示服務帳號在使用。先判斷哪項工作適合？","choices":["直接刪除帳號、資料庫與所有可疑備份","直接把費用移到另一個專案後結案","因清冊已標退役而先清除監控紀錄","比對退役申請與實際相依、帳號及資源狀態，釐清後再關閉"]},{"stem":"公司將風險評估中的「影響」定義為損失程度，但各部門只填設備原價。最能改善估計的是什麼？","choices":["有備份的系統一律登記為無影響","只把設備按採購時間由舊到新排列","納入中斷、資料侵害和法定義務等不同後果及一致尺度","以機關付款總額作為每項事件的相同影響"]},{"stem":"某服務的現有監控能在偵測異常後通知值班人員，但不能阻止異常發生。風險處置時應如何理解此措施？","choices":["等同預先阻止所有可能事件","可直接用收信成功率代表整體風險消失","只要告警會寄出，就表示風險已被移除","主要縮短發現時間，仍應另外評估發生機率與止損能力"]},{"stem":"資訊部與客服部共同訂出備援目標，但未詢問現場何時可以正常接案。要校準目標，最適合使用什麼輸入？","choices":["由流程負責人提出中斷後果、尖峰時段和最低可運作服務要求","主要伺服器供應商建議的預設磁碟大小","前次稽核小組收到的資料總頁數","上月申請新增帳號的件數"]},{"stem":"供應商換掉遠端維護平台，向採購表示服務功能不變。公司要評估資安影響時，最應先查什麼？","choices":["維護人員是否使用相同品牌的螢幕","登入與資料路徑是否改變、哪些主體可存取及原有監控是否仍有效","供應商的客服標語與改版日期","新平台名稱是否沿用舊平台的縮寫"]},{"stem":"總部希望先了解某場演練的通報流程，不確定內部名冊中的聯絡人現在是否仍在職。如何查證較有效？","choices":["按演練腳本實際連絡主、備窗口並記錄接通與升級用時","將所有聯絡方式臨時改成正值班人員的私人帳號","只向最高主管證實名冊曾經編製過","列印名冊送各部門核章後直接認定所有人可聯絡"]},{"stem":"新建服務的安全需求寫成「系統應符合安全規範」而無法驗收。何種改寫較能避免爭議？","choices":["把「安全規範」改成「最高安全規範」即可","由廠商提出一份概括承諾，通過條件於上線後再談","沿用抽象文字，僅在契約上增加罰款金額","寫明適用的控制、具體通過條件、應交證據及驗收責任"]},{"stem":"季度報告寫著 95% 端點已納入監控。董事發現未納管的 5% 幾乎都是高風險維運設備。哪項呈現最能幫助決策？","choices":["只向董事提供端點總數及單一全公司平均","依重要性及所在地區拆分涵蓋率，並揭露未納管的高風險資產","將高風險設備自總數移除並標示達標","只保留大於 90% 的單位作為統計樣本"]},{"stem":"演練排定的復原目標要求兩小時，但演練只確認一項功能且在 90 分鐘完成。管理報告如何下結論較恰當？","choices":["以 90 分鐘作為組織今後全部服務共同復原目標","測試未超時即刪除所有未驗證系統的風險","所有功能視為合格，因測試早於兩小時完成","區分已證實的功能和未測的依賴及範圍，再排定完整驗證"]},{"stem":"供應商離場時要求共同帳號保留一週供交接。何種安排較能兼顧作業與責任？","choices":["不檢查交接需求，直接擴大所有舊帳號權限","延長所有共用帳號一年，之後再統一回收","將必要交接工作改由具名、限時與最小權限帳號執行，到期撤權並稽核","將共同帳號的密碼免費提供給新供應商"]},{"stem":"一項可能的外部事件出現在設備日志，但關鍵服務運轉正常。要決定何時通報給業務主管，宜先做什麼？","choices":["依訂定的事件分類、初步業務影響與證據評估門檻，並設定更新時點","只用日誌資料總量決定事件嚴重度","一看到告警即在公開社群宣布最嚴重事故","等所有原因確定且歷史紀錄已清空才通報"]},{"stem":"資料保存政策已要求從舊系統移除逾期資料；系統操作紀錄沒有刪除佐證。怎麼改善稽核性？","choices":["定義核准、紀錄及抽樣驗證方式，將正副本和例外期限納入","只看畫面上搜尋不到資料就視為所有位置均已刪除","用清理工具的授權發票替代刪除結果","把所有舊紀錄另存一份公開供核對"]},{"stem":"客服窗口臨時需要授權檔案分享，前版政策禁止公開連結但未提供對外合作流程。建立例外時何者較妥當？","choices":["以趕工理由永久取消該部門分享限制","限定對象、資料、期間及核准權責，設定安全交付與失效機制","將員工個人雲端空間列為核准交付管道","先開放全部資料夾供外部瀏覽，季末再確認"]},{"stem":"某事件第一次復盤將根因記為「人員未注意」，但檢查發現介面常讓輪班人員把舊檔當新版。改善項目最適合是什麼？","choices":["僅要求員工再簽一張注意事項","用事件發生次數決定哪位員工負全責","改善版本標示、加入覆核或阻擋錯版，並測試原情境是否可重現","減少寫下根因，避免已存同類資料"]},{"stem":"合約要定期提交供應商風險報告。供應商提供的是集團通用證明，但該證明未涵蓋本機關資料的實際服務地。應如何使用它？","choices":["用證明文件最末列的城市當作實際資料所在","先將集團所有子公司視為已覆蓋，再免除驗證","核對證明的範圍、期限及例外，對未涵蓋服務另取證或測試","證書上有企業 Logo 就視為供應鏈全面安全"]},{"stem":"管理階層要在兩項安全專案中取捨。方案甲可改善依法必須補強的缺失，方案乙可大幅減少工時但無法降低該缺失風險。最適合怎麼評估？","choices":["將所有完成不了的法定事項列為無須處理","只以節省工時最高者決定優先級","用專案採購價的低高替代風險影響","把法定要求、風險與營運效益列入決策並清楚交代先後與責任"]},{"stem":"年度事件指標顯示平均復原時間縮短，但兩件關鍵服務事件都超出目標。改善督導宜怎麼做？","choices":["按影響級別與服務分組檢視超標個案及依賴，訂出修正驗證","只用平均值證明所有關鍵服務均有改善","改成統計關案總數並停止測量用時","把兩件事件視為統計離群後剔除"]},{"stem":"輪班事故指揮人預定交接，但壓力下只口頭轉述「應已控制」。何種交接最可靠？","choices":["等事件完全結束再回頭補寫交接","列出當前影響、已做決策、待驗證事項、責任人與下一更新時間","雙方確認稱呼正確就可省略任何紀錄","只交接同仁的值班時數和出勤紀錄"]},{"stem":"演練發現依賴服務遲遲失效。本輪只能先做短期應變，再編列新服務預算。如何寫入風險處置紀錄以支持追蹤？","choices":["改善項目只列預算代碼，不寫決策人或期限","分列暫行措施、剩餘風險、核准期限、長期修正與複審條件","將暫行措施放在不同工作表，省略對原風險的連結","用新服務規劃完成視為現有風險已消失"]}],"sources":[["命題範圍","115 年新進職員甄試簡章，附錄二第7頁「資通安全」","https://www.moea.gov.tw/Mns/dop/news/wHandNews_File.ashx?file_id=125862#page=35"],["1–4、6–9、11–18、20、申論 B1","NIST CSF 2.0 附錄 A（GV.RM、GV.RR、GV.OV、GV.SC、ID.AM、ID.RA、ID.IM、PR.AA、PR.DS、RS.CO）","https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"],["5、7、10、18、20","NIST SP 800-34 Rev. 1 §3.2、§3.6，影響分析及演練","https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"],["8、申論 B1","NIST SP 800-218 v1.1 §3，PO.1、PO.4、PW.8（需求、檢核及測試）","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"],["6、11、16、申論 B1","NIST SP 800-161 Rev. 1 附錄 A（Supply Chain Risk Management、System and Services Acquisition 控制族）","https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"],["12、15、18–20","NIST SP 800-61 Rev. 3 §3 表2及表3，分析、通報、協調及持續改進","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"]],"essay":{"id":"B1","title":"委外系統的資安驗收","scenario":"營運部門準備驗收委外派工入口。廠商以集團通用驗證證明、前一版本的測試報告與「上線後再補」的承諾主張放行。新版本改了身分服務及資料交換流程。","parts":[[6,"指出三項現有證據的不足，說明查核證明範圍、版本或適用條件時要看什麼。"],[8,"為新版本訂出兩項可測試的驗收條件，並說明負責人和應交的證據。"],[6,"若業務要求先上線，提出例外決策應記錄的控制、期限、責任及複審方式。"]]}},{"name":"資通安全防護技術","rows":[{"stem":"一組遠端管理連線應由同一個受管入口進入。要減少繞過該入口的風險，應如何配置？","choices":["管理入口只顯示說明頁，設備仍對各來源開放","限制設備管理介面只接受受管入口來源，驗證其他來源受阻","以修改設備顯示名稱代替來源限制","在登入頁文字提醒使用受管入口即可"]},{"stem":"伺服器日誌在傳到集中平台時，須減少傳輸途中被竄改或被不受信端點冒充的風險。宜採哪種傳輸配置？","choices":["用普通文字傳輸，僅在檔名加入日期","允許各未驗證主機自行以他機身分送出紀錄","資料到達後全部改成同一來源代碼","使用驗證端點身分的加密傳輸，並控管收集端的信任配置"]},{"stem":"機關關閉某公用儲存區的匿名存取，但另一種共享連結仍可用。技術團隊最應確認什麼？","choices":["只確認管理頁面顯示儲存區名稱","各類授權路徑、共享連結和預設權限是否均符合預期政策","替已儲存的物件更改排序","重建整個儲存區的配額表但不檢查權限"]},{"stem":"會計系統使用時間型一次性驗證碼。不調整安全政策的前提下，同批硬體最近一致驗證失敗，系統更新後時鐘疑似偏移。先檢查什麼？","choices":["把帳號密碼長度縮短，推定可矯正時間","永久停用第二因素並改信任設備名稱","查證驗證端及設備的時間基準與偏移，再依既有程序修復同步","同時接受所有歷史時段的驗證碼"]},{"stem":"終端機疑似遺失，內部值班系統仍顯示其舊工作階段在線。較佳的初次處置是什麼？","choices":["依應變流程撤銷裝置及受影響工作階段，查閱遺失前後的存取紀錄","只在資產清冊標記遺失，不改動任何線上權限","先將帳號分配給另一位員工共用","只將舊終端機在顯示介面改名"]},{"stem":"客服應用在工作階段憑證中包含必須檢查的服務對象與有效期限。驗證端控制何者較妥當？","choices":["只驗證使用者顯示名稱是否已登入過","使用者提供哪個發行者公鑰就直接信任","只要欄位都存在就接受，不檢查是否合法","驗證簽章、可信發行者、預期服務對象與效期後才接受"]},{"stem":"公司使用雲端金鑰服務保護儲存區。稽核要確認儲存權限不足以直接取得解密能力。哪項驗證較切題？","choices":["分別查核儲存與金鑰政策，以受控測試身分驗證讀到密文仍無法解密","使用同一最高權限身分測所有下載行為","只查分區名稱是否相符","只檢查資料存入時間與金鑰建立日期"]},{"stem":"一台設備同時服務舊版與新版客戶端；只剩一個部門需要舊版加密設定。若一時無法淘汰舊設定，何種補償較佳？","choices":["把例外限制在必要對象及隔離的服務端點，監測使用並訂退場時限","讓所有新使用者預設使用舊設定以簡化測試","允許每位使用者自行選擇安全等級且不紀錄","同步降低所有端點的保護等級"]},{"stem":"新掃描程序可能對部分老舊現場控制設備造成過載。資安人員應怎麼取得可用的管理資訊？","choices":["只靠設備對外公開的配色辨識版本","把掃描的影響範圍留到實機發生故障後確認","在最忙時段直接以相同頻率掃描每一台","先以被動資料與資產紀錄盤點，再由現場確認允許的檢查方式及時窗"]},{"stem":"廠內管理軟體要套用配置基線，專案擔心未核准變更長期存在。哪項做法能及早發現偏離？","choices":["讓任何設備即時寫回基線以消除差異","以核准基線定期比對現況，產生差異紀錄並走變更確認","只有布署完成當日備份一次，日後不比對","停用所有日誌以避免未核准修改被紀錄"]},{"stem":"備援機測試時可正常啟動，卻讀不出備份的中文資料。切換前哪項檢查最能避免此問題？","choices":["只看備份檔案能否複製到另一個磁碟","在未還原資料前先宣告全系統可用","以核准版本和代表性資料做還原及格式完整性驗證，含業務功能抽查","只測備援主機的電源與風扇"]},{"stem":"入口系統以 Cookie 維持登入。要降低頁面端腳本直接讀取該工作階段 Cookie 的可能性，宜用何種屬性？","choices":["HttpOnly","Expires","Max-Age","Domain"]},{"stem":"新資料中心架構要確保時間戳可跨服務比對。監控也要能察覺來源失去同步。哪項安排最合適？","choices":["對服務採一致可信的時間來源，告警時差與同步失敗並留原始時間","用收到告警的時間覆寫原始紀錄","要求所有主機不分時區皆顯示相同名稱即可","每週由各團隊自行校正時間且不保留紀錄"]},{"stem":"SOC 對英文系統訊息做偵測規則，下版軟體更新後格式可能改變。如何避免規則失效而無人發現？","choices":["對全部來源套用無條件觸發並停止抽樣","遇到格式變動便永久靜音所有告警","保留可重播的合法測試事件，以預期告警和解析錯誤率驗證新版","只確認規則檔案是最新修改日期"]},{"stem":"機關發現供應商遠端帳號在未排定的時間登入。哪項調查初步做法最有辨識力？","choices":["以帳號和供應商名稱一致即可判為正常","等合約到期再審查該次連線","刪除可疑登入紀錄避免干擾例行報表","核對授權工單、管理入口操作、目標資產與來源資訊，保存可追溯紀錄"]},{"stem":"某伺服器出現無法判定是否涉及其他系統的異常檔案寫入，值班人員可先限制其非必要連線。何者較合理？","choices":["把受影響的紀錄複製到對外共用資料夾","只移除告警而維持所有原有連線","重設所有租戶的工作站並清除歷史紀錄","保存必要證據，按授權限制連線，並檢查同身分及相依資源的範圍"]},{"stem":"應用將新套件納入正式版本，資安掃描結果發現有版本差異。哪個紀錄最能供團隊判斷實際部署的元件？","choices":["採購時封面上的套件產品名稱","與正式建置產物相符的軟體物料清單、版本與來源驗證紀錄","僅看開發時下載目錄中檔案數量","團隊上次會議對套件功能的描述"]},{"stem":"同一套連線規則要套在辦公區、測試區與管制區。哪項檢查可確保正式套用前未誤開通訊？","choices":["測試一次公開網站可開即全區上線","以路由名稱一致推定各區政策一致","對照各區必要流量矩陣，分區驗證允許與拒絕案例並保留回復設定","只檢查配置檔字數一致"]},{"stem":"業務擔心對外發布的舊報表被搜尋引擎留存。發現連結此前開放，最新入口已限制存取。調查要先比對哪些資料？","choices":["搜尋結果頁顯示的圖示和網站配色","公開時段、已被索引或快取的副本、資源實際權限與存取紀錄","公文內文的字體設定和報表檔案大小","主機的 CPU 使用率與例行維運班表"]},{"stem":"客服入口由舊系統遷往新環境。切換後哪些結果最能證實舊入口已安全退場？","choices":["使用者登入新入口後，無須檢查任何舊帳號與金鑰","舊入口僅更改 DNS 顯示名稱，原管理介面維持可用","確認核准流量已轉向，舊服務憑證及路由已依計畫撤除，且監控無非預期連線","新環境首頁載入即視為舊入口已停用"]}],"sources":[["命題範圍","115 年新進職員甄試簡章，附錄二第7頁「資通安全」","https://www.moea.gov.tw/Mns/dop/news/wHandNews_File.ashx?file_id=125862#page=35"],["1–3、5、7–8、10–11、13–16、18、20、申論 B2","NIST SP 800-53 Rev. 5 第3章（AC、AU、CA、CM、CP、IA、IR、SC、SI 控制族）","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"],["4","IETF RFC 6238 §5.2、§6，時間步長及重新同步","https://www.rfc-editor.org/rfc/rfc6238.html"],["6","IETF RFC 7519 §4.1、§7.2，JWT 聲明與驗證","https://www.rfc-editor.org/rfc/rfc7519.html"],["9","NIST SP 800-82 Rev. 3 第5章，OT 資產盤點與監控相關架構考量","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"],["12","MDN Set-Cookie 文件，Attributes 的 HttpOnly 項目","https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"],["14–16、19、申論 B2","NIST SP 800-61 Rev. 3 §3 表3，偵測後分析、事件應變及復原","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"],["17","NIST SP 800-218 v1.1 §3 PS.3.2，軟體元件來源與物料清單","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"],["19","IETF RFC 9111 §3–4，共用快取的儲存與回應","https://www.rfc-editor.org/rfc/rfc9111.html"]],"essay":{"id":"B2","title":"集中日誌改版後的偵測缺口","scenario":"客服入口改版後，SOC 的異常登入告警突然少了一半。伺服器仍會產生日誌，但新舊版本的事件欄位不同，兩台設備的時間也不一致。值班人員仍可調閱既有原始紀錄。","parts":[[6,"提出三項應先核對的資料或指標，判斷告警下滑是運作改善、資料未進平台，或解析規則失效。"],[8,"說明如何保全原始紀錄、處理時間差，並用受控的合法測試事件驗證新版規則。"],[6,"訂出兩項可以判定覆蓋已恢復的條件，並提出一項日後改版前的驗收控制。"]]}},{"name":"共同科目英文","rows":[{"stem":"Several roads were closed after the storm, so the delivery company had to find an _____ route.","choices":["accurate","alternative","annual","ordinary"],"hint":"前面說原路無法通行，空格描述新路徑的用途。"},{"stem":"The pilot project helped the company _____ how much energy the new equipment actually used.","choices":["decorate","determine","borrow","pretend"],"hint":"從試辦計畫和 actually 所提示的查證目的推斷動詞。"},{"stem":"The public notice contains a _____ description of the changes. A more complete explanation is available on the website.","choices":["brief","mutual","willing","severe"],"hint":"第二句的 more complete 和空格形成對照。"},{"stem":"The department has decided to _____ a survey of staff training needs.","choices":["perform on","attend","adopt to","conduct"],"hint":"找可直接接 a survey 的常用搭配。"},{"stem":"The director apologized _____ the delay in publishing the annual report.","choices":["at","with","for","by"],"hint":"辨識 apologize 接原因時的介系詞。"},{"stem":"We are responsible _____ keeping the emergency contact list up to date.","choices":["with","for","of","at"],"hint":"辨識 responsible 後接工作責任的介系詞。"},{"stem":"Either the copies or the original _____ acceptable. You may submit whichever is easier to obtain.","choices":["have been","are","is","be"],"hint":"看最靠近動詞的名詞是單數還是複數。"},{"stem":"All employees who work in this area are required _____ protective glasses.","choices":["to wear","wearing","wear","wore"],"hint":"留意 are required 後接動作的結構。"},{"stem":"This is the branch _____ the maintenance team keeps its spare parts.","choices":["where","whose","who","whom"],"hint":"判斷關係子句已有主詞和受詞，還缺少哪種資訊。"},{"stem":"The safety video _____ by every new employee before entering the workshop.","choices":["must be watching","must watch","must have watching","must be watched"],"hint":"思考 video 和 watch 在句中的主動或被動關係。"},{"stem":"The contract includes two optional services, neither of _____ is needed during the trial period.","choices":["which","who","what","them"],"hint":"逗號後直接接延伸說明的子句，留意先行詞是服務。"},{"stem":"Although the machine is compact, it can produce a large _____ of printed labels in an hour.","choices":["amount","measure","much","number"],"hint":"先判斷 labels 可不可以數，再選適合的數量用語。"},{"stem":"Which option best completes the passage?","choices":["Because","Unless","Whereas","Although"],"passage":"The plant originally planned to replace all six pumps in one week. _____ equipment was delivered late, the team revised its schedule and started with the two pumps already on site.","hint":"辨別交貨延遲是排程變更的原因，還是和變更互相對照。"},{"stem":"Which option best completes the passage?","choices":["permission","confusion","assistance","instruction"],"passage":"On the first day, many participants went to the wrong room. To avoid further _____, staff printed new signs with room numbers in larger type.","hint":"找出工作人員想防止哪一種情況繼續發生。"},{"stem":"Which option best completes the passage?","choices":["because of","according to","instead of","apart from"],"passage":"The help desk now offers a callback service during busy periods. Callers can leave a number _____ waiting on the line.","hint":"判斷留言和在線等待是替代方式，還是因果關係。"},{"stem":"Which option best completes the passage?","choices":["expired","optional","unrelated","equivalent"],"passage":"The replacement filter was out of stock. The purchasing team asked another supplier whether it could provide an _____ model with the same specifications.","hint":"從 with the same specifications 推斷替用品所需的條件。"},{"stem":"Which option best completes the passage?","choices":["unless","because","while","so that"],"passage":"The workshop starts at 9 a.m. Doors open at 8:40. Participants who have already paid should bring their confirmation email, _____ those who have not paid should first visit the registration desk.","hint":"找出兩類參加者在報到程序上的差異。"},{"stem":"What can a staff member do at 9 a.m. on Tuesday?","choices":["Wait for the staff meeting to finish before using either building.","Use the vending machines in Building A.","Buy a meal at the cafeteria.","Use the vending machines in Building B."],"passage":"Notice: The vending machines in Building A will be unavailable on Tuesday while the power supply is tested. Machines in Building B will operate as usual. The cafeteria will open later than normal, at 10 a.m., on the same day.","hint":"逐一核對各項設施的地點與營運時段。"},{"stem":"What problem was the change primarily intended to address?","choices":["Text messages were more expensive than paper receipts.","Some customers did not want to provide an email address.","Drivers could not deliver packages on schedule.","Customers wanted every receipt sent both ways."],"passage":"A delivery company introduced paperless receipts. Some older customers were uneasy about leaving their email addresses. Rather than returning to paper for everyone, the company added a choice between a printed receipt and a text message. Complaints dropped in the next month.","hint":"辨別原政策遇到的障礙及改版提供的選擇。"},{"stem":"What does the manager suggest about the current report?","choices":["It counts every visitor twice.","It measures the time spent on each form.","It may undercount people who received help.","It proves that evening service should end."],"passage":"A neighborhood center offers evening help with online forms. Its monthly report counts each completed form as one visit. The manager notes that some residents need help creating an email account and leave before starting a form. The center is considering a second measure that counts people served at the desk.","hint":"辨認現行統計的計數單位，以及哪一種協助可能沒有被計入。"}],"sources":[["1–20，考科","115 年新進職員甄試簡章，正文第2頁「共同科目」","https://www.moea.gov.tw/Mns/dop/news/wHandNews_File.ashx?file_id=125862#page=6"],["1–20，題型","115 年新進職員甄試簡章，正文第10頁「五、試題題型」","https://www.moea.gov.tw/Mns/dop/news/wHandNews_File.ashx?file_id=125862#page=14"],["9–11，文法延伸","British Council LearnEnglish，B1–B2 Grammar 的 Relative clauses、Passives 單元","https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2"],["18–20，閱讀延伸","British Council LearnEnglish，B1 reading 與 B2 reading","https://learnenglish.britishcouncil.org/free-resources/reading"]]}]</script>
+<script>
+'use strict';
+const groups = JSON.parse(document.querySelector('#questionData').textContent);
+const date = '2026-12-17';
+const storageKey = 'moea-cyber-practice:' + date;
+const letters = 'ABCD';
+const get = id => document.getElementById(id);
+const manual = get('manual');
+const exportText = get('exportText');
+let selectedCourse = 0;
+let answers = {};
+const saveUnavailable = '此瀏覽器目前無法保存本機進度。關閉前請複製作答。';
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function validAnswer(value) {
+  return typeof value === 'string' && /^[A-D]$/.test(value);
+}
+
+function keyFor(course, number) {
+  return course + ':' + (number + 1);
+}
+
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  for (let course = 0; course < groups.length; course++) {
+    groups[course].rows.forEach((row, index) => {
+      const key = keyFor(course, index);
+      if (validAnswer(stored?.[key])) answers[key] = stored[key];
+    });
+  }
+} catch {
+  get('saveMessage').textContent = saveUnavailable;
+}
+
+function updateProgress() {
+  const rows = groups[selectedCourse].rows;
+  let count = 0;
+  rows.forEach((row, index) => {
+    const hasAnswer = validAnswer(answers[keyFor(selectedCourse, index)]);
+    if (hasAnswer) count++;
+    const link = get('jump').children[index];
+    link.dataset.answered = String(hasAnswer);
+    link.setAttribute('aria-label', '第' + (index + 1) + '題，' + (hasAnswer ? '已作答' : '未答'));
+  });
+  get('progress').textContent = '本科 ' + count + ' / 20　全卷 ' + Object.keys(answers).length + ' / 100';
+}
+
+function changeAnswer(key, value) {
+  if (validAnswer(value)) answers[key] = value;
+  else delete answers[key];
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(answers));
+  } catch {
+    get('saveMessage').textContent = saveUnavailable;
+  }
+  manual.hidden = true;
+  get('status').textContent = '';
+  updateProgress();
+}
+
+const tabs = groups.map((group, index) => {
+  const tab = element('button', group.name);
+  tab.type = 'button';
+  tab.addEventListener('click', () => render(index));
+  get('courses').append(tab);
+  return tab;
+});
+
+function questionCard(row, course, index) {
+  const key = keyFor(course, index);
+  const number = index + 1;
+  const card = element('article');
+  card.className = 'panel';
+  card.id = 'q-' + number;
+  card.tabIndex = -1;
+  const field = element('fieldset');
+  const legend = element('legend');
+  const id = element('span', '第 ' + number + ' 題');
+  id.className = 'num';
+  const stem = element('span', row.stem);
+  if (course === 4) stem.lang = 'en';
+  legend.append(id, stem);
+  field.append(legend);
+  if (row.passage) {
+    const passage = element('p', row.passage);
+    passage.id = 'passage-' + number;
+    passage.lang = 'en';
+    passage.className = 'passage';
+    field.setAttribute('aria-describedby', passage.id);
+    field.append(passage);
+  }
+  const choices = element('div');
+  choices.className = 'options';
+  row.choices.forEach((choice, option) => {
+    const label = element('label');
+    const radio = element('input');
+    radio.type = 'radio';
+    radio.name = key;
+    radio.value = letters[option];
+    radio.checked = answers[key] === radio.value;
+    radio.addEventListener('change', () => changeAnswer(key, radio.value));
+    const text = element('span', radio.value + '. ' + choice);
+    if (course === 4) text.lang = 'en';
+    label.append(radio, text);
+    choices.append(label);
+  });
+  field.append(choices);
+  if (row.hint) {
+    const hint = element('details');
+    hint.append(element('summary', '作答提示'), element('p', row.hint));
+    field.append(hint);
+  }
+  const clear = element('button', '清除此題作答');
+  clear.type = 'button';
+  clear.className = 'clear';
+  clear.setAttribute('aria-label', '清除第 ' + number + ' 題作答');
+  clear.addEventListener('click', () => {
+    choices.querySelectorAll('input').forEach(radio => { radio.checked = false; });
+    changeAnswer(key);
+  });
+  field.append(clear);
+  card.append(field);
+  return card;
+}
+
+function renderEssay(essay) {
+  const section = get('essay');
+  section.hidden = !essay;
+  section.replaceChildren();
+  if (!essay) return;
+
+  const heading = element('h3', '申論 ' + essay.id + '｜' + essay.title + '（20 分）');
+  const parts = element('ol');
+  for (const [points, prompt] of essay.parts) {
+    parts.append(element('li', prompt + '（' + points + ' 分）'));
+  }
+  section.append(heading, element('p', essay.scenario), parts,
+    element('p', '直接在聊天室以「' + essay.id + '（1）、（2）、（3）」標記作答。'));
+}
+
+function render(index) {
+  selectedCourse = index;
+  const group = groups[index];
+  get('courseTitle').textContent = group.name;
+  tabs.forEach((tab, number) => tab.setAttribute('aria-pressed', String(number === index)));
+  get('questions').replaceChildren(...group.rows.map((row, number) => questionCard(row, index, number)));
+  get('jump').replaceChildren(...group.rows.map((row, number) => {
+    const link = element('a', String(number + 1));
+    link.href = '#q-' + (number + 1);
+    return link;
+  }));
+  if (group.essay) {
+    const link = element('a', '申論');
+    link.href = '#essay';
+    get('jump').append(link);
+  }
+  renderEssay(group.essay);
+  get('sources').replaceChildren(...group.sources.map(([numbers, title, url]) => {
+    const entry = element('li', numbers + '｜');
+    const link = element('a', title);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    entry.append(link);
+    return entry;
+  }));
+  get('sources').parentElement.open = false;
+  get('status').textContent = '';
+  manual.hidden = true;
+  updateProgress();
+}
+
+function formatAnswers(courses) {
+  return '國營職員資通安全每日練習｜' + date + '\n\n' + courses.map(index => {
+    const group = groups[index];
+    const lines = group.rows.map((row, number) => {
+      const key = keyFor(index, number);
+      return String(number + 1).padStart(2, '0') + ' ' + (answers[key] ?? '未答');
+    });
+    return '【' + group.name + '｜' + date + '】\n' + lines.join('\n');
+  }).join('\n\n');
+}
+
+function selectExport() {
+  exportText.focus();
+  exportText.select();
+  exportText.setSelectionRange(0, exportText.value.length);
+}
+
+async function copyAnswers(courses) {
+  const formatted = formatAnswers(courses);
+  try {
+    await navigator.clipboard.writeText(formatted);
+    get('status').textContent = '已複製。請回到聊天室貼上。';
+    manual.hidden = true;
+  } catch {
+    exportText.value = formatted;
+    get('status').textContent = '剪貼簿無法寫入。請選取下方文字，手動複製。';
+    manual.hidden = false;
+    selectExport();
+  }
+}
+
+get('selectExport').addEventListener('click', selectExport);
+get('copyCourse').addEventListener('click', () => copyAnswers([selectedCourse]));
+get('copyAll').addEventListener('click', () => copyAnswers(groups.map((group, index) => index)));
+render(0);
+</script>
+</body>
+</html>
