@@ -20,6 +20,7 @@ a{color:#155e48;text-underline-offset:.18em}
 .status{min-height:1.65em;color:var(--quiet)}summary{cursor:pointer;color:var(--deep);font-weight:650;min-height:44px;padding:.48rem 0}
 .details-body p{max-width:62ch}.detail-link{margin-top:.55rem}
 .site-nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-bottom:.55rem}.site-nav a{display:inline-flex;align-items:center;min-height:44px}
+audio{display:block;width:100%;margin-top:.6rem}.controls label{font-weight:600}
 </style>
 </head>
 <body><main>
@@ -29,158 +30,118 @@ a{color:#155e48;text-underline-offset:.18em}
 <h2 id="player-heading">播放設定</h2>
 <div class="controls">
 <label for="rate">速度</label><select id="rate"><option value=".85">0.85 倍</option><option value="1" selected>正常</option><option value="1.15">1.15 倍</option></select>
-<button type="button" id="pause" disabled>暫停</button><button type="button" id="stop" disabled>停止</button>
 </div>
-<p class="status" id="status" role="status">選一集開始聽。使用裝置的語音朗讀，鎖定螢幕時可能暫停。</p>
-<noscript><p>開啟 JavaScript 後即可播放。</p></noscript>
+<p class="status">點選播放，或下載 MP3 離線收聽。</p>
 </section>
-<div id="episodes"></div>
+<article>
+<h3>第 1 集　誰能看、誰能改、能不能用</h3>
+<audio controls preload="none" src="./audio/commute-01.mp3" aria-label="第 1 集 誰能看、誰能改、能不能用"></audio>
+<p class="detail-link"><a href="./audio/commute-01.mp3" download>下載本集 MP3</a></p>
+<details><summary>逐字稿</summary><div class="details-body">
+<p>想像你快下班了，一打開報價系統，發現別的部門看到了不該看的報價，而且有一筆金額被改錯。隔天一早，系統還打不開。這三件事，看起來都是資安問題，但考題會要你分清楚哪裡出了問題。</p>
+<p>其他人不該看卻看到了，影響機密性。金額被不當改動，影響完整性。需要用的時候打不開，影響可用性。同一個事件可以同時影響好幾項。選擇題如果問最直接的影響，就找題幹最明確描述的結果。</p>
+<p>接著想想，登入報價系統之後，為什麼有些人只能看，有些人可以改？登入時，系統確認你是不是帳號的合法使用者，這叫身分驗證。登入後決定你能做什麼，叫授權。最小權限就是工作需要多少，就給多少。如果出納平常只對帳，月底才需要匯出，就可以另外核准限時匯出。</p>
+<p>多因素驗證考的是因素的種類。密碼和另一組固定的個人辨識碼，都是你知道的資訊。密碼加上已綁定的實體安全金鑰，才有知識和持有兩種類型。再留意一個實務陷阱。中央帳號停用後，服務端可能還有先前建立的登入狀態，所以要查服務端有沒有真的停止既有工作階段。</p>
+<p>換你想一下。如果同仁能正常登入，但只能看報價、不能改價，這在考身分驗證，還是授權？</p>
+<p>答案是授權。驗證回答你是誰，授權回答你能做什麼。回想前面的報價單：誰能看是機密性，能不能改還要看授權，內容有沒有被不當改動才是完整性。</p>
+</div></details>
+<p class="detail-link"><a href="./review.html#cia">CIA</a> · <a href="./review.html#access">身分驗證與最小權限</a> · <a href="./review.html#identity-controls">授權與撤權</a></p>
+</article>
+<article>
+<h3>第 2 集　簽章、憑證與網路分區</h3>
+<audio controls preload="none" src="./audio/commute-02.mp3" aria-label="第 2 集 簽章、憑證與網路分區"></audio>
+<p class="detail-link"><a href="./audio/commute-02.mp3" download>下載本集 MP3</a></p>
+<details><summary>逐字稿</summary><div class="details-body">
+<p>想像你收到一份發給各分公司的調價公告，而且有人會轉寄。今天來分清楚，怎麼知道內容有沒有被改、是誰發的，以及有沒有被不該看到的人讀到。</p>
+<p>雜湊像替檔案算出一串摘要。你要把它和可信來源公布的摘要比對。如果檔案和作為基準的摘要都放在任何人可以改的同一個地方，兩者一致也不足以證明檔案可信。</p>
+<p>再來，數位簽章可以讓收方用可信的驗證金鑰核對發送來源與內容完整性。文件本身是否保密，是加密或存取控制要處理的問題。做題時，題幹如果問防止別人讀取，先想保密。如果問來源與內容有沒有被改，先想數位簽章。</p>
+<p>網路連線的例子也類似。連線時，伺服器的憑證除了要有受信任的簽發鏈，名稱還要符合你要連的服務。如果你的目標是公司入口，拿到的憑證卻只涵蓋另一個檔案服務，名稱驗證就沒有通過。傳輸保護的範圍是連線，下載後的本機檔案還要靠儲存端的保護。</p>
+<p>講到網路區隔，記住不同措施各做一件事。子網路是位址範圍，虛擬區域網路劃分第二層廣播域，網路位址轉譯改的是位址，對外服務隔離區則搭配防火牆限制區與區之間的連線。</p>
+<p>換你想一下。公司把公開網站放在對外隔離區後，要驗證哪兩件事？</p>
+<p>驗證對外網站能照需求被使用，也驗證不該通往內部財務系統的流量確實被阻擋。正常案例和應拒絕的案例，都要測。</p>
+</div></details>
+<p class="detail-link"><a href="./review.html#hash">雜湊、加密與數位簽章</a> · <a href="./review.html#tls-pki">TLS 與信任鏈</a> · <a href="./review.html#network-design">網路分區</a></p>
+</article>
+<article>
+<h3>第 3 集　資安法規先找誰、何時、做什麼</h3>
+<audio controls preload="none" src="./audio/commute-03.mp3" aria-label="第 3 集 資安法規先找誰、何時、做什麼"></audio>
+<p class="detail-link"><a href="./audio/commute-03.mp3" download>下載本集 MP3</a></p>
+<details><summary>逐字稿</summary><div class="details-body">
+<p>法規題最常卡在，把幾組時間混在一起。今天用三個問題拆題，誰要做、從什麼時候算、要完成哪個動作。</p>
+<p>某公務機關九點十分知悉資安事件。依通報應變辦法第六條，首次通報要在知悉後一小時內，到主管機關指定的平臺通報。特定非公務機關也有知悉後一小時內的規定，在第十一條，依中央目的事業主管機關指定的方式通報。這兩個角色可能用不同管道。題目先標出機關類型，再判斷對象和方式。</p>
+<p>如果題目說，主管機關已經接到通報，現在要審核事件等級，就進到另一段時間軸。不要把首次通報、等級審核，以及後續損害控制的時限拿來互換。看到知悉、接獲、完成這些動詞，可以先在心裡畫出流程。</p>
+<p>再看委外。請廠商維運系統時，委託機關仍有選任、要求資安管理與監督的責任。作答可以寫到由誰核准廠商存取、什麼時候回收，以及要用哪份紀錄來核對。問法條則回到條文確認書面契約要求。</p>
+<p>個資和電子簽章也用同一種拆法。個資是一個人要查閱、拿複製本、更正，還是刪除。電子文件則先分清楚考的是法律效力、簽署推定，還是收文時間。遇到法規改版，先確認題目年度和已生效的條文。</p>
+<p>換你想一下。九點十分知悉事件，十點十分這個時間點在這個情境代表什麼？</p>
+<p>代表首次通報的一小時期限。若題目問的是受通報端的事件等級審核，要回去看另一條規定與它自己的起算點。</p>
+</div></details>
+<p class="detail-link"><a href="./review.html#taiwan-rules">臺灣資安法規</a> · <a href="./review.html#incident-law">事件通報與委外</a> · <a href="./review.html#privacy-signatures">個資權利與電子文件</a></p>
+</article>
+<article>
+<h3>第 4 集　備援、備份與申論怎麼驗收</h3>
+<audio controls preload="none" src="./audio/commute-04.mp3" aria-label="第 4 集 備援、備份與申論怎麼驗收"></audio>
+<p class="detail-link"><a href="./audio/commute-04.mp3" download>下載本集 MP3</a></p>
+<details><summary>逐字稿</summary><div class="details-body">
+<p>下午三點，派工系統停機。下午五點，系統回來了。不過派工資料只還原到下午兩點半。這裡面有兩個不同的結果。服務實際花了兩小時恢復，資料則可能少掉半小時。</p>
+<p>記得把事前目標跟事後實測分開。恢復時間目標，問服務應該在多久內恢復。復原點目標，問資料應該回到哪個時間點，常用中斷前最多能容忍遺失多久的資料來表達。如果要求一小時內恢復、資料最多少半小時，剛剛的案例就是時間未達標，資料復原點剛好達標。</p>
+<p>備援和備份也很常一起出現。備援讓故障時有另一個環境接手。備份保留能還原的歷史版本。假如一筆工單被誤刪，刪除動作又同步到備援站，這時要找的是誤刪以前的版本。</p>
+<p>申論想答得完整，可以寫成控制措施、驗收標準、查核證據。比如有人採用人工派工當備案。措施是演練紙本工單回填。標準是要在規定時間內回填完成，筆數和關鍵欄位都對得上。證據就是紙本工單、回填時間，以及逐筆對帳結果。</p>
+<p>碰到稽核題也一樣。宣導簽到只能證明課有上。如果想證明匯出報表都有核准，就應抽新發生的匯出紀錄，和核准單逐筆核對。</p>
+<p>換你想一下。備份排程顯示成功，夠不夠判定系統能恢復業務？</p>
+<p>還要真正還原，並驗證檔案能開、資料版本正確、權限符合要求，最後由業務單位確認關鍵流程可以運作。</p>
+</div></details>
+<p class="detail-link"><a href="./review.html#recovery">RTO、RPO 與還原</a> · <a href="./review.html#isms">ISMS 與稽核</a> · <a href="./review.html#governance-evidence">治理與驗收證據</a></p>
+</article>
+<article>
+<h3>第 5 集　監控工具、雲端責任與事件應變</h3>
+<audio controls preload="none" src="./audio/commute-05.mp3" aria-label="第 5 集 監控工具、雲端責任與事件應變"></audio>
+<p class="detail-link"><a href="./audio/commute-05.mp3" download>下載本集 MP3</a></p>
+<details><summary>逐字稿</summary><div class="details-body">
+<p>夜班值班人員發現兩件事。端點工具有告警，中央監控卻沒出聲。先想想，你要處理的是機器上的異常，還是告警沒有送到，或者兩個都要查？</p>
+<p>選工具要看它的工作。安全資訊與事件管理工具，負責集中不同來源的紀錄並做關聯。端點偵測與回應工具，重點在端點活動。延伸偵測與回應，整合更多防護來源。安全協調與自動化回應，則把通知、核准、派工等程序接起來。題目如果說，跨來源找出相關事件，先想集中關聯。說按照預先定義流程協調工具，先想編排與自動化。</p>
+<p>中央沒有訊號時，依序查來源有沒有產生、傳輸有沒有中斷、平台有沒有收件、規則有沒有觸發，以及最後有沒有人收到。不要只看到中央畫面沒告警，就推論今天一切正常。</p>
+<p>如果服務是上雲的，再多問一個問題，這一段由誰負責？以租用的軟體服務為例，供應商通常維護應用程式，但客戶機關仍要決定帳號和資料權限。發生事件後，先依程序限制影響、記錄已做的處置並保留證據。再從可信的復原點恢復，逐步確認重要業務是否能用。</p>
+<p>換你想一下。你要證明重大告警真的會到值班人員手中，只檢查告警規則已開啟，夠不夠？</p>
+<p>還要用經核准的測試事件走完整條路徑，核對同一事件的來源、收件、規則觸發和通知。這才是能放進申論的驗收證據。</p>
+</div></details>
+<p class="detail-link"><a href="./review.html#security-operations">監控工具</a> · <a href="./review.html#cloud-security">雲端責任</a> · <a href="./review.html#response">事件應變與復原</a></p>
+</article>
+<article>
+<h3>第 6 集　共同英文，聽出搭配、轉折和題目問的原因</h3>
+<audio controls preload="none" src="./audio/commute-06.mp3" aria-label="第 6 集 共同英文，聽出搭配、轉折和題目問的原因"></audio>
+<p class="detail-link"><a href="./audio/commute-06.mp3" download>下載本集 MP3</a></p>
+<details><summary>逐字稿</summary><div class="details-body">
+<p>今天是共同英文。先聽一句搭配題。注意動詞和介系詞。</p>
+<p lang="en-US">All suppliers must comply with the new policy.</p>
+<p>意思是，所有供應商都必須遵循新政策。把下面這組一起記。</p>
+<p lang="en-US">Comply with a policy. Reach an agreement.</p>
+<p>前一句是遵循政策。後一句是達成協議。做選擇題時，先聽或先讀受詞，再選能和它搭配的動詞。</p>
+<p>接著練轉折。</p>
+<p lang="en-US">Online booking saved time. However, some visitors still needed help.</p>
+<p>前一句說線上預約省時間，後一句說有些人仍需要協助。中間的字帶出的是落差。如果選表示因此的連接詞，前一句就得能解釋後一句為什麼發生。</p>
+<p>最後練閱讀的因果定位。聽兩句。</p>
+<p lang="en-US">The library added an evening tour for visitors who worked during the day. Attendance increased after the library began accepting phone bookings.</p>
+<p lang="en-US">Why did the library add an evening tour?</p>
+<p>答案是服務白天要工作的訪客。電話預約是後來提高出席的做法。題目問新增場次的理由，就回第一句。題目若問人數怎麼增加，再去第二句。</p>
+<p>複習一下。搭配題先辨認動詞和受詞。克漏字看前後句是轉折還是因果。閱讀題先圈問的是哪件事，再去找對應證據。</p>
+</div></details>
+<p class="detail-link"><a href="./review-english.html">共同英文觀念複習</a></p>
+</article>
 </main>
-<script type="application/json" id="episode-data">[{"title":"誰能看、誰能改、能不能用","links":[["cia","CIA"],["access","身分驗證與最小權限"],["identity-controls","授權與撤權"]],"segments":["今天用一張報價單複習四個常考概念。想像下班前，財務同仁打開報價系統，發現報價被其他部門看到了、其中一筆金額也被改錯了。隔天早上，系統又暫時打不開。這三件事看起來都叫資安問題，但回答時要分清楚。","其他人不該看卻看到了，影響機密性。金額被不當改動，影響完整性。需要用的時候打不開，影響可用性。同一個事件可以同時影響好幾項。選擇題如果問最直接的影響，就找題幹最明確描述的結果。","接著想想：登入報價系統之後，為什麼有些人只能看，有些人可以改？登入時，系統確認你是不是帳號的合法使用者，這叫身分驗證。登入後決定你能做什麼，叫授權。最小權限就是工作需要多少，就給多少。如果出納平常只對帳，月底才需要匯出，就可以另外核准限時匯出。","多因素驗證考的是因素的種類。密碼和另一組固定的個人辨識碼，都是你知道的資訊。密碼加上已綁定的實體安全金鑰，才有知識和持有兩種類型。再留意一個實務陷阱。中央帳號停用後，服務端可能還有先前建立的登入狀態，所以要查服務端有沒有真的停止既有工作階段。","快問快答。如果同仁能正常登入，但只能看報價、不能改價，這在考身分驗證，還是授權？",{"pause":true},"答案是授權。驗證回答你是誰，授權回答你能做什麼。回想前面的報價單：誰能看是機密性，能不能改還要看授權，內容有沒有被不當改動才是完整性。"]},{"title":"簽章、憑證與網路分區","links":[["hash","雜湊、加密與數位簽章"],["tls-pki","TLS 與信任鏈"],["network-design","網路分區"]],"segments":["想像你收到一份發給各分公司的調價公告，而且有人會轉寄。今天來分清楚，怎麼知道內容有沒有被改、是誰發的，以及有沒有被不該看到的人讀到。","雜湊像替檔案算出一串摘要。你要把它和可信來源公布的摘要比對。如果檔案和作為基準的摘要都放在任何人可以改的同一個地方，兩者一致也不足以證明檔案可信。","再來，數位簽章可以讓收方用可信的驗證金鑰核對發送來源與內容完整性。文件本身是否保密，是加密或存取控制要處理的問題。做題時，題幹如果問防止別人讀取，先想保密。如果問來源與內容有沒有被改，先想數位簽章。","網路連線的例子也類似。連線時，伺服器的憑證除了要有受信任的簽發鏈，名稱還要符合你要連的服務。如果你的目標是公司入口，拿到的憑證卻只涵蓋另一個檔案服務，名稱驗證就沒有通過。傳輸保護的範圍是連線，下載後的本機檔案還要靠儲存端的保護。","講到網路區隔，記住不同措施各做一件事。子網路是位址範圍，虛擬區域網路劃分第二層廣播域，網路位址轉譯改的是位址，對外服務隔離區則搭配防火牆限制區與區之間的連線。","快問快答。公司把公開網站放在對外隔離區後，要驗證哪兩件事？",{"pause":true},"驗證對外網站能照需求被使用，也驗證不該通往內部財務系統的流量確實被阻擋。正常案例和應拒絕的案例，都要測。"]},{"title":"資安法規先找誰、何時、做什麼","links":[["taiwan-rules","臺灣資安法規"],["incident-law","事件通報與委外"],["privacy-signatures","個資權利與電子文件"]],"segments":["法規題最常卡在，把幾組時間混在一起。今天用三個問題拆題，誰要做、從什麼時候算、要完成哪個動作。","某公務機關九點十分知悉資安事件。依通報應變辦法第六條，首次通報要在知悉後一小時內，到主管機關指定的平臺通報。特定非公務機關也有知悉後一小時內的規定，在第十一條，依中央目的事業主管機關指定的方式通報。這兩個角色可能用不同管道。題目先標出機關類型，再判斷對象和方式。","如果題目說，主管機關已經接到通報，現在要審核事件等級，就進到另一段時間軸。不要把首次通報、等級審核，以及後續損害控制的時限拿來互換。看到知悉、接獲、完成這些動詞，可以先在心裡畫出流程。","再看委外。請廠商維運系統時，委託機關仍有選任、要求資安管理與監督的責任。作答可以寫到由誰核准廠商存取、什麼時候回收，以及要用哪份紀錄來核對。問法條則回到條文確認書面契約要求。","個資和電子簽章也用同一種拆法。個資是一個人要查閱、拿複製本、更正，還是刪除。電子文件則先分清楚考的是法律效力、簽署推定，還是收文時間。遇到法規改版，先確認題目年度和已生效的條文。","快問快答。九點十分知悉事件，十點十分這個時間點在這個情境代表什麼？",{"pause":true},"代表首次通報的一小時期限。若題目問的是受通報端的事件等級審核，要回去看另一條規定與它自己的起算點。"]},{"title":"備援、備份與申論怎麼驗收","links":[["recovery","RTO、RPO 與還原"],["isms","ISMS 與稽核"],["governance-evidence","治理與驗收證據"]],"segments":["下午三點，派工系統停機。下午五點，系統回來了。不過派工資料只還原到下午兩點半。這裡面有兩個不同的結果。服務實際花了兩小時恢復，資料則可能少掉半小時。","記得把事前目標跟事後實測分開。恢復時間目標，問服務應該在多久內恢復。復原點目標，問資料應該回到哪個時間點，常用中斷前最多能容忍遺失多久的資料來表達。如果要求一小時內恢復、資料最多少半小時，剛剛的案例就是時間未達標，資料復原點剛好達標。","備援和備份也很常一起出現。備援讓故障時有另一個環境接手。備份保留能還原的歷史版本。假如一筆工單被誤刪，刪除動作又同步到備援站，這時要找的是誤刪以前的版本。","申論想答得完整，可以寫成控制措施、驗收標準、查核證據。比如有人採用人工派工當備案。措施是演練紙本工單回填。標準是要在規定時間內回填完成，筆數和關鍵欄位都對得上。證據就是紙本工單、回填時間，以及逐筆對帳結果。","碰到稽核題也一樣。宣導簽到只能證明課有上。如果想證明匯出報表都有核准，就應抽新發生的匯出紀錄，和核准單逐筆核對。","快問快答。備份排程顯示成功，夠不夠判定系統能恢復業務？",{"pause":true},"還要真正還原，並驗證檔案能開、資料版本正確、權限符合要求，最後由業務單位確認關鍵流程可以運作。"]},{"title":"監控工具、雲端責任與事件應變","links":[["security-operations","監控工具"],["cloud-security","雲端責任"],["response","事件應變與復原"]],"segments":["夜班值班人員發現兩件事。端點工具有告警，中央監控卻沒出聲。先想想，你要處理的是機器上的異常，還是告警沒有送到，或者兩個都要查？","選工具要看它的工作。安全資訊與事件管理工具，負責集中不同來源的紀錄並做關聯。端點偵測與回應工具，重點在端點活動。延伸偵測與回應，整合更多防護來源。安全協調與自動化回應，則把通知、核准、派工等程序接起來。題目如果說，跨來源找出相關事件，先想集中關聯。說按照預先定義流程協調工具，先想編排與自動化。","中央沒有訊號時，依序查來源有沒有產生、傳輸有沒有中斷、平台有沒有收件、規則有沒有觸發，以及最後有沒有人收到。不要只看到中央畫面沒告警，就推論今天一切正常。","如果服務是上雲的，再多問一個問題，這一段由誰負責？以租用的軟體服務為例，供應商通常維護應用程式，但客戶機關仍要決定帳號和資料權限。發生事件後，先依程序限制影響、記錄已做的處置並保留證據。再從可信的復原點恢復，逐步確認重要業務是否能用。","快問快答。你要證明重大告警真的會到值班人員手中，只檢查告警規則已開啟，夠不夠？",{"pause":true},"還要用經核准的測試事件走完整條路徑，核對同一事件的來源、收件、規則觸發和通知。這才是能放進申論的驗收證據。"]},{"title":"共同英文，聽出搭配、轉折和題目問的原因","english":true,"segments":["今天是共同英文。先聽一句搭配題。注意動詞和介系詞。",["en-US","All suppliers must comply with the new policy."],"意思是，所有供應商都必須遵循新政策。把下面這組一起記。",["en-US","Comply with a policy. Reach an agreement."],"前一句是遵循政策。後一句是達成協議。做選擇題時，先聽或先讀受詞，再選能和它搭配的動詞。","接著練轉折。",["en-US","Online booking saved time. However, some visitors still needed help."],"前一句說線上預約省時間，後一句說有些人仍需要協助。中間的字帶出的是落差。如果選表示因此的連接詞，前一句就得能解釋後一句為什麼發生。","最後練閱讀的因果定位。聽兩句。",["en-US","The library added an evening tour for visitors who worked during the day. Attendance increased after the library began accepting phone bookings."],["en-US","Why did the library add an evening tour?"],{"pause":true},"答案是服務白天要工作的訪客。電話預約是後來提高出席的做法。題目問新增場次的理由，就回第一句。題目若問人數怎麼增加，再去第二句。","複習一下。搭配題先辨認動詞和受詞。克漏字看前後句是轉折還是因果。閱讀題先圈問的是哪件事，再去找對應證據。"]}]</script>
 <script>
 'use strict';
-const episodes = JSON.parse(document.getElementById('episode-data').textContent);
-const synth = window.speechSynthesis;
-const supported = !!synth && typeof SpeechSynthesisUtterance === 'function';
-const status = document.getElementById('status');
-const pause = document.getElementById('pause');
-const stop = document.getElementById('stop');
 const rate = document.getElementById('rate');
-const buttons = [];
-const site = './';
-let sequence = 0;
-let active = -1;
-let current = null;
-let timer = null;
-let nextStep = null;
-let paused = false;
-
-function element(tag, label) {
-  const node = document.createElement(tag);
-  if (label !== undefined) node.textContent = label;
-  return node;
-}
-function refresh() {
-  pause.disabled = stop.disabled = active < 0;
-  pause.textContent = paused ? '繼續' : '暫停';
-  buttons.forEach((button, index) => {
-    button.setAttribute('aria-pressed', String(index === active));
-    button.textContent = index === active ? '從頭播放' : '播放這集';
-  });
-}
-function reset() {
-  sequence++;
-  clearTimeout(timer);
-  timer = null;
-  nextStep = null;
-  current = null;
-  active = -1;
-  paused = false;
-  if (supported) synth.cancel();
-  refresh();
-}
-function defer(action, delay) {
-  nextStep = action;
-  timer = setTimeout(() => {
-    timer = null;
-    if (paused) return;
-    nextStep = null;
-    action();
-  }, delay);
-}
-function playVerse(episode, index, token) {
-  if (token !== sequence) return;
-  if (index === episode.segments.length) {
-    active = -1;
-    current = null;
-    status.textContent = '已播完｜' + episode.title;
-    refresh();
-    return;
-  }
-  const segment = episode.segments[index];
-  const advance = () => playVerse(episode, index + 1, token);
-  if (segment.pause) { defer(advance, 3200); return; }
-  const [lang, line] = Array.isArray(segment) ? segment : ['zh-TW', segment];
-  const utterance = new SpeechSynthesisUtterance(line);
-  utterance.lang = lang;
-  utterance.rate = Number(rate.value);
-  const voices = synth.getVoices();
-  const match = voices.filter(voice => voice.lang.replace('_', '-').toLowerCase() === lang.toLowerCase());
-  const voice = match.find(voice => voice.localService) ?? match[0];
-  if (voice) utterance.voice = voice;
-  utterance.onend = () => {
-    if (token !== sequence) return;
-    current = null;
-    defer(advance, 300);
-  };
-  utterance.onerror = () => {
-    if (token !== sequence) return;
-    reset();
-    status.textContent = '裝置未能朗讀。請檢查瀏覽器語音設定，或展開逐字稿。';
-  };
-  current = utterance;
-  synth.speak(utterance);
-}
-function play(index) {
-  reset();
-  if (synth.paused) synth.resume();
-  active = index;
-  status.textContent = '播放中｜第 ' + (index + 1) + ' 集，' + episodes[index].title;
-  refresh();
-  playVerse(episodes[index], 0, sequence);
-}
-pause.addEventListener('click', () => {
-  paused = !paused;
-  if (paused && current) synth.pause();
-  if (!paused) {
-    if (synth.paused) synth.resume();
-    if (timer === null && nextStep) {
-      const step = nextStep;
-      nextStep = null;
-      step();
+const episodes = [...document.querySelectorAll('audio')];
+rate.addEventListener('change', () => {
+  for (const episode of episodes) episode.playbackRate = Number(rate.value);
+});
+for (const episode of episodes) {
+  episode.addEventListener('play', () => {
+    episode.playbackRate = Number(rate.value);
+    for (const other of episodes) {
+      if (other !== episode && !other.paused) other.pause();
     }
-  }
-  refresh();
-});
-stop.addEventListener('click', () => {
-  reset();
-  status.textContent = '已停止播放。';
-});
-episodes.forEach((episode, index) => {
-  const card = element('article');
-  const heading = element('h3', '第 ' + (index + 1) + ' 集　' + episode.title);
-  const button = element('button', '播放這集');
-  button.type = 'button';
-  button.disabled = !supported;
-  button.dataset.action = 'play';
-  button.addEventListener('click', () => play(index));
-  buttons.push(button);
-  const details = element('details');
-  const body = element('div');
-  body.className = 'details-body';
-  for (const line of episode.segments) {
-    if (line.pause) continue;
-    const p = element('p', Array.isArray(line) ? line[1] : line);
-    if (Array.isArray(line)) p.lang = line[0];
-    body.append(p);
-  }
-  details.append(element('summary', '逐字稿'), body);
-  card.append(heading, button, details);
-  const sources = element('p');
-  sources.className = 'detail-link';
-  const links = episode.english ? [['review-english.html','共同英文觀念複習']] :
-    episode.links.map(([anchor, label]) => ['review.html#' + anchor, label]);
-  links.forEach(([url, label], n) => {
-    if (n) sources.append(' · ');
-    const a = element('a', label);
-    a.href = site + url;
-    sources.append(a);
   });
-  card.append(sources);
-  document.getElementById('episodes').append(card);
-});
-if (!supported) status.textContent = '此檢視模式無法朗讀。請下載後用瀏覽器開啟，或展開逐字稿。';
-refresh();
+}
 </script>
-</body>
-</html>
+</body></html>
