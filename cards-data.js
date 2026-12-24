@@ -877,7 +877,8 @@ window.studyCards = {
       "front": "verify",
       "back": "動詞｜核實、驗證",
       "example": "Please verify the requester’s identity.",
-      "translation": "請核實申請人的身分。"
+      "translation": "請核實申請人的身分。",
+      "group": "core"
     },
     "english-2": {
       "id": "english-2",
@@ -886,7 +887,8 @@ window.studyCards = {
       "front": "confirm",
       "back": "動詞｜確認",
       "example": "Can you confirm the meeting time?",
-      "translation": "你能確認會議時間嗎？"
+      "translation": "你能確認會議時間嗎？",
+      "group": "core"
     },
     "english-3": {
       "id": "english-3",
@@ -895,7 +897,8 @@ window.studyCards = {
       "front": "postpone",
       "back": "動詞｜延後、延期",
       "example": "We postponed the meeting until Friday.",
-      "translation": "我們把會議延到星期五。"
+      "translation": "我們把會議延到星期五。",
+      "group": "core"
     },
     "english-4": {
       "id": "english-4",
@@ -904,7 +907,8 @@ window.studyCards = {
       "front": "shortage",
       "back": "名詞｜短缺",
       "example": "There is a shortage of raw materials.",
-      "translation": "原料短缺。"
+      "translation": "原料短缺。",
+      "group": "core"
     },
     "english-5": {
       "id": "english-5",
@@ -913,7 +917,8 @@ window.studyCards = {
       "front": "comply with",
       "back": "片語｜遵守、符合",
       "example": "All staff must comply with safety regulations.",
-      "translation": "所有員工都必須遵守安全規定。"
+      "translation": "所有員工都必須遵守安全規定。",
+      "group": "core"
     },
     "english-6": {
       "id": "english-6",
@@ -922,7 +927,8 @@ window.studyCards = {
       "front": "contradictory",
       "back": "形容詞｜互相矛盾的",
       "example": "The two reports reached contradictory conclusions.",
-      "translation": "兩份報告得出了互相矛盾的結論。"
+      "translation": "兩份報告得出了互相矛盾的結論。",
+      "group": "core"
     },
     "english-7": {
       "id": "english-7",
@@ -931,7 +937,8 @@ window.studyCards = {
       "front": "expire",
       "back": "動詞｜到期、失效",
       "example": "The agreement expires in June.",
-      "translation": "這份協議在六月到期。"
+      "translation": "這份協議在六月到期。",
+      "group": "core"
     },
     "english-8": {
       "id": "english-8",
@@ -940,7 +947,8 @@ window.studyCards = {
       "front": "determine",
       "back": "動詞｜查明、確定",
       "example": "We need to determine the cause of the outage.",
-      "translation": "我們需要查明服務中斷的原因。"
+      "translation": "我們需要查明服務中斷的原因。",
+      "group": "core"
     },
     "english-9": {
       "id": "english-9",
@@ -949,7 +957,8 @@ window.studyCards = {
       "front": "estimate",
       "back": "名詞／動詞｜估計、估算",
       "example": "Could you provide a cost estimate?",
-      "translation": "你可以提供一份成本估算嗎？"
+      "translation": "你可以提供一份成本估算嗎？",
+      "group": "core"
     },
     "english-10": {
       "id": "english-10",
@@ -958,7 +967,8 @@ window.studyCards = {
       "front": "suspicious",
       "back": "形容詞｜可疑的",
       "example": "Report any suspicious activity.",
-      "translation": "請回報任何可疑活動。"
+      "translation": "請回報任何可疑活動。",
+      "group": "core"
     },
     "english-11": {
       "id": "english-11",
@@ -967,7 +977,8 @@ window.studyCards = {
       "front": "legitimate",
       "back": "形容詞｜正當的、真實可信的",
       "example": "Check whether the request is legitimate.",
-      "translation": "確認這項請求是否真實可信。"
+      "translation": "確認這項請求是否真實可信。",
+      "group": "core"
     },
     "english-12": {
       "id": "english-12",
@@ -976,7 +987,8 @@ window.studyCards = {
       "front": "attachment",
       "back": "名詞｜附件",
       "example": "The email included an attachment.",
-      "translation": "這封電子郵件附了一份檔案。"
+      "translation": "這封電子郵件附了一份檔案。",
+      "group": "core"
     },
     "english-13": {
       "id": "english-13",
@@ -985,7 +997,8 @@ window.studyCards = {
       "front": "outage",
       "back": "名詞｜服務中斷、停電",
       "example": "The outage lasted for an hour.",
-      "translation": "服務中斷持續了一小時。"
+      "translation": "服務中斷持續了一小時。",
+      "group": "core"
     },
     "english-14": {
       "id": "english-14",
@@ -994,7 +1007,8 @@ window.studyCards = {
       "front": "permission",
       "back": "名詞｜許可、權限",
       "example": "You need written permission to enter.",
-      "translation": "你需要書面許可才能進入。"
+      "translation": "你需要書面許可才能進入。",
+      "group": "core"
     },
     "english-15": {
       "id": "english-15",
@@ -1003,7 +1017,8 @@ window.studyCards = {
       "front": "available",
       "back": "形容詞｜可取得的、可使用的、有空的",
       "example": "The booking system is available online.",
-      "translation": "預約系統可在線上使用。"
+      "translation": "預約系統可在線上使用。",
+      "group": "core"
     },
     "english-16": {
       "id": "english-16",
@@ -1012,7 +1027,8 @@ window.studyCards = {
       "front": "temporary",
       "back": "形容詞｜暫時的",
       "example": "We granted temporary access.",
-      "translation": "我們提供了臨時存取權限。"
+      "translation": "我們提供了臨時存取權限。",
+      "group": "core"
     },
     "english-17": {
       "id": "english-17",
@@ -1021,7 +1037,8 @@ window.studyCards = {
       "front": "document",
       "back": "動詞｜記錄、留下書面紀錄",
       "example": "Please document every change.",
-      "translation": "請把每項變更都記錄下來。"
+      "translation": "請把每項變更都記錄下來。",
+      "group": "core"
     },
     "english-18": {
       "id": "english-18",
@@ -1030,7 +1047,8 @@ window.studyCards = {
       "front": "data breach",
       "back": "名詞｜資料外洩事件",
       "example": "The team responded to a data breach.",
-      "translation": "團隊處理了一起資料外洩事件。"
+      "translation": "團隊處理了一起資料外洩事件。",
+      "group": "core"
     },
     "english-19": {
       "id": "english-19",
@@ -1039,7 +1057,8 @@ window.studyCards = {
       "front": "recovery",
       "back": "名詞｜復原、恢復",
       "example": "The team practiced its recovery plan.",
-      "translation": "團隊演練了復原計畫。"
+      "translation": "團隊演練了復原計畫。",
+      "group": "core"
     },
     "english-20": {
       "id": "english-20",
@@ -1048,7 +1067,8 @@ window.studyCards = {
       "front": "apply to",
       "back": "片語｜適用於",
       "example": "The policy applies to all employees.",
-      "translation": "這項政策適用於所有員工。"
+      "translation": "這項政策適用於所有員工。",
+      "group": "core"
     },
     "english-21": {
       "id": "english-21",
@@ -1057,7 +1077,8 @@ window.studyCards = {
       "front": "be responsible for",
       "back": "片語｜負責",
       "example": "She is responsible for reviewing access rights.",
-      "translation": "她負責審查存取權限。"
+      "translation": "她負責審查存取權限。",
+      "group": "core"
     },
     "english-22": {
       "id": "english-22",
@@ -1066,7 +1087,8 @@ window.studyCards = {
       "front": "respond to",
       "back": "片語｜回應、處理",
       "example": "We responded to the incident immediately.",
-      "translation": "我們立刻處理了該事件。"
+      "translation": "我們立刻處理了該事件。",
+      "group": "core"
     },
     "english-23": {
       "id": "english-23",
@@ -1075,7 +1097,8 @@ window.studyCards = {
       "front": "fill in for",
       "back": "片語｜暫代、代班",
       "example": "Can you fill in for me tomorrow?",
-      "translation": "你明天可以幫我代班嗎？"
+      "translation": "你明天可以幫我代班嗎？",
+      "group": "core"
     },
     "english-24": {
       "id": "english-24",
@@ -1084,7 +1107,8 @@ window.studyCards = {
       "front": "reserve",
       "back": "動詞｜預約、保留",
       "example": "You can reserve a room online.",
-      "translation": "你可以在線上預約房間。"
+      "translation": "你可以在線上預約房間。",
+      "group": "core"
     },
     "english-25": {
       "id": "english-25",
@@ -1093,7 +1117,8 @@ window.studyCards = {
       "front": "promptly",
       "back": "副詞｜迅速地、立即地",
       "example": "Please cancel your booking promptly.",
-      "translation": "請儘快取消你的預約。"
+      "translation": "請儘快取消你的預約。",
+      "group": "core"
     },
     "english-26": {
       "id": "english-26",
@@ -1102,7 +1127,8 @@ window.studyCards = {
       "front": "in contrast",
       "back": "轉折語｜相較之下",
       "example": "The old process was slow. In contrast, the new one is fast.",
-      "translation": "舊流程很慢。相較之下，新流程很快。"
+      "translation": "舊流程很慢。相較之下，新流程很快。",
+      "group": "core"
     },
     "english-27": {
       "id": "english-27",
@@ -1111,7 +1137,8 @@ window.studyCards = {
       "front": "contribute to",
       "back": "片語｜促成、助長",
       "example": "Lower demand contributed to the reduction in energy use.",
-      "translation": "需求下降促成了能源使用量的減少。"
+      "translation": "需求下降促成了能源使用量的減少。",
+      "group": "core"
     },
     "english-28": {
       "id": "english-28",
@@ -1120,7 +1147,8 @@ window.studyCards = {
       "front": "unless",
       "back": "連接詞｜除非",
       "example": "Attend the briefing unless you have prior approval to be absent.",
-      "translation": "除非事先獲准缺席，否則請出席簡報。"
+      "translation": "除非事先獲准缺席，否則請出席簡報。",
+      "group": "core"
     },
     "english-29": {
       "id": "english-29",
@@ -1129,7 +1157,8 @@ window.studyCards = {
       "front": "by Friday",
       "back": "片語｜最遲在星期五",
       "example": "Submit the report by Friday.",
-      "translation": "最遲在星期五交報告。"
+      "translation": "最遲在星期五交報告。",
+      "group": "core"
     },
     "english-30": {
       "id": "english-30",
@@ -1138,7 +1167,8 @@ window.studyCards = {
       "front": "until",
       "back": "介系詞／連接詞｜直到",
       "example": "The office will remain closed until Monday.",
-      "translation": "辦公室會關閉到星期一。"
+      "translation": "辦公室會關閉到星期一。",
+      "group": "core"
     },
     "moea115-a-01": {
       "id": "moea115-a-01",
@@ -1797,7 +1827,8 @@ window.studyCards = {
       "front": "ensure",
       "back": "動詞｜確保",
       "example": "Please ensure that the door is locked.",
-      "translation": "請確保門已上鎖。"
+      "translation": "請確保門已上鎖。",
+      "group": "exam"
     },
     "english-dec22-2": {
       "id": "english-dec22-2",
@@ -1806,7 +1837,8 @@ window.studyCards = {
       "front": "assume",
       "back": "動詞｜假設、以為",
       "example": "Do not assume that the office is open on Sundays.",
-      "translation": "別以為辦公室星期日有開。"
+      "translation": "別以為辦公室星期日有開。",
+      "group": "exam"
     },
     "english-dec22-3": {
       "id": "english-dec22-3",
@@ -1815,7 +1847,8 @@ window.studyCards = {
       "front": "resume",
       "back": "動詞｜恢復、繼續",
       "example": "The bus service will resume at noon.",
-      "translation": "公車服務將於中午恢復。"
+      "translation": "公車服務將於中午恢復。",
+      "group": "exam"
     },
     "english-dec22-4": {
       "id": "english-dec22-4",
@@ -1824,7 +1857,8 @@ window.studyCards = {
       "front": "loyal to",
       "back": "片語｜忠於、對……忠誠",
       "example": "Many customers are loyal to the small bakery.",
-      "translation": "許多顧客對那家小麵包店很忠誠。"
+      "translation": "許多顧客對那家小麵包店很忠誠。",
+      "group": "exam"
     },
     "english-dec22-5": {
       "id": "english-dec22-5",
@@ -1833,7 +1867,8 @@ window.studyCards = {
       "front": "eligible for",
       "back": "片語｜符合……的資格",
       "example": "New residents are eligible for a library card.",
-      "translation": "新住戶符合申辦借書證的資格。"
+      "translation": "新住戶符合申辦借書證的資格。",
+      "group": "exam"
     },
     "english-dec22-6": {
       "id": "english-dec22-6",
@@ -1842,7 +1877,8 @@ window.studyCards = {
       "front": "straightforward",
       "back": "形容詞｜簡單明瞭的",
       "example": "The instructions are straightforward.",
-      "translation": "這些說明簡單明瞭。"
+      "translation": "這些說明簡單明瞭。",
+      "group": "exam"
     },
     "english-dec22-7": {
       "id": "english-dec22-7",
@@ -1851,7 +1887,8 @@ window.studyCards = {
       "front": "tentative",
       "back": "形容詞｜暫定的",
       "example": "We have a tentative date for the workshop.",
-      "translation": "我們有一個暫定的工作坊日期。"
+      "translation": "我們有一個暫定的工作坊日期。",
+      "group": "exam"
     },
     "english-dec22-8": {
       "id": "english-dec22-8",
@@ -1860,7 +1897,8 @@ window.studyCards = {
       "front": "compromise",
       "back": "名詞｜折衷、妥協",
       "example": "Both sides accepted a compromise.",
-      "translation": "雙方接受了一個折衷方案。"
+      "translation": "雙方接受了一個折衷方案。",
+      "group": "exam"
     },
     "english-dec22-9": {
       "id": "english-dec22-9",
@@ -1869,7 +1907,8 @@ window.studyCards = {
       "front": "clause",
       "back": "名詞｜條款",
       "example": "Please read the cancellation clause before signing.",
-      "translation": "簽名前請先閱讀取消條款。"
+      "translation": "簽名前請先閱讀取消條款。",
+      "group": "exam"
     },
     "english-dec22-10": {
       "id": "english-dec22-10",
@@ -1878,7 +1917,8 @@ window.studyCards = {
       "front": "infer",
       "back": "動詞｜推論",
       "example": "What can we infer from the survey results?",
-      "translation": "我們能從調查結果推論出什麼？"
+      "translation": "我們能從調查結果推論出什麼？",
+      "group": "exam"
     },
     "english-more-1": {
       "id": "english-more-1",
@@ -1887,7 +1927,8 @@ window.studyCards = {
       "front": "allocate",
       "back": "動詞｜分配、撥出",
       "example": "We allocated two hours for training.",
-      "translation": "我們撥出兩個小時進行訓練。"
+      "translation": "我們撥出兩個小時進行訓練。",
+      "group": "core"
     },
     "english-more-2": {
       "id": "english-more-2",
@@ -1896,7 +1937,8 @@ window.studyCards = {
       "front": "approve",
       "back": "動詞｜批准、核准",
       "example": "The manager approved the travel request.",
-      "translation": "主管核准了出差申請。"
+      "translation": "主管核准了出差申請。",
+      "group": "exam"
     },
     "english-more-3": {
       "id": "english-more-3",
@@ -1905,7 +1947,8 @@ window.studyCards = {
       "front": "conduct",
       "back": "動詞｜進行、執行",
       "example": "The team will conduct a survey next week.",
-      "translation": "團隊下週會進行調查。"
+      "translation": "團隊下週會進行調查。",
+      "group": "exam"
     },
     "english-more-4": {
       "id": "english-more-4",
@@ -1914,7 +1957,8 @@ window.studyCards = {
       "front": "address",
       "back": "動詞｜處理、應對",
       "example": "The new policy addresses a common problem.",
-      "translation": "新政策處理了一個常見問題。"
+      "translation": "新政策處理了一個常見問題。",
+      "group": "exam"
     },
     "english-more-5": {
       "id": "english-more-5",
@@ -1923,7 +1967,8 @@ window.studyCards = {
       "front": "request",
       "back": "名詞｜請求、申請",
       "example": "Please submit your request by Thursday.",
-      "translation": "請在星期四前提出申請。"
+      "translation": "請在星期四前提出申請。",
+      "group": "exam"
     },
     "english-more-6": {
       "id": "english-more-6",
@@ -1932,7 +1977,8 @@ window.studyCards = {
       "front": "requirement",
       "back": "名詞｜要求、必要條件",
       "example": "A valid ID is a requirement for entry.",
-      "translation": "入場須出示有效的身分證件。"
+      "translation": "入場須出示有效的身分證件。",
+      "group": "core"
     },
     "english-more-7": {
       "id": "english-more-7",
@@ -1941,7 +1987,8 @@ window.studyCards = {
       "front": "procedure",
       "back": "名詞｜程序、作業流程",
       "example": "Follow the procedure for returning equipment.",
-      "translation": "請依照程序歸還設備。"
+      "translation": "請依照程序歸還設備。",
+      "group": "core"
     },
     "english-more-8": {
       "id": "english-more-8",
@@ -1950,7 +1997,8 @@ window.studyCards = {
       "front": "purpose",
       "back": "名詞｜目的",
       "example": "What is the purpose of this meeting?",
-      "translation": "這場會議的目的是什麼？"
+      "translation": "這場會議的目的是什麼？",
+      "group": "core"
     },
     "english-more-9": {
       "id": "english-more-9",
@@ -1959,7 +2007,8 @@ window.studyCards = {
       "front": "submit",
       "back": "動詞｜提交、繳交",
       "example": "Please submit the form online.",
-      "translation": "請在線上提交表單。"
+      "translation": "請在線上提交表單。",
+      "group": "core"
     },
     "english-more-10": {
       "id": "english-more-10",
@@ -1968,7 +2017,8 @@ window.studyCards = {
       "front": "obtain",
       "back": "動詞｜取得",
       "example": "You must obtain approval before buying the equipment.",
-      "translation": "購買設備前須先取得核准。"
+      "translation": "購買設備前須先取得核准。",
+      "group": "core"
     },
     "english-more-11": {
       "id": "english-more-11",
@@ -1977,7 +2027,8 @@ window.studyCards = {
       "front": "retain",
       "back": "動詞｜保留",
       "example": "Please retain a copy of your receipt.",
-      "translation": "請保留一份收據副本。"
+      "translation": "請保留一份收據副本。",
+      "group": "exam"
     },
     "english-more-12": {
       "id": "english-more-12",
@@ -1986,7 +2037,8 @@ window.studyCards = {
       "front": "replace",
       "back": "動詞｜更換、取代",
       "example": "The school will replace the broken projector.",
-      "translation": "學校會更換故障的投影機。"
+      "translation": "學校會更換故障的投影機。",
+      "group": "exam"
     },
     "english-more-13": {
       "id": "english-more-13",
@@ -1995,7 +2047,8 @@ window.studyCards = {
       "front": "maintain",
       "back": "動詞｜維持、保養",
       "example": "The staff maintain the equipment every month.",
-      "translation": "工作人員每月保養設備。"
+      "translation": "工作人員每月保養設備。",
+      "group": "core"
     },
     "english-more-14": {
       "id": "english-more-14",
@@ -2004,7 +2057,8 @@ window.studyCards = {
       "front": "reliable",
       "back": "形容詞｜可靠的",
       "example": "We need a reliable way to contact all volunteers.",
-      "translation": "我們需要可靠的方法聯絡所有志工。"
+      "translation": "我們需要可靠的方法聯絡所有志工。",
+      "group": "exam"
     },
     "english-more-15": {
       "id": "english-more-15",
@@ -2013,7 +2067,8 @@ window.studyCards = {
       "front": "sufficient",
       "back": "形容詞｜足夠的",
       "example": "There is sufficient space for twenty people.",
-      "translation": "這裡有足夠的空間容納二十人。"
+      "translation": "這裡有足夠的空間容納二十人。",
+      "group": "core"
     },
     "english-more-16": {
       "id": "english-more-16",
@@ -2022,7 +2077,8 @@ window.studyCards = {
       "front": "mandatory",
       "back": "形容詞｜強制的、必須的",
       "example": "Safety training is mandatory for new staff.",
-      "translation": "新進人員必須接受安全訓練。"
+      "translation": "新進人員必須接受安全訓練。",
+      "group": "core"
     },
     "english-more-17": {
       "id": "english-more-17",
@@ -2031,7 +2087,8 @@ window.studyCards = {
       "front": "optional",
       "back": "形容詞｜可選的、非必修的",
       "example": "The afternoon tour is optional.",
-      "translation": "下午的導覽可自由參加。"
+      "translation": "下午的導覽可自由參加。",
+      "group": "core"
     },
     "english-more-18": {
       "id": "english-more-18",
@@ -2040,7 +2097,8 @@ window.studyCards = {
       "front": "urgent",
       "back": "形容詞｜緊急的、急迫的",
       "example": "Please call the office if the matter is urgent.",
-      "translation": "事情若很緊急，請打電話到辦公室。"
+      "translation": "事情若很緊急，請打電話到辦公室。",
+      "group": "core"
     },
     "english-more-19": {
       "id": "english-more-19",
@@ -2049,7 +2107,8 @@ window.studyCards = {
       "front": "issue",
       "back": "名詞｜問題、議題",
       "example": "The committee discussed the issue yesterday.",
-      "translation": "委員會昨天討論了這個議題。"
+      "translation": "委員會昨天討論了這個議題。",
+      "group": "exam"
     },
     "english-more-20": {
       "id": "english-more-20",
@@ -2058,7 +2117,8 @@ window.studyCards = {
       "front": "notify",
       "back": "動詞｜通知",
       "example": "We will notify you when the room is ready.",
-      "translation": "房間準備好後，我們會通知你。"
+      "translation": "房間準備好後，我們會通知你。",
+      "group": "core"
     },
     "english-more-21": {
       "id": "english-more-21",
@@ -2067,7 +2127,8 @@ window.studyCards = {
       "front": "remind",
       "back": "動詞｜提醒",
       "example": "Please remind me to bring my badge.",
-      "translation": "請提醒我帶識別證。"
+      "translation": "請提醒我帶識別證。",
+      "group": "core"
     },
     "english-more-22": {
       "id": "english-more-22",
@@ -2076,7 +2137,8 @@ window.studyCards = {
       "front": "reminder",
       "back": "名詞｜提醒訊息",
       "example": "I received a reminder about my appointment.",
-      "translation": "我收到一則預約提醒。"
+      "translation": "我收到一則預約提醒。",
+      "group": "core"
     },
     "english-more-23": {
       "id": "english-more-23",
@@ -2085,7 +2147,8 @@ window.studyCards = {
       "front": "appointment",
       "back": "名詞｜預約、約定的會面",
       "example": "She made an appointment for Friday morning.",
-      "translation": "她預約了星期五上午。"
+      "translation": "她預約了星期五上午。",
+      "group": "exam"
     },
     "english-more-24": {
       "id": "english-more-24",
@@ -2094,7 +2157,8 @@ window.studyCards = {
       "front": "delay",
       "back": "名詞｜延誤、耽擱",
       "example": "A train delay made us miss the meeting.",
-      "translation": "火車誤點讓我們錯過了會議。"
+      "translation": "火車誤點讓我們錯過了會議。",
+      "group": "exam"
     },
     "english-more-25": {
       "id": "english-more-25",
@@ -2103,7 +2167,8 @@ window.studyCards = {
       "front": "cancel",
       "back": "動詞｜取消",
       "example": "They canceled the outdoor event because of heavy rain.",
-      "translation": "他們因大雨取消了戶外活動。"
+      "translation": "他們因大雨取消了戶外活動。",
+      "group": "core"
     },
     "english-more-26": {
       "id": "english-more-26",
@@ -2112,7 +2177,8 @@ window.studyCards = {
       "front": "reimburse",
       "back": "動詞｜報銷、償還代墊費用",
       "example": "The company will reimburse you for the train fare.",
-      "translation": "公司會報銷你的火車票費用。"
+      "translation": "公司會報銷你的火車票費用。",
+      "group": "core"
     },
     "english-more-27": {
       "id": "english-more-27",
@@ -2121,7 +2187,8 @@ window.studyCards = {
       "front": "supplier",
       "back": "名詞｜供應商",
       "example": "The supplier delivered the parts on time.",
-      "translation": "供應商準時送達零件。"
+      "translation": "供應商準時送達零件。",
+      "group": "exam"
     },
     "english-more-28": {
       "id": "english-more-28",
@@ -2130,7 +2197,8 @@ window.studyCards = {
       "front": "purchase",
       "back": "動詞｜購買",
       "example": "You can purchase tickets at the entrance.",
-      "translation": "你可以在入口購票。"
+      "translation": "你可以在入口購票。",
+      "group": "exam"
     },
     "english-more-29": {
       "id": "english-more-29",
@@ -2139,7 +2207,8 @@ window.studyCards = {
       "front": "fee",
       "back": "名詞｜費用",
       "example": "There is a small fee for replacing a lost card.",
-      "translation": "補辦遺失的卡片需付一筆小額費用。"
+      "translation": "補辦遺失的卡片需付一筆小額費用。",
+      "group": "exam"
     },
     "english-more-30": {
       "id": "english-more-30",
@@ -2148,7 +2217,8 @@ window.studyCards = {
       "front": "receipt",
       "back": "名詞｜收據",
       "example": "Keep the receipt in case you need a refund.",
-      "translation": "請保留收據，以備需要退款。"
+      "translation": "請保留收據，以備需要退款。",
+      "group": "exam"
     },
     "english-more-31": {
       "id": "english-more-31",
@@ -2157,7 +2227,8 @@ window.studyCards = {
       "front": "refund",
       "back": "名詞｜退款",
       "example": "The store offered a full refund.",
-      "translation": "商店同意全額退款。"
+      "translation": "商店同意全額退款。",
+      "group": "exam"
     },
     "english-more-32": {
       "id": "english-more-32",
@@ -2166,7 +2237,8 @@ window.studyCards = {
       "front": "decline",
       "back": "動詞｜婉拒",
       "example": "She declined the invitation because of a prior appointment.",
-      "translation": "她因已有約而婉拒邀請。"
+      "translation": "她因已有約而婉拒邀請。",
+      "group": "core"
     },
     "english-more-33": {
       "id": "english-more-33",
@@ -2175,7 +2247,8 @@ window.studyCards = {
       "front": "increase",
       "back": "動詞｜增加",
       "example": "The library plans to increase the number of seats.",
-      "translation": "圖書館計畫增加座位數。"
+      "translation": "圖書館計畫增加座位數。",
+      "group": "core"
     },
     "english-more-34": {
       "id": "english-more-34",
@@ -2184,7 +2257,8 @@ window.studyCards = {
       "front": "reduce",
       "back": "動詞｜減少、降低",
       "example": "The new form may reduce waiting time.",
-      "translation": "新表單可能會縮短等候時間。"
+      "translation": "新表單可能會縮短等候時間。",
+      "group": "exam"
     },
     "english-more-35": {
       "id": "english-more-35",
@@ -2193,7 +2267,8 @@ window.studyCards = {
       "front": "improve",
       "back": "動詞｜改善、提升",
       "example": "The team changed the signs to improve access.",
-      "translation": "團隊更換指標，讓民眾更容易找到入口。"
+      "translation": "團隊更換指標，讓民眾更容易找到入口。",
+      "group": "core"
     },
     "english-more-36": {
       "id": "english-more-36",
@@ -2202,7 +2277,8 @@ window.studyCards = {
       "front": "provide",
       "back": "動詞｜提供",
       "example": "The center provides free Wi-Fi for visitors.",
-      "translation": "中心提供免費 Wi-Fi 給訪客使用。"
+      "translation": "中心提供免費 Wi-Fi 給訪客使用。",
+      "group": "core"
     },
     "english-more-37": {
       "id": "english-more-37",
@@ -2211,7 +2287,8 @@ window.studyCards = {
       "front": "avoid",
       "back": "動詞｜避免",
       "example": "Leave early to avoid the evening traffic.",
-      "translation": "早點出門以避開傍晚車潮。"
+      "translation": "早點出門以避開傍晚車潮。",
+      "group": "core"
     },
     "english-more-38": {
       "id": "english-more-38",
@@ -2220,7 +2297,8 @@ window.studyCards = {
       "front": "consider",
       "back": "動詞｜考慮",
       "example": "We are considering a different route.",
-      "translation": "我們正在考慮另一條路線。"
+      "translation": "我們正在考慮另一條路線。",
+      "group": "core"
     },
     "english-more-39": {
       "id": "english-more-39",
@@ -2229,7 +2307,8 @@ window.studyCards = {
       "front": "recommend",
       "back": "動詞｜推薦、建議",
       "example": "I recommend booking a seat in advance.",
-      "translation": "我建議事先預訂座位。"
+      "translation": "我建議事先預訂座位。",
+      "group": "core"
     },
     "english-more-40": {
       "id": "english-more-40",
@@ -2238,7 +2317,8 @@ window.studyCards = {
       "front": "encourage",
       "back": "動詞｜鼓勵",
       "example": "The library encourages visitors to return books on time.",
-      "translation": "圖書館鼓勵讀者準時還書。"
+      "translation": "圖書館鼓勵讀者準時還書。",
+      "group": "core"
     },
     "english-more-41": {
       "id": "english-more-41",
@@ -2247,7 +2327,8 @@ window.studyCards = {
       "front": "prevent",
       "back": "動詞｜防止、預防",
       "example": "Regular inspections help prevent equipment failures.",
-      "translation": "定期檢查有助於防止設備故障。"
+      "translation": "定期檢查有助於防止設備故障。",
+      "group": "core"
     },
     "english-more-42": {
       "id": "english-more-42",
@@ -2256,7 +2337,8 @@ window.studyCards = {
       "front": "affect",
       "back": "動詞｜影響",
       "example": "The repair work may affect bus service.",
-      "translation": "維修工程可能影響公車服務。"
+      "translation": "維修工程可能影響公車服務。",
+      "group": "core"
     },
     "english-more-43": {
       "id": "english-more-43",
@@ -2265,7 +2347,8 @@ window.studyCards = {
       "front": "benefit",
       "back": "名詞｜好處、益處",
       "example": "A shorter application form has a clear benefit.",
-      "translation": "縮短申請表有個明顯的好處。"
+      "translation": "縮短申請表有個明顯的好處。",
+      "group": "core"
     },
     "english-more-44": {
       "id": "english-more-44",
@@ -2274,7 +2357,8 @@ window.studyCards = {
       "front": "access",
       "back": "名詞｜使用或進入的權限",
       "example": "Only staff have access to this room.",
-      "translation": "只有工作人員能進入這個房間。"
+      "translation": "只有工作人員能進入這個房間。",
+      "group": "exam"
     },
     "english-more-45": {
       "id": "english-more-45",
@@ -2283,7 +2367,8 @@ window.studyCards = {
       "front": "attendance",
       "back": "名詞｜出席情況、出席人數",
       "example": "Attendance was higher than expected.",
-      "translation": "出席人數比預期多。"
+      "translation": "出席人數比預期多。",
+      "group": "exam"
     },
     "english-more-46": {
       "id": "english-more-46",
@@ -2292,7 +2377,8 @@ window.studyCards = {
       "front": "facility",
       "back": "名詞｜設施、場所",
       "example": "The new sports facility opens in May.",
-      "translation": "新的運動設施將在五月開放。"
+      "translation": "新的運動設施將在五月開放。",
+      "group": "core"
     },
     "english-more-47": {
       "id": "english-more-47",
@@ -2301,7 +2387,8 @@ window.studyCards = {
       "front": "survey",
       "back": "名詞｜調查",
       "example": "The survey asked residents about bus service.",
-      "translation": "這項調查詢問居民對公車服務的看法。"
+      "translation": "這項調查詢問居民對公車服務的看法。",
+      "group": "exam"
     },
     "english-more-48": {
       "id": "english-more-48",
@@ -2310,7 +2397,8 @@ window.studyCards = {
       "front": "evidence",
       "back": "名詞｜證據",
       "example": "There is little evidence that the change reduced costs.",
-      "translation": "目前幾乎沒有證據顯示這項變動降低了成本。"
+      "translation": "目前幾乎沒有證據顯示這項變動降低了成本。",
+      "group": "core"
     },
     "english-more-49": {
       "id": "english-more-49",
@@ -2319,7 +2407,8 @@ window.studyCards = {
       "front": "although",
       "back": "連接詞｜雖然、儘管",
       "example": "Although the room was small, everyone found a seat.",
-      "translation": "雖然房間很小，大家都坐得下。"
+      "translation": "雖然房間很小，大家都坐得下。",
+      "group": "core"
     },
     "english-more-50": {
       "id": "english-more-50",
@@ -2328,7 +2417,8 @@ window.studyCards = {
       "front": "however",
       "back": "副詞｜然而、不過",
       "example": "The plan is simple. However, it may be costly.",
-      "translation": "計畫很簡單，不過成本可能很高。"
+      "translation": "計畫很簡單，不過成本可能很高。",
+      "group": "exam"
     },
     "english-more-51": {
       "id": "english-more-51",
@@ -2337,7 +2427,8 @@ window.studyCards = {
       "front": "therefore",
       "back": "副詞｜因此",
       "example": "It was raining. Therefore, the tour moved indoors.",
-      "translation": "當時下雨，因此導覽移到室內。"
+      "translation": "當時下雨，因此導覽移到室內。",
+      "group": "exam"
     },
     "english-more-52": {
       "id": "english-more-52",
@@ -2346,7 +2437,8 @@ window.studyCards = {
       "front": "instead",
       "back": "副詞｜改為、替代地",
       "example": "The office was closed, so we called instead.",
-      "translation": "辦公室沒有開，我們便改打電話。"
+      "translation": "辦公室沒有開，我們便改打電話。",
+      "group": "exam"
     },
     "english-more-53": {
       "id": "english-more-53",
@@ -2355,7 +2447,8 @@ window.studyCards = {
       "front": "according to",
       "back": "片語｜根據、依照",
       "example": "According to the notice, the museum closes at five.",
-      "translation": "根據公告，博物館五點關門。"
+      "translation": "根據公告，博物館五點關門。",
+      "group": "core"
     },
     "english-more-54": {
       "id": "english-more-54",
@@ -2364,7 +2457,8 @@ window.studyCards = {
       "front": "due to",
       "back": "片語｜由於、因為",
       "example": "The flight was late due to bad weather.",
-      "translation": "航班因天候不佳而延誤。"
+      "translation": "航班因天候不佳而延誤。",
+      "group": "core"
     },
     "english-more-55": {
       "id": "english-more-55",
@@ -2373,7 +2467,8 @@ window.studyCards = {
       "front": "in advance",
       "back": "片語｜事先、提前",
       "example": "Please book your seat in advance.",
-      "translation": "請事先預訂座位。"
+      "translation": "請事先預訂座位。",
+      "group": "exam"
     },
     "english-more-56": {
       "id": "english-more-56",
@@ -2382,7 +2477,8 @@ window.studyCards = {
       "front": "take part in",
       "back": "片語｜參加、參與",
       "example": "Twenty volunteers took part in the event.",
-      "translation": "有二十位志工參與這場活動。"
+      "translation": "有二十位志工參與這場活動。",
+      "group": "core"
     },
     "english-more-57": {
       "id": "english-more-57",
@@ -2391,7 +2487,8 @@ window.studyCards = {
       "front": "be in charge of",
       "back": "片語｜負責管理、主管",
       "example": "Leo is in charge of the registration desk.",
-      "translation": "Leo 負責報到櫃台。"
+      "translation": "Leo 負責報到櫃台。",
+      "group": "core"
     },
     "english-more-58": {
       "id": "english-more-58",
@@ -2400,7 +2497,8 @@ window.studyCards = {
       "front": "be subject to",
       "back": "片語｜可能受……影響、須遵守",
       "example": "Bus schedules are subject to change.",
-      "translation": "公車時刻可能會變動。"
+      "translation": "公車時刻可能會變動。",
+      "group": "core"
     },
     "english-more-59": {
       "id": "english-more-59",
@@ -2409,7 +2507,8 @@ window.studyCards = {
       "front": "rely on",
       "back": "片語｜依賴、仰賴",
       "example": "Many residents rely on public transportation.",
-      "translation": "許多居民仰賴大眾運輸。"
+      "translation": "許多居民仰賴大眾運輸。",
+      "group": "core"
     },
     "english-more-60": {
       "id": "english-more-60",
@@ -2418,7 +2517,8 @@ window.studyCards = {
       "front": "result in",
       "back": "片語｜造成、導致",
       "example": "The road closure resulted in longer travel times.",
-      "translation": "道路封閉導致通行時間拉長。"
+      "translation": "道路封閉導致通行時間拉長。",
+      "group": "core"
     }
   },
   "decks": {

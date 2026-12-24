@@ -208,50 +208,62 @@ function renderMenu(mode, panel, nextFocus) {
     picker.append(el("summary", "依題號練習"), grid);
     panel.append(picker);
   }
-  let englishRange;
-  if (mode.id === "english") {
+  let englishGroup, roundSize;
+  const englishGroups = mode.id === "english" ? {
+    all: decks.english,
+    core: decks.english.filter(id => cards[id].group === "core"),
+    exam: decks.english.filter(id => cards[id].group === "exam")
+  } : null;
+  if (englishGroups) {
     const row = el("div", undefined, "select-row");
-    const label = el("label", "本次想複習的範圍");
-    englishRange = el("select");
-    englishRange.id = label.htmlFor = "english-range";
-    const random = el("option", "隨機 10 張（從全部單字抽卡）");
-    random.value = "random";
-    englishRange.append(random);
-    for (let start = 0; start < decks.english.length; start += 10) {
-      const end = Math.min(start + 10, decks.english.length);
-      const option = el("option", "第 " + (start + 1) + "–" + end + " 張");
-      option.value = String(start);
-      englishRange.append(option);
+    const label = el("label", "單字範圍");
+    englishGroup = el("select");
+    englishGroup.id = label.htmlFor = "english-group";
+    for (const [id, name] of [["all", "全部混合"], ["core", "基礎常用字"], ["exam", "國營考題字彙"]]) {
+      const option = el("option", name + "（" + englishGroups[id].length + " 張）");
+      option.value = id;
+      englishGroup.append(option);
     }
-    const all = el("option", "全部 " + decks.english.length + " 張");
-    all.value = "all";
-    englishRange.append(all);
+    const sizeLabel = el("label", "每輪張數");
+    roundSize = el("select");
+    roundSize.id = sizeLabel.htmlFor = "english-round-size";
+    for (const size of [10, 20, 50]) {
+      const option = el("option", size + " 張");
+      option.value = String(size);
+      roundSize.append(option);
+    }
     const exercises = el("a", "練短句與題型");
     exercises.href = "./review-english.html#short-reading";
-    row.append(label, englishRange, exercises);
+    row.append(label, englishGroup, sizeLabel, roundSize, exercises);
     panel.append(row);
   }
   const selected = () => {
     if (mode.id === "quiz") return decks[state.deck];
-    if (englishRange && !["random", "all"].includes(englishRange.value)) {
-      const start = Number(englishRange.value);
-      return decks.english.slice(start, start + 10);
-    }
+    if (englishGroup) return englishGroups[englishGroup.value];
     return decks[mode.id];
   };
-  const labelForStart = () => englishRange?.value === "random"
-    ? "開始隨機刷卡（10 張）"
+  const labelForStart = () => englishGroup
+    ? "開始隨機刷卡（" + roundSize.value + " 張）"
     : "開始刷卡（" + selected().length + " 張）";
   const startButton = button(labelForStart(), () => {
     const ids = selected();
-    start(ids, englishRange?.value === "random" ? 10 : ids.length);
+    start(ids, roundSize ? Number(roundSize.value) : ids.length);
   }, "primary");
-  englishRange?.addEventListener("change", () => {
+  roundSize?.addEventListener("change", () => {
     startButton.textContent = labelForStart();
   });
   const reviewIds = Object.keys(cards).filter(id => cards[id].mode === mode.id && state.review[id]);
-  const reviewButton = button("再複習（" + reviewIds.length + " 張）", () => start(reviewIds));
-  reviewButton.disabled = !reviewIds.length;
+  const marked = () => englishGroup
+    ? reviewIds.filter(id => selected().includes(id))
+    : reviewIds;
+  const reviewButton = button("再複習（" + marked().length + " 張）", () => start(marked()));
+  function updateReviewButton() {
+    const count = marked().length;
+    reviewButton.textContent = "再複習（" + count + " 張）";
+    reviewButton.disabled = !count;
+  }
+  englishGroup?.addEventListener("change", updateReviewButton);
+  updateReviewButton();
   const actions = el("div", undefined, "actions");
   const saved = state.sessions[mode.id];
   if (saved) {
@@ -327,6 +339,28 @@ function renderCard(session, panel, nextFocus) {
       answer.id = "card-feedback";
       answer.append(el("strong", card.back), el("p", card.example));
       if (card.translation) answer.append(el("p", card.translation, "muted"));
+      if (card.attribution) {
+        const [enId, author, zhId, translator] = card.attribution;
+        const note = el("p", "例句來源 ", "muted");
+        const english = el("a", author + "（英文）");
+        english.href = "https://tatoeba.org/en/sentences/show/" + enId;
+        const chinese = el("a", translator + "（中文）");
+        chinese.href = "https://tatoeba.org/en/sentences/show/" + zhId;
+        const license = el("a", "CC BY 2.0 FR");
+        license.href = "https://creativecommons.org/licenses/by/2.0/fr/";
+        note.append(english, document.createTextNode(" · "), chinese, document.createTextNode("｜"), license);
+        answer.append(note);
+      }
+      const daily = card.meta.match(/^(\d+)\/(\d+) 每日題/);
+      if (card.mode === "english" && (daily || card.meta.startsWith("115 年國營職員"))) {
+        const source = el("a", daily ? "開啟對應每日題" : "開啟 115 年共同科目原卷");
+        source.href = daily
+          ? "./daily/2026-" + daily[1].padStart(2, "0") + "-" + daily[2].padStart(2, "0") + ".html"
+          : "./papers/115%E5%B9%B4%E5%BA%A6%E6%96%B0%E9%80%B2%E8%81%B7%E5%93%A1%E7%94%84%E8%A9%A6%E8%A9%A6%E9%A1%8C%E7%A7%91%E7%9B%AE_%E5%85%B1%E5%90%8C%E7%A7%91%E7%9B%AE.pdf";
+        source.target = "_blank";
+        source.rel = "noopener";
+        answer.append(source);
+      }
       const actions = el("div", undefined, "actions");
       actions.append(button("再複習", () => record(session, card, false)),
         button("記住了", () => record(session, card, true), "primary"));
