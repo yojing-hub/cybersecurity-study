@@ -127,12 +127,22 @@ function render(nextFocus = false) {
   else renderCard(session, panel, nextFocus);
 }
 
-function start(ids) {
+function shuffleCards(ids) {
+  const shuffled = [...ids];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function start(ids, limit = ids.length) {
   if (!ids.length) return;
   const current = state.sessions[state.mode];
   if (current && current.index < current.ids.length &&
       !window.confirm("開始新一輪會取代這一卡組尚未刷完的進度。要開始嗎？")) return;
-  state.sessions[state.mode] = { ids: [...ids], index: 0, results: {}, revealed: false };
+  const order = state.mode === "english" ? shuffleCards(ids).slice(0, limit) : [...ids];
+  state.sessions[state.mode] = { ids: order, index: 0, results: {}, revealed: false };
   screen = "study";
   save();
   render(true);
@@ -204,6 +214,9 @@ function renderMenu(mode, panel, nextFocus) {
     const label = el("label", "本次想複習的範圍");
     englishRange = el("select");
     englishRange.id = label.htmlFor = "english-range";
+    const random = el("option", "隨機 10 張（從全部單字抽卡）");
+    random.value = "random";
+    englishRange.append(random);
     for (let start = 0; start < decks.english.length; start += 10) {
       const end = Math.min(start + 10, decks.english.length);
       const option = el("option", "第 " + (start + 1) + "–" + end + " 張");
@@ -220,15 +233,21 @@ function renderMenu(mode, panel, nextFocus) {
   }
   const selected = () => {
     if (mode.id === "quiz") return decks[state.deck];
-    if (englishRange && englishRange.value !== "all") {
+    if (englishRange && !["random", "all"].includes(englishRange.value)) {
       const start = Number(englishRange.value);
       return decks.english.slice(start, start + 10);
     }
     return decks[mode.id];
   };
-  const startButton = button("開始刷卡（" + selected().length + " 張）", () => start(selected()), "primary");
+  const labelForStart = () => englishRange?.value === "random"
+    ? "開始隨機刷卡（10 張）"
+    : "開始刷卡（" + selected().length + " 張）";
+  const startButton = button(labelForStart(), () => {
+    const ids = selected();
+    start(ids, englishRange?.value === "random" ? 10 : ids.length);
+  }, "primary");
   englishRange?.addEventListener("change", () => {
-    startButton.textContent = "開始刷卡（" + selected().length + " 張）";
+    startButton.textContent = labelForStart();
   });
   const reviewIds = Object.keys(cards).filter(id => cards[id].mode === mode.id && state.review[id]);
   const reviewButton = button("再複習（" + reviewIds.length + " 張）", () => start(reviewIds));

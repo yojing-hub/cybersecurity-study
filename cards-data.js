@@ -1879,6 +1879,546 @@ window.studyCards = {
       "back": "動詞｜推論",
       "example": "What can we infer from the survey results?",
       "translation": "我們能從調查結果推論出什麼？"
+    },
+    "english-more-1": {
+      "id": "english-more-1",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "allocate",
+      "back": "動詞｜分配、撥出",
+      "example": "We allocated two hours for training.",
+      "translation": "我們撥出兩個小時進行訓練。"
+    },
+    "english-more-2": {
+      "id": "english-more-2",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 2 題詞彙",
+      "front": "approve",
+      "back": "動詞｜批准、核准",
+      "example": "The manager approved the travel request.",
+      "translation": "主管核准了出差申請。"
+    },
+    "english-more-3": {
+      "id": "english-more-3",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 2 題詞彙",
+      "front": "conduct",
+      "back": "動詞｜進行、執行",
+      "example": "The team will conduct a survey next week.",
+      "translation": "團隊下週會進行調查。"
+    },
+    "english-more-4": {
+      "id": "english-more-4",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 19 題詞彙",
+      "front": "address",
+      "back": "動詞｜處理、應對",
+      "example": "The new policy addresses a common problem.",
+      "translation": "新政策處理了一個常見問題。"
+    },
+    "english-more-5": {
+      "id": "english-more-5",
+      "mode": "english",
+      "meta": "12/21 每日題｜英文第 1 題詞彙",
+      "front": "request",
+      "back": "名詞｜請求、申請",
+      "example": "Please submit your request by Thursday.",
+      "translation": "請在星期四前提出申請。"
+    },
+    "english-more-6": {
+      "id": "english-more-6",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "requirement",
+      "back": "名詞｜要求、必要條件",
+      "example": "A valid ID is a requirement for entry.",
+      "translation": "入場須出示有效的身分證件。"
+    },
+    "english-more-7": {
+      "id": "english-more-7",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "procedure",
+      "back": "名詞｜程序、作業流程",
+      "example": "Follow the procedure for returning equipment.",
+      "translation": "請依照程序歸還設備。"
+    },
+    "english-more-8": {
+      "id": "english-more-8",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "purpose",
+      "back": "名詞｜目的",
+      "example": "What is the purpose of this meeting?",
+      "translation": "這場會議的目的是什麼？"
+    },
+    "english-more-9": {
+      "id": "english-more-9",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "submit",
+      "back": "動詞｜提交、繳交",
+      "example": "Please submit the form online.",
+      "translation": "請在線上提交表單。"
+    },
+    "english-more-10": {
+      "id": "english-more-10",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "obtain",
+      "back": "動詞｜取得",
+      "example": "You must obtain approval before buying the equipment.",
+      "translation": "購買設備前須先取得核准。"
+    },
+    "english-more-11": {
+      "id": "english-more-11",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 18 題詞彙",
+      "front": "retain",
+      "back": "動詞｜保留",
+      "example": "Please retain a copy of your receipt.",
+      "translation": "請保留一份收據副本。"
+    },
+    "english-more-12": {
+      "id": "english-more-12",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 16 題詞彙",
+      "front": "replace",
+      "back": "動詞｜更換、取代",
+      "example": "The school will replace the broken projector.",
+      "translation": "學校會更換故障的投影機。"
+    },
+    "english-more-13": {
+      "id": "english-more-13",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "maintain",
+      "back": "動詞｜維持、保養",
+      "example": "The staff maintain the equipment every month.",
+      "translation": "工作人員每月保養設備。"
+    },
+    "english-more-14": {
+      "id": "english-more-14",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 13 題詞彙",
+      "front": "reliable",
+      "back": "形容詞｜可靠的",
+      "example": "We need a reliable way to contact all volunteers.",
+      "translation": "我們需要可靠的方法聯絡所有志工。"
+    },
+    "english-more-15": {
+      "id": "english-more-15",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "sufficient",
+      "back": "形容詞｜足夠的",
+      "example": "There is sufficient space for twenty people.",
+      "translation": "這裡有足夠的空間容納二十人。"
+    },
+    "english-more-16": {
+      "id": "english-more-16",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "mandatory",
+      "back": "形容詞｜強制的、必須的",
+      "example": "Safety training is mandatory for new staff.",
+      "translation": "新進人員必須接受安全訓練。"
+    },
+    "english-more-17": {
+      "id": "english-more-17",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "optional",
+      "back": "形容詞｜可選的、非必修的",
+      "example": "The afternoon tour is optional.",
+      "translation": "下午的導覽可自由參加。"
+    },
+    "english-more-18": {
+      "id": "english-more-18",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "urgent",
+      "back": "形容詞｜緊急的、急迫的",
+      "example": "Please call the office if the matter is urgent.",
+      "translation": "事情若很緊急，請打電話到辦公室。"
+    },
+    "english-more-19": {
+      "id": "english-more-19",
+      "mode": "english",
+      "meta": "12/21 每日題｜英文第 3 題詞彙",
+      "front": "issue",
+      "back": "名詞｜問題、議題",
+      "example": "The committee discussed the issue yesterday.",
+      "translation": "委員會昨天討論了這個議題。"
+    },
+    "english-more-20": {
+      "id": "english-more-20",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "notify",
+      "back": "動詞｜通知",
+      "example": "We will notify you when the room is ready.",
+      "translation": "房間準備好後，我們會通知你。"
+    },
+    "english-more-21": {
+      "id": "english-more-21",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "remind",
+      "back": "動詞｜提醒",
+      "example": "Please remind me to bring my badge.",
+      "translation": "請提醒我帶識別證。"
+    },
+    "english-more-22": {
+      "id": "english-more-22",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "reminder",
+      "back": "名詞｜提醒訊息",
+      "example": "I received a reminder about my appointment.",
+      "translation": "我收到一則預約提醒。"
+    },
+    "english-more-23": {
+      "id": "english-more-23",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 18 題詞彙",
+      "front": "appointment",
+      "back": "名詞｜預約、約定的會面",
+      "example": "She made an appointment for Friday morning.",
+      "translation": "她預約了星期五上午。"
+    },
+    "english-more-24": {
+      "id": "english-more-24",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 19 題詞彙",
+      "front": "delay",
+      "back": "名詞｜延誤、耽擱",
+      "example": "A train delay made us miss the meeting.",
+      "translation": "火車誤點讓我們錯過了會議。"
+    },
+    "english-more-25": {
+      "id": "english-more-25",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "cancel",
+      "back": "動詞｜取消",
+      "example": "They canceled the outdoor event because of heavy rain.",
+      "translation": "他們因大雨取消了戶外活動。"
+    },
+    "english-more-26": {
+      "id": "english-more-26",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "reimburse",
+      "back": "動詞｜報銷、償還代墊費用",
+      "example": "The company will reimburse you for the train fare.",
+      "translation": "公司會報銷你的火車票費用。"
+    },
+    "english-more-27": {
+      "id": "english-more-27",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 3 題詞彙",
+      "front": "supplier",
+      "back": "名詞｜供應商",
+      "example": "The supplier delivered the parts on time.",
+      "translation": "供應商準時送達零件。"
+    },
+    "english-more-28": {
+      "id": "english-more-28",
+      "mode": "english",
+      "meta": "12/21 每日題｜英文第 16 題詞彙",
+      "front": "purchase",
+      "back": "動詞｜購買",
+      "example": "You can purchase tickets at the entrance.",
+      "translation": "你可以在入口購票。"
+    },
+    "english-more-29": {
+      "id": "english-more-29",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 9 題詞彙",
+      "front": "fee",
+      "back": "名詞｜費用",
+      "example": "There is a small fee for replacing a lost card.",
+      "translation": "補辦遺失的卡片需付一筆小額費用。"
+    },
+    "english-more-30": {
+      "id": "english-more-30",
+      "mode": "english",
+      "meta": "12/21 每日題｜英文第 1 題詞彙",
+      "front": "receipt",
+      "back": "名詞｜收據",
+      "example": "Keep the receipt in case you need a refund.",
+      "translation": "請保留收據，以備需要退款。"
+    },
+    "english-more-31": {
+      "id": "english-more-31",
+      "mode": "english",
+      "meta": "12/21 每日題｜英文第 3 題詞彙",
+      "front": "refund",
+      "back": "名詞｜退款",
+      "example": "The store offered a full refund.",
+      "translation": "商店同意全額退款。"
+    },
+    "english-more-32": {
+      "id": "english-more-32",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "decline",
+      "back": "動詞｜婉拒",
+      "example": "She declined the invitation because of a prior appointment.",
+      "translation": "她因已有約而婉拒邀請。"
+    },
+    "english-more-33": {
+      "id": "english-more-33",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "increase",
+      "back": "動詞｜增加",
+      "example": "The library plans to increase the number of seats.",
+      "translation": "圖書館計畫增加座位數。"
+    },
+    "english-more-34": {
+      "id": "english-more-34",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 16 題詞彙",
+      "front": "reduce",
+      "back": "動詞｜減少、降低",
+      "example": "The new form may reduce waiting time.",
+      "translation": "新表單可能會縮短等候時間。"
+    },
+    "english-more-35": {
+      "id": "english-more-35",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "improve",
+      "back": "動詞｜改善、提升",
+      "example": "The team changed the signs to improve access.",
+      "translation": "團隊更換指標，讓民眾更容易找到入口。"
+    },
+    "english-more-36": {
+      "id": "english-more-36",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "provide",
+      "back": "動詞｜提供",
+      "example": "The center provides free Wi-Fi for visitors.",
+      "translation": "中心提供免費 Wi-Fi 給訪客使用。"
+    },
+    "english-more-37": {
+      "id": "english-more-37",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "avoid",
+      "back": "動詞｜避免",
+      "example": "Leave early to avoid the evening traffic.",
+      "translation": "早點出門以避開傍晚車潮。"
+    },
+    "english-more-38": {
+      "id": "english-more-38",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "consider",
+      "back": "動詞｜考慮",
+      "example": "We are considering a different route.",
+      "translation": "我們正在考慮另一條路線。"
+    },
+    "english-more-39": {
+      "id": "english-more-39",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "recommend",
+      "back": "動詞｜推薦、建議",
+      "example": "I recommend booking a seat in advance.",
+      "translation": "我建議事先預訂座位。"
+    },
+    "english-more-40": {
+      "id": "english-more-40",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "encourage",
+      "back": "動詞｜鼓勵",
+      "example": "The library encourages visitors to return books on time.",
+      "translation": "圖書館鼓勵讀者準時還書。"
+    },
+    "english-more-41": {
+      "id": "english-more-41",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "prevent",
+      "back": "動詞｜防止、預防",
+      "example": "Regular inspections help prevent equipment failures.",
+      "translation": "定期檢查有助於防止設備故障。"
+    },
+    "english-more-42": {
+      "id": "english-more-42",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "affect",
+      "back": "動詞｜影響",
+      "example": "The repair work may affect bus service.",
+      "translation": "維修工程可能影響公車服務。"
+    },
+    "english-more-43": {
+      "id": "english-more-43",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "benefit",
+      "back": "名詞｜好處、益處",
+      "example": "A shorter application form has a clear benefit.",
+      "translation": "縮短申請表有個明顯的好處。"
+    },
+    "english-more-44": {
+      "id": "english-more-44",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 19 題詞彙",
+      "front": "access",
+      "back": "名詞｜使用或進入的權限",
+      "example": "Only staff have access to this room.",
+      "translation": "只有工作人員能進入這個房間。"
+    },
+    "english-more-45": {
+      "id": "english-more-45",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 16 題詞彙",
+      "front": "attendance",
+      "back": "名詞｜出席情況、出席人數",
+      "example": "Attendance was higher than expected.",
+      "translation": "出席人數比預期多。"
+    },
+    "english-more-46": {
+      "id": "english-more-46",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "facility",
+      "back": "名詞｜設施、場所",
+      "example": "The new sports facility opens in May.",
+      "translation": "新的運動設施將在五月開放。"
+    },
+    "english-more-47": {
+      "id": "english-more-47",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 20 題詞彙",
+      "front": "survey",
+      "back": "名詞｜調查",
+      "example": "The survey asked residents about bus service.",
+      "translation": "這項調查詢問居民對公車服務的看法。"
+    },
+    "english-more-48": {
+      "id": "english-more-48",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "evidence",
+      "back": "名詞｜證據",
+      "example": "There is little evidence that the change reduced costs.",
+      "translation": "目前幾乎沒有證據顯示這項變動降低了成本。"
+    },
+    "english-more-49": {
+      "id": "english-more-49",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "although",
+      "back": "連接詞｜雖然、儘管",
+      "example": "Although the room was small, everyone found a seat.",
+      "translation": "雖然房間很小，大家都坐得下。"
+    },
+    "english-more-50": {
+      "id": "english-more-50",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 12 題詞彙",
+      "front": "however",
+      "back": "副詞｜然而、不過",
+      "example": "The plan is simple. However, it may be costly.",
+      "translation": "計畫很簡單，不過成本可能很高。"
+    },
+    "english-more-51": {
+      "id": "english-more-51",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 12 題詞彙",
+      "front": "therefore",
+      "back": "副詞｜因此",
+      "example": "It was raining. Therefore, the tour moved indoors.",
+      "translation": "當時下雨，因此導覽移到室內。"
+    },
+    "english-more-52": {
+      "id": "english-more-52",
+      "mode": "english",
+      "meta": "12/21 每日題｜英文第 14 題詞彙",
+      "front": "instead",
+      "back": "副詞｜改為、替代地",
+      "example": "The office was closed, so we called instead.",
+      "translation": "辦公室沒有開，我們便改打電話。"
+    },
+    "english-more-53": {
+      "id": "english-more-53",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "according to",
+      "back": "片語｜根據、依照",
+      "example": "According to the notice, the museum closes at five.",
+      "translation": "根據公告，博物館五點關門。"
+    },
+    "english-more-54": {
+      "id": "english-more-54",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "due to",
+      "back": "片語｜由於、因為",
+      "example": "The flight was late due to bad weather.",
+      "translation": "航班因天候不佳而延誤。"
+    },
+    "english-more-55": {
+      "id": "english-more-55",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 19 題詞彙",
+      "front": "in advance",
+      "back": "片語｜事先、提前",
+      "example": "Please book your seat in advance.",
+      "translation": "請事先預訂座位。"
+    },
+    "english-more-56": {
+      "id": "english-more-56",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "take part in",
+      "back": "片語｜參加、參與",
+      "example": "Twenty volunteers took part in the event.",
+      "translation": "有二十位志工參與這場活動。"
+    },
+    "english-more-57": {
+      "id": "english-more-57",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "be in charge of",
+      "back": "片語｜負責管理、主管",
+      "example": "Leo is in charge of the registration desk.",
+      "translation": "Leo 負責報到櫃台。"
+    },
+    "english-more-58": {
+      "id": "english-more-58",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "be subject to",
+      "back": "片語｜可能受……影響、須遵守",
+      "example": "Bus schedules are subject to change.",
+      "translation": "公車時刻可能會變動。"
+    },
+    "english-more-59": {
+      "id": "english-more-59",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "rely on",
+      "back": "片語｜依賴、仰賴",
+      "example": "Many residents rely on public transportation.",
+      "translation": "許多居民仰賴大眾運輸。"
+    },
+    "english-more-60": {
+      "id": "english-more-60",
+      "mode": "english",
+      "meta": "共同英文｜原創認字練習",
+      "front": "result in",
+      "back": "片語｜造成、導致",
+      "example": "The road closure resulted in longer travel times.",
+      "translation": "道路封閉導致通行時間拉長。"
     }
   },
   "decks": {
@@ -1998,7 +2538,67 @@ window.studyCards = {
       "english-dec22-7",
       "english-dec22-8",
       "english-dec22-9",
-      "english-dec22-10"
+      "english-dec22-10",
+      "english-more-1",
+      "english-more-2",
+      "english-more-3",
+      "english-more-4",
+      "english-more-5",
+      "english-more-6",
+      "english-more-7",
+      "english-more-8",
+      "english-more-9",
+      "english-more-10",
+      "english-more-11",
+      "english-more-12",
+      "english-more-13",
+      "english-more-14",
+      "english-more-15",
+      "english-more-16",
+      "english-more-17",
+      "english-more-18",
+      "english-more-19",
+      "english-more-20",
+      "english-more-21",
+      "english-more-22",
+      "english-more-23",
+      "english-more-24",
+      "english-more-25",
+      "english-more-26",
+      "english-more-27",
+      "english-more-28",
+      "english-more-29",
+      "english-more-30",
+      "english-more-31",
+      "english-more-32",
+      "english-more-33",
+      "english-more-34",
+      "english-more-35",
+      "english-more-36",
+      "english-more-37",
+      "english-more-38",
+      "english-more-39",
+      "english-more-40",
+      "english-more-41",
+      "english-more-42",
+      "english-more-43",
+      "english-more-44",
+      "english-more-45",
+      "english-more-46",
+      "english-more-47",
+      "english-more-48",
+      "english-more-49",
+      "english-more-50",
+      "english-more-51",
+      "english-more-52",
+      "english-more-53",
+      "english-more-54",
+      "english-more-55",
+      "english-more-56",
+      "english-more-57",
+      "english-more-58",
+      "english-more-59",
+      "english-more-60"
     ],
     "past": [
       "moea115-a-01",
