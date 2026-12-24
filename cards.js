@@ -8,6 +8,7 @@ const modes = [
   { id: "english", label: "英文單字卡", description: "先回想中文意思，再翻面看詞義和雙語例句。" }
 ];
 const letters = "ABCD";
+const PAST_PDF = "./papers/115%E5%B9%B4%E5%BA%A6%E6%96%B0%E9%80%B2%E8%81%B7%E5%93%A1%E7%94%84%E8%A9%A6%E8%A9%A6%E9%A1%8C%E7%A7%91%E7%9B%AEA_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%A6%82%E8%AB%96%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95%E4%BB%A4%E8%88%87%E8%A6%8F%E7%AF%84.pdf";
 const isQuestionMode = mode => mode === "quiz" || mode === "past";
 const isCorrect = (card, answer) => typeof answer === "string" && /^[A-D]$/.test(answer) && card.answer.includes(answer);
 const optionLabel = (card, letter) => letter + "．" + card.options[letters.indexOf(letter)];
@@ -15,10 +16,19 @@ const correctLabel = card => (card.mode === "past" ? "公布答案 " : "正解 "
   [...card.answer].map(letter => optionLabel(card, letter)).join("／");
 const storageKey = "su-exam-study-cards-v1";
 const app = document.getElementById("app");
-const empty = () => ({ mode: "quiz", deck: "day2", sessions: {}, review: {} });
+const empty = () => ({ mode: "quiz", deck: "day2", sessions: {}, review: {}, pastItems: {} });
 let state = readState();
 let screen = "menu";
-if (new URLSearchParams(window.location.search).get("mode") === "past") state.mode = "past";
+const route = new URLSearchParams(window.location.search);
+const initialMode = route.get("mode");
+if (modes.some(mode => mode.id === initialMode)) state.mode = initialMode;
+const question = Number(route.get("q"));
+const pastItem = initialMode === "past" && Number.isInteger(question) ? decks.past[question - 1] : undefined;
+if (pastItem) {
+  const session = state.sessions.past;
+  const resume = route.get("resume") === "1" && session?.ids[session.index] === pastItem;
+  screen = resume ? "study" : "item";
+}
 
 function readState() {
   const base = empty();
@@ -35,6 +45,10 @@ function readState() {
   if (data.deck === "day1" || data.deck === "day2") base.deck = data.deck;
   for (const id of Object.keys(cards)) {
     if (data.review?.[id] === true) base.review[id] = true;
+  }
+  for (const id of decks.past) {
+    const answer = data.pastItems?.[id];
+    if (typeof answer === "string" && /^[A-D]$/.test(answer)) base.pastItems[id] = answer;
   }
   for (const { id } of modes) {
     const session = data.sessions?.[id];
@@ -87,6 +101,11 @@ function render(nextFocus = false) {
   const session = state.sessions[state.mode];
   const panel = el("section", undefined, "panel");
   app.replaceChildren();
+  if (screen === "item") {
+    app.append(panel);
+    renderCard({ ids: [pastItem], index: 0, results: state.pastItems }, panel, nextFocus);
+    return;
+  }
   if (screen === "menu" || !session) {
     renderMenu(mode, panel, nextFocus);
     return;
@@ -157,7 +176,7 @@ function renderMenu(mode, panel, nextFocus) {
   }
   if (mode.id === "past") {
     const sources = el("p", undefined, "muted");
-    for (const [i, [label, href]] of [["原卷 PDF","./papers/115%E5%B9%B4%E5%BA%A6%E6%96%B0%E9%80%B2%E8%81%B7%E5%93%A1%E7%94%84%E8%A9%A6%E8%A9%A6%E9%A1%8C%E7%A7%91%E7%9B%AEA_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%A6%82%E8%AB%96%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95%E4%BB%A4%E8%88%87%E8%A6%8F%E7%AF%84.pdf"],["公布解答 PDF","./papers/115%E5%B9%B4%E5%BA%A6%E6%96%B0%E9%80%B2%E8%81%B7%E5%93%A1%E7%94%84%E8%A9%A6%E8%A9%A6%E9%A1%8C%E8%A7%A3%E7%AD%94A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%A6%82%E8%AB%96%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95%E4%BB%A4%E8%88%87%E8%A6%8F%E7%AF%84.pdf"]].entries()) {
+    for (const [i, [label, href]] of [["原卷 PDF",PAST_PDF],["公布解答 PDF","./papers/115%E5%B9%B4%E5%BA%A6%E6%96%B0%E9%80%B2%E8%81%B7%E5%93%A1%E7%94%84%E8%A9%A6%E8%A9%A6%E9%A1%8C%E8%A7%A3%E7%AD%94A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%A6%82%E8%AB%96%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95%E4%BB%A4%E8%88%87%E8%A6%8F%E7%AF%84.pdf"]].entries()) {
       if (i) sources.append(document.createTextNode(" · "));
       const link = el("a", label);
       link.href = href;
@@ -167,8 +186,50 @@ function renderMenu(mode, panel, nextFocus) {
     }
     panel.append(sources);
   }
-  const selected = () => decks[mode.id === "quiz" ? state.deck : mode.id];
+  if (mode.id === "past") {
+    const picker = el("details");
+    const grid = el("div", undefined, "past-grid");
+    for (const [index] of decks.past.entries()) {
+      const link = el("a", String(index + 1));
+      link.href = "./cards.html?mode=past&q=" + (index + 1);
+      link.setAttribute("aria-label", "第 " + (index + 1) + " 題");
+      grid.append(link);
+    }
+    picker.append(el("summary", "依題號練習"), grid);
+    panel.append(picker);
+  }
+  let englishRange;
+  if (mode.id === "english") {
+    const row = el("div", undefined, "select-row");
+    const label = el("label", "本次想複習的範圍");
+    englishRange = el("select");
+    englishRange.id = label.htmlFor = "english-range";
+    for (let start = 0; start < decks.english.length; start += 10) {
+      const end = Math.min(start + 10, decks.english.length);
+      const option = el("option", "第 " + (start + 1) + "–" + end + " 張");
+      option.value = String(start);
+      englishRange.append(option);
+    }
+    const all = el("option", "全部 " + decks.english.length + " 張");
+    all.value = "all";
+    englishRange.append(all);
+    const exercises = el("a", "練短句與題型");
+    exercises.href = "./review-english.html#short-reading";
+    row.append(label, englishRange, exercises);
+    panel.append(row);
+  }
+  const selected = () => {
+    if (mode.id === "quiz") return decks[state.deck];
+    if (englishRange && englishRange.value !== "all") {
+      const start = Number(englishRange.value);
+      return decks.english.slice(start, start + 10);
+    }
+    return decks[mode.id];
+  };
   const startButton = button("開始刷卡（" + selected().length + " 張）", () => start(selected()), "primary");
+  englishRange?.addEventListener("change", () => {
+    startButton.textContent = "開始刷卡（" + selected().length + " 張）";
+  });
   const reviewIds = Object.keys(cards).filter(id => cards[id].mode === mode.id && state.review[id]);
   const reviewButton = button("再複習（" + reviewIds.length + " 張）", () => start(reviewIds));
   reviewButton.disabled = !reviewIds.length;
@@ -187,6 +248,7 @@ function renderMenu(mode, panel, nextFocus) {
 function record(session, card, result) {
   if (session.ids[session.index] !== card.id || Object.hasOwn(session.results, card.id)) return;
   session.results[card.id] = result;
+  if (screen === "item") state.pastItems[card.id] = result;
   const right = isQuestionMode(card.mode) ? isCorrect(card, result) : result;
   if (right) delete state.review[card.id];
   else state.review[card.id] = true;
@@ -212,6 +274,25 @@ function renderCard(session, panel, nextFocus) {
   if (isQuestionMode(card.mode)) {
     panel.append(heading);
     renderQuiz(session, card, panel);
+    if (card.mode === "past") {
+      const number = Number(card.id.slice(-2));
+      const paths = el("div", undefined, "topic-links");
+      for (const [id, topic] of Object.entries(window.studyTopics)) {
+        if (!topic.a.includes(number)) continue;
+        const link = el("a", "名詞釐清｜" + topic.title);
+        link.href = "./review.html?from=a&q=" + number + (screen === "study" ? "&resume=1" : "") + "#" + id;
+        paths.append(link);
+      }
+      const original = el("a", "原卷 PDF");
+      original.href = PAST_PDF;
+      paths.append(original);
+      if (screen === "item") {
+        const list = el("a", "回科目 A 題號");
+        list.href = "./cards.html?mode=past";
+        paths.append(list);
+      }
+      panel.append(paths);
+    }
   } else {
     const front = el("div", undefined, "flash");
     front.append(heading);
@@ -262,7 +343,16 @@ function renderQuiz(session, card, panel) {
     el("p", "你的答案 " + optionLabel(card, selected)),
     el("p", correctLabel(card)));
   if (card.explanation) feedback.append(el("p", card.term + "｜" + card.explanation));
-  panel.append(feedback, button(session.index + 1 === session.ids.length ? "查看本輪結果" : "下一張", () => advance(session, card), "primary"));
+  panel.append(feedback);
+  if (screen !== "item") {
+    panel.append(button(session.index + 1 === session.ids.length ? "查看本輪結果" : "下一張", () => advance(session, card), "primary"));
+  } else {
+    panel.append(button("重做這題", () => {
+      delete state.pastItems[card.id];
+      save();
+      render(true);
+    }, "primary"));
+  }
 }
 
 function makeCopyButton() {

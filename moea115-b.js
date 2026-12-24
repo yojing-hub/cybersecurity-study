@@ -76,6 +76,8 @@ try {
     });
   }
 } catch { warn(); }
+const question = Number(new URLSearchParams(location.search).get("q"));
+if (Number.isInteger(question) && parts[question - 1]) state.current = question - 1;
 
 function save() {
   try {
@@ -112,6 +114,14 @@ function render(focusTitle = false) {
   const title = get("part-title");
   title.textContent = "第 " + Chinese[state.current] + " 題｜" + group.points + " 分";
   get("prompt").textContent = group.prompt;
+  const concepts = get("concepts");
+  concepts.replaceChildren();
+  for (const [id, topic] of Object.entries(window.studyTopics)) {
+    if (!topic.b.includes(Number(group.id))) continue;
+    const link = creates("a", "名詞釐清｜" + topic.title);
+    link.href = "./review.html?from=b&q=" + group.id + "#" + id;
+    concepts.append(link);
+  }
   const answers = get("answers");
   answers.replaceChildren();
   group.items.forEach((sub, index) => {

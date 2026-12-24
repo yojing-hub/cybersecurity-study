@@ -1789,6 +1789,96 @@ window.studyCards = {
         "聯合稽核"
       ],
       "answer": "B"
+    },
+    "english-dec22-1": {
+      "id": "english-dec22-1",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 1 題",
+      "front": "ensure",
+      "back": "動詞｜確保",
+      "example": "Please ensure that the door is locked.",
+      "translation": "請確保門已上鎖。"
+    },
+    "english-dec22-2": {
+      "id": "english-dec22-2",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 1 題",
+      "front": "assume",
+      "back": "動詞｜假設、以為",
+      "example": "Do not assume that the office is open on Sundays.",
+      "translation": "別以為辦公室星期日有開。"
+    },
+    "english-dec22-3": {
+      "id": "english-dec22-3",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 2 題",
+      "front": "resume",
+      "back": "動詞｜恢復、繼續",
+      "example": "The bus service will resume at noon.",
+      "translation": "公車服務將於中午恢復。"
+    },
+    "english-dec22-4": {
+      "id": "english-dec22-4",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 3 題",
+      "front": "loyal to",
+      "back": "片語｜忠於、對……忠誠",
+      "example": "Many customers are loyal to the small bakery.",
+      "translation": "許多顧客對那家小麵包店很忠誠。"
+    },
+    "english-dec22-5": {
+      "id": "english-dec22-5",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 3 題",
+      "front": "eligible for",
+      "back": "片語｜符合……的資格",
+      "example": "New residents are eligible for a library card.",
+      "translation": "新住戶符合申辦借書證的資格。"
+    },
+    "english-dec22-6": {
+      "id": "english-dec22-6",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 4 題",
+      "front": "straightforward",
+      "back": "形容詞｜簡單明瞭的",
+      "example": "The instructions are straightforward.",
+      "translation": "這些說明簡單明瞭。"
+    },
+    "english-dec22-7": {
+      "id": "english-dec22-7",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 4 題",
+      "front": "tentative",
+      "back": "形容詞｜暫定的",
+      "example": "We have a tentative date for the workshop.",
+      "translation": "我們有一個暫定的工作坊日期。"
+    },
+    "english-dec22-8": {
+      "id": "english-dec22-8",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 6 題",
+      "front": "compromise",
+      "back": "名詞｜折衷、妥協",
+      "example": "Both sides accepted a compromise.",
+      "translation": "雙方接受了一個折衷方案。"
+    },
+    "english-dec22-9": {
+      "id": "english-dec22-9",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 9 題",
+      "front": "clause",
+      "back": "名詞｜條款",
+      "example": "Please read the cancellation clause before signing.",
+      "translation": "簽名前請先閱讀取消條款。"
+    },
+    "english-dec22-10": {
+      "id": "english-dec22-10",
+      "mode": "english",
+      "meta": "12/22 每日題｜英文第 17 題",
+      "front": "infer",
+      "back": "動詞｜推論",
+      "example": "What can we infer from the survey results?",
+      "translation": "我們能從調查結果推論出什麼？"
     }
   },
   "decks": {
@@ -1898,7 +1988,17 @@ window.studyCards = {
       "english-27",
       "english-28",
       "english-29",
-      "english-30"
+      "english-30",
+      "english-dec22-1",
+      "english-dec22-2",
+      "english-dec22-3",
+      "english-dec22-4",
+      "english-dec22-5",
+      "english-dec22-6",
+      "english-dec22-7",
+      "english-dec22-8",
+      "english-dec22-9",
+      "english-dec22-10"
     ],
     "past": [
       "moea115-a-01",

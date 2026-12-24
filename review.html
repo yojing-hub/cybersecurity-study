@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>觀念複習｜國營職員資通安全備考</title>
-<link rel="stylesheet" href="./review.css">
+<link rel="stylesheet" href="./review.css?v=topics1">
+<script defer src="./study-topics.js?v=1"></script>
+<script defer src="./review-navigation.js?v=1"></script>
 </head>
 <body><main>
 <nav class="site-links" aria-label="備考導覽"><a href="./">備考首頁</a><a href="./cards.html?mode=past">科目 A 刷題</a><a href="./moea115-b.html">科目 B 申論</a><a href="./review-english.html">共同英文複習</a><a href="./podcast.html">通勤短集</a></nav>
-<header class="page-head"><p class="eyebrow">115 年國營職員資通安全</p><h1>觀念複習</h1><p>24 篇專業科目筆記，附情境、自我檢查與對應題目。</p></header>
+<header class="page-head"><p class="eyebrow">115 年國營職員資通安全</p><h1>觀念複習</h1><p>查名詞、讀例子，或做同考點的原創模擬題。</p></header>
 <nav class="lesson-nav" id="review-topics" aria-label="複習目錄">
-<h2>依主題查找</h2>
+<h2>依章節或名詞查找</h2>
+<div id="term-filter" hidden><label for="term-search">搜尋名詞</label><input id="term-search" type="search" placeholder="例如：最小權限、RPO、憑證"><p id="term-results" role="status"></p></div>
 <h3>資安管理與法規</h3>
 <ul>
 <li><a href="#cia">資訊安全三要素 CIA</a> · A 卷第 1 題</li>
@@ -50,6 +53,7 @@
 </nav>
 <article class="lesson" id="cia">
 <h2>一、資訊安全三要素 CIA 到底是什麼？</h2>
+<p class="sources"><a href="#practice-cia">做同考點的原創模擬題</a></p>
 <p>CIA 把資安問題拆成三件事：<strong>誰能看、內容有沒有被不當改動、需要時能不能用</strong>。分別對應機密性、完整性、可用性。</p>
 <div class="context"><strong>用同一份報價單想一遍。</strong> 沒權限的同事看到了報價，傷到機密性。客戶的匯款帳號被人換掉，傷到完整性。月底出帳時，共用資料夾打不開，傷到可用性。</div>
 <div class="table-wrap"><table>
@@ -66,9 +70,10 @@
 <details><summary>自我檢查：有備份，但出貨系統現在打不開，首先影響哪一項？</summary><p><strong>可用性。</strong> 有備份表示可能可以復原，使用者當下仍然無法操作。</p></details>
 <p class="sources">術語來源　NIST：<a href="https://csrc.nist.gov/glossary/term/confidentiality">機密性</a>、<a href="https://csrc.nist.gov/glossary/term/integrity">完整性</a>、<a href="https://csrc.nist.gov/glossary/term/availability">可用性</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>只讀三個目標的定義，試著把「資料被看見、被改掉、服務打不開」分到三類。</p><p><a href="https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.199.pdf#page=6" target="_blank" rel="noopener noreferrer">NIST FIPS 199｜Security Objectives</a></p></details>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=1">A 卷第 1 題</a></p></details><section class="simulation" id="practice-cia" aria-label="原創模擬題"><h3>原創模擬題</h3><p>社區診所的預約紀錄被改成別人的時段，病人仍可登入。最直接受損的安全目標是什麼？</p><details><summary>查看作答重點</summary><p>完整性。紀錄被不當改動，登入正常只說明服務仍可使用。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="access">
 <h2>二、最小權限、身分驗證與 MFA</h2>
+<p class="sources"><a href="#practice-access">做同考點的原創模擬題</a></p>
 <p>進入薪資系統有兩關。<strong>身分驗證</strong>先確認你是這個帳號的合法使用者，<strong>授權</strong>再決定你能查看、匯出還是修改薪資表。<strong>最小權限</strong>要求只給完成工作所需的操作與資料範圍。</p>
 <div class="context">出納只負責核對入帳紀錄，可以給讀取權限。若月底才需要匯出資料，可依流程核准有限時間的匯出權限。</div>
 <h3>MFA 的「多」是因素種類</h3>
@@ -78,9 +83,10 @@
 <details><summary>自我檢查：登入依序輸入密碼和另一組 PIN，算兩種因素嗎？</summary><p>這兩項都屬於知識因素。要構成 MFA，要再加入另一種類型的因素。</p></details>
 <p class="sources">術語來源　NIST：<a href="https://csrc.nist.gov/glossary/term/least_privilege">最小權限</a>、<a href="https://csrc.nist.gov/glossary/term/multi_factor_authentication">多因素驗證</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>讀知識、持有、生物特徵三類，練習判斷密碼和 PIN 為何屬於同一類。</p><p><a href="https://learn.microsoft.com/zh-tw/entra/identity/authentication/concept-mfa-howitworks" target="_blank" rel="noopener noreferrer">Microsoft Learn｜多重要素驗證如何運作（繁中）</a></p></details>
-</article>
+<details><summary>影片補充｜多因素驗證</summary><p>從 00:00 看短片。留意為什麼密碼之外還要再確認一次身分，再回本站筆記對照三種因素。</p><p><a href="https://www.youtube.com/watch?v=QWwaidg3AtY" target="_blank" rel="noopener noreferrer">CISA｜How to Turn on MFA!（英文動畫）</a></p></details><details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=5">A 卷第 5 題</a> · <a href="./cards.html?mode=past&amp;q=21">A 卷第 21 題</a></p></details><section class="simulation" id="practice-access" aria-label="原創模擬題"><h3>原創模擬題</h3><p>外部講師只需查看本週教材，系統管理員該怎麼開權限？</p><details><summary>查看作答重點</summary><p>使用具名帳號，只開本週教材的讀取權限，活動結束後撤回。能登入不表示可修改教材。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="hash">
 <h2>三、雜湊、加密與數位簽章怎麼分？</h2>
+<p class="sources"><a href="#practice-hash">做同考點的原創模擬題</a></p>
 <p>先看題目希望你完成什麼。要比對內容，就找可信的比對值。要讓內容只有指定對象能讀，就用加密。還要查驗檔案由誰簽署，就看數位簽章。</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">做法</th><th scope="col">能回答的問題</th><th scope="col">報價單例子</th></tr></thead>
@@ -93,9 +99,10 @@
 <details><summary>自我檢查：如果檔案和雜湊值都放在任何人可改的資料夾，比對成功夠嗎？</summary><p>還缺「原始雜湊值可信」這個條件。有人改檔案時，也可能一起換掉比對值。</p></details>
 <p class="sources">術語來源　NIST：<a href="https://csrc.nist.gov/glossary/term/cryptographic_hash_function">密碼學雜湊</a>、<a href="https://csrc.nist.gov/glossary/term/digital_signature">數位簽章</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>讀摘要前兩句，分辨「檔案是否被改」和「由誰簽署」。</p><p><a href="https://csrc.nist.gov/pubs/fips/186-5/final" target="_blank" rel="noopener noreferrer">NIST FIPS 186-5｜摘要</a></p></details>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=6">A 卷第 6 題</a> · <a href="./moea115-b.html?q=5">B 卷第 5 題</a></p></details><section class="simulation" id="practice-hash" aria-label="原創模擬題"><h3>原創模擬題</h3><p>市公所發布可公開下載的報名表，要讓民眾驗證表格沒有被改、確實由公所發布。應提供什麼？</p><details><summary>查看作答重點</summary><p>以公所的簽署金鑰簽章，讓下載者用可信的公所驗證金鑰核對文件內容與簽署者。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="response">
 <h2>四、勒索事件應變：先限制擴散，再驗證復原</h2>
+<p class="sources"><a href="#practice-response">做同考點的原創模擬題</a></p>
 <p>B 卷第 2 題把「立刻做什麼」和「怎麼恢復運作」拆成兩小題。先辨別它問的是應變還是復原，再安排答案。</p>
 <div class="context">想像財務部的共享資料夾突然打不開，幾台電腦還出現勒索訊息。主管要一邊限制事件範圍，一邊準備找回可用的乾淨資料。</div>
 <h3>應變階段</h3>
@@ -105,9 +112,10 @@
 <details><summary>自我檢查：還原後看到資料夾名稱，足以判定復原完成嗎？</summary><p>還要實際開啟必要檔案、驗證權限，並確認使用單位能執行關鍵業務。</p></details>
 <p class="sources">延伸閱讀　<a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA 勒索軟體應變指南</a> · <a href="./moea115-b.html">回科目 B 練習</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>先找隔離、排定復原優先順序和重新上線三個步驟，再試寫申論的處置順序。</p><p><a href="https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf#page=11" target="_blank" rel="noopener noreferrer">CISA 勒索軟體指南｜第 2 部分應變清單</a></p></details>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=26">A 卷第 26 題</a> · <a href="./moea115-b.html?q=2">B 卷第 2 題</a></p></details><section class="simulation" id="practice-response" aria-label="原創模擬題"><h3>原創模擬題</h3><p>圖書館發現還書工作站異常修改檔案。復原前要先做什麼？何時才恢復開放？</p><details><summary>查看作答重點</summary><p>先隔離受影響設備並依程序保全紀錄。從可信來源重建及還原，確認檔案、權限和借還書功能正常再開放。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="isms">
 <h2>五、ISMS、ISO 27001 與稽核</h2>
+<p class="sources"><a href="#practice-isms">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 2、3、11、38、42、50 題；B 卷第 1 題</p>
 <p>ISMS 是資訊安全管理制度。你可以把它想成一套可交接的管理流程。先盤點要保護的資料與系統，再評估風險、指定負責人、選擇控制措施，最後檢查成效並持續改善。</p>
 <div class="context">例如財務部用共用資料夾。除了設定權限，公司還要說清楚誰能核准權限、多久檢查一次，以及發現不當存取時誰負責處理。後面這幾件事就是制度要處理的。</div>
@@ -119,9 +127,10 @@
 <p>列風險時，把類別和事件寫成一對，例如存取管理風險對應「離職帳號未停用」。答效益時分內外兩面。內部可舉權責清楚、定期追蹤，外部可舉向客戶證明已有可稽核的保護制度。</p>
 <details><summary>自我檢查｜公司請獨立機構查核 ISMS，屬哪一類稽核？</summary><p>第三方稽核。先看檢查的人和受查組織是什麼關係。</p></details>
 <p class="sources">資料來源　<a href="https://www.iso.org/standard/27001">ISO 27001</a> · <a href="https://www.iso.org/standard/75652.html">ISO 27002</a> · <a href="https://www.iso.org/standard/63417.html">ISO 27003</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=2">A 卷第 2 題</a> · <a href="./cards.html?mode=past&amp;q=3">A 卷第 3 題</a> · <a href="./cards.html?mode=past&amp;q=11">A 卷第 11 題</a> · <a href="./cards.html?mode=past&amp;q=38">A 卷第 38 題</a> · <a href="./cards.html?mode=past&amp;q=42">A 卷第 42 題</a> · <a href="./cards.html?mode=past&amp;q=50">A 卷第 50 題</a> · <a href="./moea115-b.html?q=1">B 卷第 1 題</a></p></details><section class="simulation" id="practice-isms" aria-label="原創模擬題"><h3>原創模擬題</h3><p>稽核發現三個退職帳號未停用。管理審查應留下哪兩類決策或紀錄？</p><details><summary>查看作答重點</summary><p>指定改善負責人和期限，並安排驗證，例如抽查離職紀錄與帳號停用紀錄、確認落差已消除。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="risk">
 <h2>六、風險評估、風險處理與殘餘風險</h2>
+<p class="sources"><a href="#practice-risk">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 10、23、27、33 題；B 卷第 1 題</p>
 <p>先分清楚三個名詞。弱點是可以被利用的缺口。威脅是可能造成損害的事件或來源。風險要一起看事件發生的可能性和後果。題目要求簡化風險值時，常用可能性乘上衝擊。</p>
 <div class="context">同一個軟體漏洞出現在兩台主機。一台直接對外並處理付款，另一台隔離且只有測試資料。弱點相同，對外暴露和業務衝擊不同，修補順位也會不同。</div>
@@ -131,9 +140,10 @@
 <p>用高、中、低描述風險是定性。用預估金額、頻率等數值估算是定量。考題若出現「改流程又換資產」，可能同時停止某種暴露並降低剩餘風險。A 卷第 10 題的公布解答接受 A、B。</p>
 <details><summary>自我檢查｜替服務買了中斷保險，停機可能性會跟著下降嗎？</summary><p>不一定。保險主要分攤損失，若要減少停機，還要靠備援等控制。</p></details>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final">NIST SP 800-30 風險評估指南</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=10">A 卷第 10 題</a> · <a href="./cards.html?mode=past&amp;q=23">A 卷第 23 題</a> · <a href="./cards.html?mode=past&amp;q=27">A 卷第 27 題</a> · <a href="./cards.html?mode=past&amp;q=33">A 卷第 33 題</a> · <a href="./moea115-b.html?q=1">B 卷第 1 題</a></p></details><section class="simulation" id="practice-risk" aria-label="原創模擬題"><h3>原創模擬題</h3><p>單位替易遺失的公務平板加上加密和遠端撤權，仍有短暫中斷工作的可能。採用的是哪種風險處理？</p><details><summary>查看作答重點</summary><p>降低風險。加密和撤權降低遺失後的影響，設備無法使用的可能是剩餘風險。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="sdlc">
 <h2>七、安全開發生命週期與注入防護</h2>
+<p class="sources"><a href="#practice-sdlc">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 7、9 題</p>
 <p>SDLC 是從需求到維運的開發流程。考卷使用的順序是需求、設計、開發、測試、部署、維運。安全要求應在需求和設計時就納入，開發到上線後都要回頭檢查。</p>
 <div class="context">委託廠商做報名系統時，需求先定義個資用途和存取角色。設計時規劃權限，開發時使用安全的資料庫操作，測試時確認不同角色只拿得到應有的資料，上線後要持續修補。</div>
@@ -144,9 +154,10 @@
 <details><summary>自我檢查｜付款資料誰可以查看，哪一階段就應該定義？</summary><p>需求階段就要說清楚角色與資料範圍。設計階段再決定用什麼方式落實。</p></details>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST 安全軟體開發框架</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL 注入防護</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>讀第一個防禦方法的說明，掌握 SQL 指令與使用者輸入如何分開處理。</p><p><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html#defense-option-1-prepared-statements-with-parameterized-queries" target="_blank" rel="noopener noreferrer">OWASP｜參數化查詢</a></p></details>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=7">A 卷第 7 題</a> · <a href="./cards.html?mode=past&amp;q=9">A 卷第 9 題</a></p></details><section class="simulation" id="practice-sdlc" aria-label="原創模擬題"><h3>原創模擬題</h3><p>線上報名表新增搜尋欄，開發團隊要如何防止輸入被當成資料庫指令？驗收看什麼？</p><details><summary>查看作答重點</summary><p>使用參數化查詢把指令與輸入分開。驗收檢查程式使用參數綁定，並用測試確認輸入一律當作資料處理。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="supply-chain">
 <h2>八、OWASP Top 10 2025：A03、A08 與 SBOM</h2>
+<p class="sources"><a href="#practice-supply-chain">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 8、25 題；B 卷第 5、6（一）題</p>
 <p>A03 看的是軟體如何被建置與交付，包括依賴套件、供應商、建置環境及發布流程的信任。A08 看系統在接收程式、更新或資料時，有沒有檢查來源與完整性。</p>
 <div class="context">採購一套客服系統時，廠商不知道自己用了哪些元件，也沒有檢視更新來源，是供應鏈管理的問題。更新程式直接安裝沒有驗證的更新檔，是完整性檢查的問題。兩類問題可能同時出現在同一個產品。</div>
@@ -157,9 +168,10 @@
 <p>遇到更新檔或關鍵資料，先確認可信來源、按政策驗證簽章或完整性，再決定是否採用。答申論時可各寫一個情境、一項對應控制，再交代它防什麼。</p>
 <details><summary>自我檢查｜有完整的 SBOM，是否就代表元件都沒有弱點？</summary><p>SBOM 提供盤點起點。還需核對弱點公告、實際影響與修補進度。</p></details>
 <p class="sources">資料來源　<a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/">OWASP Top 10 2025 A03</a> · <a href="https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/">OWASP Top 10 2025 A08</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=8">A 卷第 8 題</a> · <a href="./cards.html?mode=past&amp;q=25">A 卷第 25 題</a> · <a href="./moea115-b.html?q=5">B 卷第 5 題</a> · <a href="./moea115-b.html?q=6">B 卷第 6 題</a></p></details><section class="simulation" id="practice-supply-chain" aria-label="原創模擬題"><h3>原創模擬題</h3><p>某套件收到安全更新，採購說有 SBOM 就可直接上線。還應核對什麼？</p><details><summary>查看作答重點</summary><p>用 SBOM 找出版本及受影響系統，再檢查更新來源和簽章，完成必要測試後部署。SBOM 列出組成，更新可信度須另行驗證。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="network">
 <h2>九、中間人、阻斷服務與零信任</h2>
+<p class="sources"><a href="#practice-network">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 4、12、15、17 題</p>
 <p>中間人情境是通訊兩端之間出現未受信任的中介，內容可能被閱讀或改動。阻斷服務則是讓正常使用者無法取得服務，例如服務資源不足而無法處理正常請求。橫向移動是事件從一個帳號或設備延伸到其他內部資源。</p>
 <div class="context">財務同仁在外辦公時，需要建立可信的加密連線。回到公司，即使裝置已連上內網，薪資系統仍可要求確認身分、設備狀態與存取權限。</div>
@@ -169,9 +181,10 @@
 <p>題幹描述通訊途中被攔截，往中間人判斷。大量正常使用者無法連入，往可用性與阻斷服務判斷。題幹說一台內部設備異常後波及多台，注意分段及限制存取範圍。</p>
 <details><summary>自我檢查｜同事已經在公司內網，是否就可以自動取得財務資料？</summary><p>仍要經過存取決策。網路位置本身不足以證明身分或權限。</p></details>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207 零信任架構</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=4">A 卷第 4 題</a> · <a href="./cards.html?mode=past&amp;q=12">A 卷第 12 題</a> · <a href="./cards.html?mode=past&amp;q=15">A 卷第 15 題</a> · <a href="./cards.html?mode=past&amp;q=17">A 卷第 17 題</a></p></details><section class="simulation" id="practice-network" aria-label="原創模擬題"><h3>原創模擬題</h3><p>訪客 Wi-Fi 只應上網，員工列印服務只開給員工。怎麼設計和驗收？</p><details><summary>查看作答重點</summary><p>分開訪客與員工網段，控制網段間的存取。用訪客帳號測試能上網且無法連到列印服務，再用員工帳號測試正常列印。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="monitoring">
 <h2>十、SIEM、IDS、IPS 與日誌</h2>
+<p class="sources"><a href="#practice-monitoring">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 13、14、16、19、20 題</p>
 <p>監控題先看工具在做什麼。IDS 檢查活動或流量並告警。IPS 也有在適用部署下阻擋的能力。SIEM 把多個來源的日誌集中，找出彼此可能相關的事件。</p>
 <div class="context">同一個帳號在很短時間出現異常登入，接著又有大量檔案讀取。把登入與檔案服務日誌依時間和身分串起來，調查人員就能判斷該往哪裡查。</div>
@@ -181,9 +194,10 @@
 <p>固定週期的小量對外連線可能是信標行為，也可能是合法定期通訊。考題選最可能的選項。實務還要核對來源程式、目的地和設備平時的行為。</p>
 <details><summary>自我檢查｜要把不同設備的警訊和日誌打通，找出事件的先後關係，優先想到哪一種工具？</summary><p>SIEM。關鍵線索是跨來源彙整與關聯分析。</p></details>
 <p class="sources">資料來源　<a href="https://www.nist.gov/publications/guide-intrusion-detection-and-prevention-systems-idps">NIST 入侵偵測與防禦指南</a> · <a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST 日誌管理指南</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=13">A 卷第 13 題</a> · <a href="./cards.html?mode=past&amp;q=14">A 卷第 14 題</a> · <a href="./cards.html?mode=past&amp;q=16">A 卷第 16 題</a> · <a href="./cards.html?mode=past&amp;q=19">A 卷第 19 題</a> · <a href="./cards.html?mode=past&amp;q=20">A 卷第 20 題</a></p></details><section class="simulation" id="practice-monitoring" aria-label="原創模擬題"><h3>原創模擬題</h3><p>稽核員想把登入失敗、後續成功登入和檔案下載串在一起。需要哪些條件？</p><details><summary>查看作答重點</summary><p>集中收集身分驗證、應用程式與檔案日誌，統一時間基準，依帳號、裝置與時間串起事件。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="vendor-privacy">
 <h2>十一、委外資安、個資與測試資料</h2>
+<p class="sources"><a href="#practice-vendor-privacy">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 25、31、34 題；B 卷第 3 題</p>
 <p>委外題常同時考合約與技術。一家廠商能否登入正式環境，取決於核准範圍、帳號管理、使用期限和操作紀錄。即使有維護需求，也應限制能帶走的資料。</p>
 <div class="context">廠商要測試報價流程，可以用合成的客戶名單。有特殊原因需由正式資料產生測試資料時，應先做風險評估，限制欄位，再將必要識別資訊移除、遮蔽或替換。</div>
@@ -193,9 +207,10 @@
 <p>正測環境分隔、最小權限、使用受控裝置，並限制不必要的下載。擬匿名化可用代碼替換直接識別資料，但額外對照資訊還可能把人對回去，因此代碼及對照資訊仍要妥善保護。</p>
 <details><summary>自我檢查｜把客戶姓名改成代碼，另留一張對照表，較接近哪個概念？</summary><p>擬匿名化。只要可以透過額外資訊對回原本人員，就仍有重新識別的風險。</p></details>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/188/final">NIST 去識別化指南</a> · <a href="https://www.iso.org/standard/75652.html">ISO/IEC 27002 控制指引</a></p>
-</article>
+<details><summary>條文補充｜委外選任與監督</summary><p>讀第 7 條第 1 項第 2、4、6 款，分清楚安全措施、檢測證明和契約終止後的資料處置。</p><p><a href="https://law.moda.gov.tw/LawContent.aspx?id=FL089964" target="_blank" rel="noopener noreferrer">數位發展部｜資通安全管理法施行細則（繁中）</a></p></details><details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=25">A 卷第 25 題</a> · <a href="./cards.html?mode=past&amp;q=31">A 卷第 31 題</a> · <a href="./cards.html?mode=past&amp;q=34">A 卷第 34 題</a> · <a href="./moea115-b.html?q=3">B 卷第 3 題</a></p></details><section class="simulation" id="practice-vendor-privacy" aria-label="原創模擬題"><h3>原創模擬題</h3><p>廠商要測試地址欄是否能處理長字串，可否直接給正式住址檔？</p><details><summary>查看作答重點</summary><p>先以合成地址測試格式和長度。契約和驗收要寫明可使用的資料、存取方式、交付後清除及查核證據。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="recovery">
 <h2>十二、RTO、RPO、異地備援與還原</h2>
+<p class="sources"><a href="#practice-recovery">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 24、35、39、43 題；B 卷第 2 題延伸</p>
 <p>RTO 是服務應在多久內恢復的目標。RPO 是資料應能回到的時間點，通常以中斷前最多可接受遺失多久的資料表示。演練量到的恢復耗時和實際復原點，要各自對照這兩項目標。</p>
 <div class="context">下午三點停機，兩小時後恢復營運，但只能回到下午兩點半的資料。實際恢復耗時兩小時，資料版本少了半小時。兩個結果要分別和各自目標比對。</div>
@@ -206,9 +221,10 @@
 <details><summary>自我檢查｜「四小時內恢復服務，資料要回到前一天 18:00」，分別在描述什麼？</summary><p>四小時是 RTO。前一天 18:00 是要求回到的資料復原點。若題目給出事故發生的時間，還可算出兩個時間點之間相差多久。</p></details>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST 營運持續規劃指南</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>在同一條時間線標上最後可還原時間、事故時間、服務恢復時間，再回來判讀題目。</p><p><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf#page=31" target="_blank" rel="noopener noreferrer">NIST SP 800-34｜RTO、RPO 定義</a></p></details>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=24">A 卷第 24 題</a> · <a href="./cards.html?mode=past&amp;q=35">A 卷第 35 題</a> · <a href="./cards.html?mode=past&amp;q=39">A 卷第 39 題</a> · <a href="./cards.html?mode=past&amp;q=43">A 卷第 43 題</a> · <a href="./moea115-b.html?q=2">B 卷第 2 題</a></p></details><section class="simulation" id="practice-recovery" aria-label="原創模擬題"><h3>原創模擬題</h3><p>事故發生在 14:00，業務要求 16:00 前恢復，資料至少回到 13:50。兩個目標各是多少？</p><details><summary>查看作答重點</summary><p>RTO 為 2 小時，RPO 為 10 分鐘。前者量到服務恢復，後者量事故與最晚可接受的資料還原點。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="vm-container">
 <h2>十三、虛擬機和容器的架構差別</h2>
+<p class="sources"><a href="#practice-vm-container">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　B 卷第 4 題</p>
 <p>虛擬機透過虛擬化平台運行，各自有客體作業系統。一般的容器封裝應用程式及其依賴，運行時共享底層主機的核心。架構不同，就帶來不同的資源與隔離取捨。</p>
 <div class="context">同一台伺服器上，若要測試不同作業系統，可以開多台虛擬機。若要快速部署多個相同服務副本，可以使用容器映像，把運行需要的內容一起打包。</div>
@@ -218,9 +234,10 @@
 <p>兩者都需要安全設定與更新。容器共享核心，代表主機核心和容器執行環境是重要防護位置。實際隔離程度也取決於所用技術和配置。</p>
 <details><summary>自我檢查｜題幹說應用程式各自封裝，但共用作業系統核心，較符合哪個架構？</summary><p>容器。從「是否共享底層核心」作答，比只寫誰比較快更能說明架構差別。</p></details>
 <p class="sources">資料來源　<a href="https://www.nist.gov/publications/application-container-security-guide">NIST 容器安全指南</a> · <a href="https://csrc.nist.gov/pubs/sp/800/125/final">NIST 虛擬化安全指南</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./moea115-b.html?q=4">B 卷第 4 題</a></p></details><section class="simulation" id="practice-vm-container" aria-label="原創模擬題"><h3>原創模擬題</h3><p>兩套舊系統分別需要不同的作業系統核心。哪種環境較適合？</p><details><summary>查看作答重點</summary><p>虛擬機可各自執行客體作業系統及核心。一般容器共用主機核心。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="protocols">
 <h2>十四、DHCP、MAC、DNS 三個網路名詞</h2>
+<p class="sources"><a href="#practice-protocols">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　B 卷第 6（二）至（四）題</p>
 <p>這三個名詞分屬不同工作。DHCP 分配網路設定，MAC 位址協助區域網路找到對應的網路介面，DNS 把名稱解析成可用的紀錄，例如網站的 IP 位址。</p>
 <div class="context">筆電連到辦公室網路時，先取得可用的設定，再和區域網路內的設備通訊。打開網站時，又需要把網址中的網域名稱解析成位址。</div>
@@ -230,9 +247,10 @@
 <p>先寫受影響的服務，再寫直接後果。IP 自動分配失常，往 DHCP 想。設備識別被冒用，往 MAC 想。輸入網域卻連到錯的位址，往 DNS 想。</p>
 <details><summary>自我檢查｜新員工的電腦一接上有線網路就拿不到 IP 設定，最直接要檢查哪個服務？</summary><p>先看 DHCP。這個症狀可作為排查線索，單靠它還不能判定遭到攻擊。</p></details>
 <p class="sources">資料來源　<a href="https://www.rfc-editor.org/rfc/rfc2131">IETF DHCP 規範</a> · <a href="https://csrc.nist.gov/pubs/sp/800/81/r3/final">NIST DNS 安全指南</a></p>
-</article>
+<details><summary>圖解補充｜DNS 如何找出網站位址</summary><p>先讀 What is DNS? 和 How does DNS work?，留意輸入網址之後，瀏覽器怎麼找到 IP 位址。</p><p><a href="https://www.cloudflare.com/en-gb/learning/dns/what-is-dns/" target="_blank" rel="noopener noreferrer">Cloudflare｜What is DNS?（英文）</a></p></details><details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./moea115-b.html?q=6">B 卷第 6 題</a></p></details><section class="simulation" id="practice-protocols" aria-label="原創模擬題"><h3>原創模擬題</h3><p>新筆電已拿到 IP，也能連到已知 IP，但打網站名稱失敗。先看哪個服務？</p><details><summary>查看作答重點</summary><p>先檢查 DNS 名稱解析。已有 IP 且可連已知位址，眼前的差別在名稱能否轉成位址。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="taiwan-rules">
 <h2>十五、臺灣資安法規題怎麼拆</h2>
+<p class="sources"><a href="#practice-taiwan-rules">做同考點的原創模擬題</a></p>
 <p class="muted">對應試題　A 卷第 26、28–30、36–37、39、41、46–49 題</p>
 <p>法規題容易把機關責任等級、資通系統防護需求等級、資安事件等級混在一起。先圈出題目說的是組織、單一系統，還是一次已發生的事件，再找對應規定。</p>
 <div class="context">同一個機關會有自己的責任等級，底下營運多套不同用途的系統。系統發生事件時，還要依事件事實另行判定事件等級。題目碰到「級」字，先確定分級對象。</div>
@@ -242,9 +260,10 @@
 <p>問機關責任等級及防護基準，對照責任等級分級辦法及附表。問事件分級、通報和應變時限，對照通報應變及演練辦法。問特種個資時，回到個資法相關條文。作答先依該年度原卷及公布答案，準備新年度再查現行條文。</p>
 <details><summary>自我檢查｜題目問「知悉事件之後多久要通知」，先找通報還是復原條文？</summary><p>先找通報規定，確認起算點和通報對象。</p></details>
 <p class="sources">資料來源　<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030297">資通安全管理法</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030304">責任等級分級辦法</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030305">事件通報應變及演練辦法</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021">個人資料保護法</a></p>
-</article>
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=26">A 卷第 26 題</a> · <a href="./cards.html?mode=past&amp;q=28">A 卷第 28 題</a> · <a href="./cards.html?mode=past&amp;q=29">A 卷第 29 題</a> · <a href="./cards.html?mode=past&amp;q=30">A 卷第 30 題</a> · <a href="./cards.html?mode=past&amp;q=36">A 卷第 36 題</a> · <a href="./cards.html?mode=past&amp;q=37">A 卷第 37 題</a> · <a href="./cards.html?mode=past&amp;q=41">A 卷第 41 題</a> · <a href="./cards.html?mode=past&amp;q=46">A 卷第 46 題</a> · <a href="./cards.html?mode=past&amp;q=47">A 卷第 47 題</a> · <a href="./cards.html?mode=past&amp;q=49">A 卷第 49 題</a></p></details><section class="simulation" id="practice-taiwan-rules" aria-label="原創模擬題"><h3>原創模擬題</h3><p>題目同時提到機關為 B 級、系統為高防護需求。哪個是查機關應辦事項的起點？</p><details><summary>查看作答重點</summary><p>先依機關的資通安全責任等級找適用的應辦事項，再依系統防護需求查系統層級的控制。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="identity-controls">
 <h2>十六、身分驗證、授權與撤權</h2>
+<p class="sources"><a href="#practice-identity-controls">做同考點的原創模擬題</a></p>
 <p>先辨認是誰，再判斷能做什麼，最後留下可追溯的操作紀錄。RBAC 依角色給權；ABAC 可同時看身分、資源、動作和環境條件。</p>
 <div class="context">承攬商能在核准的時段查詢本工區工單，但不能改派其他工區的工單。</div>
 <h3>考點怎麼拆</h3>
@@ -252,10 +271,11 @@
 <details><summary>自我檢查｜停用承攬商的中央帳號後，為何還要到兩個平台各測一次？</summary><p>中央帳號和平台工作階段的生命週期可能不同。確認兩個平台都拒絕既有和新建立的未授權存取，並保留紀錄。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-14.html#essays">12/14 申論 A1</a> · <a href="./daily/2026-12-22.html">12/22 概論第 11、16 題，防護技術第 12 題</a></p>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">NIST SP 800-162 §2</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#sec5">NIST SP 800-63B-4 §5</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63c.html">NIST SP 800-63C-4</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=5">A 卷第 5 題</a> · <a href="./cards.html?mode=past&amp;q=21">A 卷第 21 題</a> · <a href="./moea115-b.html?q=3">B 卷第 3 題</a></p></details><section class="simulation" id="practice-identity-controls" aria-label="原創模擬題"><h3>原創模擬題</h3><p>承包商已通過 MFA，仍讀不到其他部門工單。應先檢查哪一層？</p><details><summary>查看作答重點</summary><p>查工單系統的授權規則和承包商的角色。MFA 用來驗證身分，能讀哪些工單由授權判定。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="tls-pki">
 <h2>十七、TLS、憑證與信任鏈</h2>
+<p class="sources"><a href="#practice-tls-pki">做同考點的原創模擬題</a></p>
 <p>TLS 保護連線中的資料。用戶端會驗證伺服器憑證，包括受信任的簽發鏈、有效期間和服務名稱。</p>
 <div class="context">公司連到 portal.example，伺服器回傳的憑證雖由受信任的機構簽發，名稱卻只涵蓋 files.example。</div>
 <h3>題目容易混在哪裡</h3>
@@ -263,10 +283,11 @@
 <details><summary>自我檢查｜信任鏈有效，卻找不到與目標網域相符的名稱，能視為已驗證嗎？</summary><p>不能。名稱驗證失敗，應依連線驗證失敗處理。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 概論第 18 題、防護技術第 14 題</a></p>
 <p class="sources">資料來源　<a href="https://www.rfc-editor.org/rfc/rfc9525.html#section-6">IETF RFC 9525 §6</a> · <a href="https://csrc.nist.gov/pubs/sp/800/52/r2/final">NIST SP 800-52 Rev. 2</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=4">A 卷第 4 題</a></p></details><section class="simulation" id="practice-tls-pki" aria-label="原創模擬題"><h3>原創模擬題</h3><p>瀏覽器指出憑證的名稱與網址不同，使用者該怎麼做？</p><details><summary>查看作答重點</summary><p>先停止傳送帳密並回報，確認網址和伺服器憑證設定。網址要符合憑證涵蓋的服務身分。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="network-design">
 <h2>十八、子網路、VLAN、NAT 與 DMZ</h2>
+<p class="sources"><a href="#practice-network-design">做同考點的原創模擬題</a></p>
 <p>子網路用網路前綴界定 IP 範圍，VLAN 劃分第二層廣播網域，NAT 轉換位址，DMZ 是放置對外服務的隔離區。</p>
 <div class="context">對外網站放在 DMZ。財務系統留在內部區，兩區之間只開放經核准的業務流量。</div>
 <h3>考題怎麼判斷</h3>
@@ -274,10 +295,11 @@
 <details><summary>自我檢查｜設了 NAT，還要做防火牆規則嗎？</summary><p>要。位址轉換和是否允許存取是兩個不同決策。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 概論第 17 題、防護技術第 1、4 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E5%85%B6%E4%BB%96%E5%9C%8B%E8%80%83%E8%B3%87%E9%80%9A%E7%B6%B2%E8%B7%AF%E8%88%87%E5%AE%89%E5%85%A8/114%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E8%A8%8A%E8%99%95%E7%90%86_%E8%B3%87%E9%80%9A%E7%B6%B2%E8%B7%AF%E8%88%87%E5%AE%89%E5%85%A8.pdf">114 年高考資訊處理《資通網路與安全》第 2 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E5%85%B6%E4%BB%96%E5%9C%8B%E8%80%83%E8%B3%87%E9%80%9A%E7%B6%B2%E8%B7%AF%E8%88%87%E5%AE%89%E5%85%A8/115%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E8%A8%8A%E8%99%95%E7%90%86_%E8%B3%87%E9%80%9A%E7%B6%B2%E8%B7%AF%E8%88%87%E5%AE%89%E5%85%A8.pdf">115 年同科第 1 題</a></p>
 <p class="sources">資料來源　<a href="https://www.rfc-editor.org/rfc/rfc4632.html">IETF RFC 4632（CIDR）</a> · <a href="https://www.rfc-editor.org/rfc/rfc3022.html">IETF RFC 3022（NAT）</a> · <a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">NIST 防火牆與政策指南</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=12">A 卷第 12 題</a></p></details><section class="simulation" id="practice-network-design" aria-label="原創模擬題"><h3>原創模擬題</h3><p>外部人員需要瀏覽公告網站，資料庫只需接受應用程式的連線。如何劃分？</p><details><summary>查看作答重點</summary><p>將公開入口與資料庫放在不同區域，防火牆只開必要方向、來源與連接埠。驗收測試外部不能直接碰資料庫。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="cloud-security">
 <h2>十九、雲端責任分工與部署防護</h2>
+<p class="sources"><a href="#practice-cloud-security">做同考點的原創模擬題</a></p>
 <p>IaaS 通常由客戶維護客體作業系統和應用；PaaS 由供應商代管平台，客戶仍管理應用與資料；SaaS 由供應商代管應用，客戶通常仍負責帳號、使用設定及資料治理。實際分工依服務和契約確認。</p>
 <div class="context">機關把工單搬到雲端，供應商維護平台。機關仍要確認誰可以匯出工單、廠商何時通知事件，以及備份能否還原。</div>
 <h3>申論怎麼寫</h3>
@@ -286,10 +308,11 @@
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 防護技術第 6、8、16 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E5%85%B6%E4%BB%96%E5%9C%8B%E8%80%83%E8%B3%87%E9%80%9A%E7%B6%B2%E8%B7%AF%E8%88%87%E5%AE%89%E5%85%A8/114%E5%B9%B4_%E6%99%AE%E9%80%9A%E8%80%83%E8%A9%A6%E8%B3%87%E8%A8%8A%E8%99%95%E7%90%86_%E8%B3%87%E9%80%9A%E7%B6%B2%E8%B7%AF%E8%88%87%E5%AE%89%E5%85%A8%E6%A6%82%E8%A6%81.pdf">114 年普考資訊處理《資通網路與安全概要》第 1 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/115%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7%E6%8A%80%E8%A1%93.pdf">115 年高考《資通安全防護技術》第 1、2 題</a></p>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145（雲端服務模型）</a> · <a href="https://csrc.nist.gov/pubs/sp/800/190/final">NIST SP 800-190（容器安全）</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜看這一段</summary><p>看 SaaS、PaaS、IaaS 的責任表。先比較作業系統，再對照帳號、資料和存取管理。</p><p><a href="https://learn.microsoft.com/zh-tw/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener noreferrer">Microsoft Learn｜雲端共享責任（繁中）</a></p></details>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=44">A 卷第 44 題</a></p></details><section class="simulation" id="practice-cloud-security" aria-label="原創模擬題"><h3>原創模擬題</h3><p>改用 SaaS 表單後，新同事仍能看到離職同仁的共享連結。誰該調整什麼？</p><details><summary>查看作答重點</summary><p>租戶應檢查共享範圍、連結期限與人員權限，撤回不需要的存取。供應商管理平台，租戶仍管理自己的共享設定。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="security-operations">
 <h2>二十、SIEM、EDR、XDR、SOAR 與告警驗收</h2>
+<p class="sources"><a href="#practice-security-operations">做同考點的原創模擬題</a></p>
 <p>SIEM 彙整並關聯多來源事件；EDR 聚焦端點；XDR 整合多種防護來源的偵測與回應；SOAR 依流程協調工具、自動化例行步驟或交由人員核准。實際功能依產品與部署而異。</p>
 <div class="context">端點仍有事件紀錄，中央平台整個早上卻沒有告警。先查端點產生、傳輸、中央接收、規則判斷和通知這幾段。</div>
 <h3>寫出能驗證的結論</h3>
@@ -297,10 +320,11 @@
 <details><summary>自我檢查｜中央平台沒有告警，能推定來源系統今天沒有事件嗎？</summary><p>不能。也可能是傳輸、匯入或規則出了問題。應核對來源事件與平台收件紀錄。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 防護技術第 18、20 題與申論 B2</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/113%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7%E6%8A%80%E8%A1%93.pdf">113 年高考《資通安全防護技術》第 1、2 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/114%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7%E6%8A%80%E8%A1%93.pdf">114 年同科第 4 題</a></p>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST SP 800-92（日誌管理）</a> · <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3（事件應變）</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=13">A 卷第 13 題</a> · <a href="./cards.html?mode=past&amp;q=16">A 卷第 16 題</a> · <a href="./cards.html?mode=past&amp;q=20">A 卷第 20 題</a> · <a href="./moea115-b.html?q=2">B 卷第 2 題</a></p></details><section class="simulation" id="practice-security-operations" aria-label="原創模擬題"><h3>原創模擬題</h3><p>團隊要驗證終端告警有沒有送到集中監控。要留哪些證據？</p><details><summary>查看作答重點</summary><p>以核准的測試事件比對終端事件、集中平台告警及處理工單。可核對主機、時間和事件編號是否一致。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="security-assessment">
 <h2>二十一、弱點掃描、源碼檢測與安全驗收</h2>
+<p class="sources"><a href="#practice-security-assessment">做同考點的原創模擬題</a></p>
 <p>弱點掃描用已知特徵找疑似問題；源碼檢測看程式碼及其實作；經授權的滲透測試則用於驗證實際暴露與影響。答比較題時，寫清楚檢查對象、輸出和限制就夠。</p>
 <div class="context">平台掃描出兩項高風險問題。維運先核對哪些正式資產受到影響，修補後再比對版本和複驗結果。</div>
 <h3>申論怎麼寫</h3>
@@ -308,10 +332,11 @@
 <details><summary>自我檢查｜掃描報告沒有高風險項目，就可以判定所有設備都沒問題嗎？</summary><p>應先確認範圍、覆蓋率與設備是否有回報。掃描只反映它實際檢查到的範圍和能力。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 管理第 17 題、防護技術第 17 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/113%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7%E6%8A%80%E8%A1%93.pdf">113 年高考《資通安全防護技術》第 4 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/115%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%A6%82%E8%AB%96.pdf">115 年高考《資通安全概論》第 4 題</a></p>
 <p class="sources">資料來源　<a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115（技術檢測與評估）</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218（安全開發框架）</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=28">A 卷第 28 題</a> · <a href="./cards.html?mode=past&amp;q=47">A 卷第 47 題</a></p></details><section class="simulation" id="practice-security-assessment" aria-label="原創模擬題"><h3>原創模擬題</h3><p>驗收時只有一份弱點掃描報告，報告仍列出未修正的高風險項目。下一步是什麼？</p><details><summary>查看作答重點</summary><p>依驗收條件確認範圍與結果，要求改善及複驗。若須例外接受，記載核准人、期限與補償措施。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="governance-evidence">
 <h2>二十二、NIST CSF 2.0 與申論的查核證據</h2>
+<p class="sources"><a href="#practice-governance-evidence">做同考點的原創模擬題</a></p>
 <p>六項功能分別是治理（定權責）、識別（找出資產和風險）、保護（設控制）、偵測（發現異常）、應變（限制與處置事件）、復原（恢復營運）。</p>
 <div class="context">委外調度系統要換廠商。管理者先訂核准與延期權責，再安排夜間告警及人工備援演練。</div>
 <h3>寫措施、標準、證據</h3>
@@ -319,10 +344,11 @@
 <details><summary>自我檢查｜完成教育訓練，可作為結案證據嗎？</summary><p>簽到能證明訓練有舉辦。若缺失是未經核准匯出，還應抽查新一批實際匯出紀錄和核准資料。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 管理第 10、18 題及申論 B1</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/114%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86.pdf">114 年高考《資通安全管理》第 3 題</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/115%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86.pdf">115 年同科第 3 題</a></p>
 <p class="sources">資料來源　<a href="https://www.nist.gov/cyberframework">NIST CSF 2.0</a> · <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">NIST SP 800-53A Rev. 5（控制評估）</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=11">A 卷第 11 題</a> · <a href="./cards.html?mode=past&amp;q=42">A 卷第 42 題</a> · <a href="./moea115-b.html?q=1">B 卷第 1 題</a></p></details><section class="simulation" id="practice-governance-evidence" aria-label="原創模擬題"><h3>原創模擬題</h3><p>機關聲稱每季盤點管理者權限。如何用三項證據證明有執行？</p><details><summary>查看作答重點</summary><p>提出核准的盤點清單、實際權限匯出結果、差異處置紀錄，佐證誰查了哪些帳號，以及查完後如何處理。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="incident-law">
 <h2>二十三、事件通報與委外義務</h2>
+<p class="sources"><a href="#practice-incident-law">做同考點的原創模擬題</a></p>
 <p>通報題先標出機關類型與知悉時間。看到委外，再問誰監督受託者、何時要通知、契約要寫什麼。</p>
 <div class="context">某縣政府所屬機關於 09:10 知悉資安事件。依事件通報辦法，首次通報的時限從知悉起算。</div>
 <h3>兩類機關的首次通報</h3>
@@ -331,10 +357,11 @@
 <p class="sources">對照題目　<a href="./daily/2026-12-22.html">12/22 法令與規範第 3、6、9–11 題及申論 A2</a> · <a href="./papers/%E8%A3%9C%E5%85%85%E8%80%83%E9%A1%8C/%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8/114%E5%B9%B4_%E9%AB%98%E8%80%83%E4%B8%89%E7%B4%9A_%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95%E4%BB%A4%E8%88%87%E8%A6%8F%E7%AF%84.pdf">114 年高考《資通安全法令與規範》第 2 題</a></p>
 <p class="sources">資料來源　<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030297">資通安全管理法第 10、14、17、24 條</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030305">資通安全事件通報應變及演練辦法第 6、7、11、12 條</a></p>
 <details class="supplemental-reading"><summary>補充閱讀｜對照官方條文</summary><p>先對照第 6、11 條的首次通報方式與起算時間，再看第 7、12 條的等級審核流程。</p><p><a href="https://law.moda.gov.tw/LawContent.aspx?id=FL089967" target="_blank" rel="noopener noreferrer">數位發展部｜資通安全事件通報應變及演練辦法</a></p></details>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=26">A 卷第 26 題</a> · <a href="./cards.html?mode=past&amp;q=28">A 卷第 28 題</a> · <a href="./cards.html?mode=past&amp;q=49">A 卷第 49 題</a></p></details><section class="simulation" id="practice-incident-law" aria-label="原創模擬題"><h3>原創模擬題</h3><p>資安事件題出現「知悉」、「接獲通報」、「完成審核」。作答前先分哪兩件事？</p><details><summary>查看作答重點</summary><p>先分義務主體和起算點。發生機關知悉後開始計算首次通報，接報機關依接獲通報時間審核；另按條文核對期限。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 <article class="lesson" id="privacy-signatures">
 <h2>二十四、個資當事人權利與電子文件</h2>
+<p class="sources"><a href="#practice-privacy-signatures">做同考點的原創模擬題</a></p>
 <p>個資題先找是誰行使哪一項權利，並看適用條文。電子文件題先分辨在問電子形式的效力、數位簽章的推定，還是發文、收文時間。</p>
 <div class="context">顧客要求更正自己的聯絡資料。另一個案件中，廠商將電子文件寄到收件人沒有指定的信箱。兩題須分別回查個資法與電子簽章法。</div>
 <h3>三個常考點</h3>
@@ -342,6 +369,6 @@
 <details><summary>自我檢查｜收文者有指定系統，但文件寄到其他系統，何時算收文？</summary><p>若無另約或行政公告，依電子簽章法第 9 條，以收文者取出電子文件時為準。</p></details>
 <p class="sources">對照題目　<a href="./daily/2026-12-19.html">12/19 法令與規範及申論 A2</a> · <a href="./daily/2026-12-22.html">12/22 法令與規範第 12–20 題</a></p>
 <p class="sources">資料來源　<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021">個人資料保護法第 3、5、11 條</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080037">電子簽章法第 4、6、9 條</a></p>
-<p class="sources"><a href="#review-topics">回目錄</a></p>
-</article>
+
+<details class="sources"><summary>相關考古題｜115 年經濟部新進職員甄試</summary><p><a href="./cards.html?mode=past&amp;q=34">A 卷第 34 題</a> · <a href="./cards.html?mode=past&amp;q=48">A 卷第 48 題</a></p></details><section class="simulation" id="practice-privacy-signatures" aria-label="原創模擬題"><h3>原創模擬題</h3><p>窗口準備公開申請案件清單。查進度只需案件編號與狀態，原表另有姓名和電話。如何處理？</p><details><summary>查看作答重點</summary><p>依目的選擇必要欄位，移除不需要公開的姓名和電話，並檢查案件編號是否可能讓外部反查個人。</p></details></section><p class="sources"><a href="#review-topics">回目錄</a></p></article>
 </main></body></html>
